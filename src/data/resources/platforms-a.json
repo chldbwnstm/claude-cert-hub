@@ -1,0 +1,242 @@
+{
+  "resources": [
+    {
+      "id": "cred-farmer",
+      "name": "Cred Farmer",
+      "url": "https://credfarmer.com/",
+      "category": "platform",
+      "certs": ["CCAO-F", "CCDV-F", "CCAR-F", "CCAR-P"],
+      "pricing": "free",
+      "priceNote": "무료(오픈 베타 기간)",
+      "questionCount": 1180,
+      "languages": ["en"],
+      "operator": null,
+      "signupRequired": false,
+      "summary": "Cred Farmer는 4개 Claude 인증 전체에 대해 학습 가이드, 시간제한 모의고사, 플래시카드, 준비도 점수를 제공하는 학습 사이트입니다.",
+      "highlights": [
+        "4개 인증 1,180문항, 시험별 실전 길이 모의고사 5회분(총 20회, 무료 계정 필요)",
+        "계정 없이 시험별 모의고사 1회분과 학습 가이드 이용",
+        "119개 학습 섹션, SM-2 간격 반복 플래시카드, 0-100 준비도 점수",
+        "학습 섹션 완료자 400명 이상, 답변 30,000건 이상(사이트 자체 집계, 2026-08-29 기준)"
+      ],
+      "caution": "32개 대비 플랫폼 비교 페이지(/compare)는 Cred Farmer가 직접 작성했으며 자사를 균형 가중치 기준 1위(90/100)로 평가합니다. 같은 페이지에서 독립적인 비교가 아니라고 밝힙니다.",
+      "stars": null,
+      "updated": "2026-10-02",
+      "status": "live",
+      "verifiedAt": "2026-10-05",
+      "sources": [
+        "https://credfarmer.com/",
+        "https://credfarmer.com/faq",
+        "https://credfarmer.com/about",
+        "https://credfarmer.com/compare",
+        "https://credfarmer.com/terms",
+        "https://credfarmer.com/practice/ccao-f",
+        "https://credfarmer.com/guides/claude-certification-practice-exams"
+      ],
+      "notes": "FAQ: \"Right now, Cred Farmer is completely free while we are in open beta.\" Homepage: \"Mock exams and study guides for all four certifications, no account needed\"; sign-in is OAuth (Google/GitHub) only. /guides/claude-certification-practice-exams: without an account you get one timed mock per code (60 CCAO-F, 53 CCDV-F, 20 CCAR-F, 63 CCAR-P items); the five forms per exam (300 + 265 + 300 + 315 = 1,180 items) and the readiness score need a free account (\"Signed in, free in open beta\"). Each /practice page: \"Question bank dated 2 October 2026. Checked against Exam Guide v1.0 (July 2026) on 17 September 2026.\" Ledger counts (400+ learners who completed a section, 30,000+ answers, 500+ timed exams) are self-reported \"as of 29 August 2026\". /compare is headed \"Independent comparison, 32 platforms\" but states \"Cred Farmer publishes this page and is one of the 32 platforms on it\" and \"Is this comparison independent? No\"; it ranks Cred Farmer 1st (90/100) on the balanced weighting and top in 6 of 7 profiles. Terms governed by Indian law; no legal entity named. About: questions are original and do not reproduce live exam content."
+    },
+    {
+      "id": "prepgenaicerts",
+      "name": "PrepGenAICerts",
+      "url": "https://www.prepgenaicerts.com/",
+      "category": "platform",
+      "certs": ["CCAO-F", "CCDV-F", "CCAR-F", "CCAR-P"],
+      "pricing": "freemium",
+      "priceNote": "기본 무료, 프리미엄 시험당 $19(1회 결제)",
+      "questionCount": 1500,
+      "languages": ["en"],
+      "operator": null,
+      "signupRequired": false,
+      "summary": "PrepGenAICerts는 4개 Claude 인증의 강의, 적응형 문제 연습, 모의고사, 개념 지식 그래프를 제공하는 학습 플랫폼입니다.",
+      "highlights": [
+        "4개 인증 1,500문항 이상, 무료 코스 4개(레슨 116개)",
+        "150개 이상 개념 지식 그래프, FSRS 간격 반복",
+        "프리미엄(인증별 결제): 모의고사 6세트, AI 튜터, 오답 노트",
+        "학습자 8,700명 이상(사이트 자체 집계)"
+      ],
+      "caution": null,
+      "stars": null,
+      "updated": null,
+      "status": "live",
+      "verifiedAt": "2026-10-05",
+      "sources": [
+        "https://www.prepgenaicerts.com/",
+        "https://www.prepgenaicerts.com/pricing",
+        "https://www.prepgenaicerts.com/api/payments/pricing",
+        "https://www.prepgenaicerts.com/terms"
+      ],
+      "notes": "Homepage: \"1,500+ questions\", \"116 course lessons\" (4 free courses: 30 + 28 + 32 + 26 lessons), \"Navigate 150+ interconnected concepts\", \"FSRS spaced repetition\", \"8,700+ Learners\" (self-reported), \"no signup or paywall to start\". Premium is per certification, one-time (\"One-time payment. Lifetime access.\"); the price is rendered client-side: /api/payments/pricing returned {\"currency\":\"USD\",\"displayAmount\":\"19\"} and the pricing meta description reads \"upgrade once ($19 / ₹999)\". Premium unlocks \"Mock exam simulator (6 full sets)\", \"AI Tutor (all 5 modes)\", the performance dashboard and \"Mistake journal & patterns\" (not in the free plan). Terms: refunds within 7 days of purchase on request. No operator named. questionCount 1500 is the stated '1,500+' lower bound."
+    },
+    {
+      "id": "claude-architects",
+      "name": "Claude Architects (Claude SG)",
+      "url": "https://claudearchitects.org/",
+      "category": "platform",
+      "certs": ["CCAO-F", "CCDV-F", "CCAR-F", "CCAR-P"],
+      "pricing": "free",
+      "priceNote": "무료",
+      "questionCount": 1990,
+      "languages": ["en"],
+      "operator": "Claude SG (Claude Singapore Community)",
+      "signupRequired": false,
+      "summary": "Claude Architects는 싱가포르 Claude 커뮤니티가 운영하는 사이트로, 4개 인증 연습문제와 모의고사, 시험 등록 안내를 제공합니다.",
+      "highlights": [
+        "4개 인증 1,990문항, 27개 도메인",
+        "연습·학습·퀴즈·모의고사 4가지 모드, 100-1000 환산 점수",
+        "회원가입 없이 이용, 진행 상황은 브라우저에 저장",
+        "Telegram 채널과 Luma 이벤트 운영"
+      ],
+      "caution": "심사를 통과하면 무료 @claudecode.sg 파트너 네트워크 이메일과 프리랜서 개발자 계약을 제공해 파트너사 소속이 아닌 개인도 시험에 등록할 수 있다고 안내합니다. 이 방식이 응시 자격 기준에 맞는지 Anthropic이 공식적으로 확인한 바는 없습니다.",
+      "stars": null,
+      "updated": null,
+      "status": "live",
+      "verifiedAt": "2026-10-05",
+      "sources": [
+        "https://claudearchitects.org/",
+        "https://claudearchitects.org/about",
+        "https://claudecode.sg/"
+      ],
+      "notes": "Per-exam counts on the homepage: CCAO-F 376, CCDV-F 731, CCAR-F 516, CCAR-P 367 (= 1,990); homepage counters (Next.js payload) are Questions 1990, Certifications 4, Exam domains 27. Exact wording: \"pass a short screening and we issue you a free @claudecode.sg partner-network email and a short freelance developer agreement. That address is what lets you register and sit the proctored exam under our partner network.\" claudecode.sg: \"Claude Singapore Community is a member of the Claude Partner Network\" and \"Once approved, you are issued a @claudecode.sg address for exam access and sign a freelance developer agreement under Anthropic's Partner terms.\"; its footer says \"Not affiliated with Anthropic.\" Site states: \"No account, no tracking ... Progress is kept in your own browser\" and that questions are original, \"not real exam questions\". Homepage lists the pass mark as \"72%\", while exams are scored 720 on a 100-1000 scale."
+    },
+    {
+      "id": "thatclaude",
+      "name": "ThatClaude (Claude Cert Prep)",
+      "url": "https://thatclaude.com/",
+      "category": "question-bank",
+      "certs": ["CCAO-F", "CCDV-F", "CCAR-F", "CCAR-P"],
+      "pricing": "free",
+      "priceNote": "무료",
+      "questionCount": 12061,
+      "languages": ["en"],
+      "operator": "Uchit Vyas",
+      "signupRequired": false,
+      "summary": "ThatClaude는 Uchit Vyas가 만든 무료 연습 사이트로, 4개 Claude 인증의 문제은행과 시간제한 모의고사, CCAR-F용 커리큘럼과 용어집을 제공합니다.",
+      "highlights": [
+        "4개 인증 12,061문항(CCAR-F 10,561, CCAR-P·CCAO-F·CCDV-F 각 500)",
+        "CCAR-F 문항 중 10,460문항은 파라미터 생성기로 자동 생성",
+        "시험별 시간제한 모의고사, CCAR-F 25문항 진단 테스트와 30개 강의 커리큘럼",
+        "계정 없이 연습 가능(문항별 해설 포함), 모의고사·진단 결과 확인은 무료 계정 필요"
+      ],
+      "caution": "CCAR-F 10,561문항 중 10,075문항은 토큰 수, 요금, 캐싱 절감률, 처리 시간 등을 구하는 8가지 계산 문제에서 숫자만 바꾼 것입니다. 실제 시험은 시나리오 기반 문항이고, 공식 시험 가이드는 API 요금 계산, 속도 제한, 프롬프트 캐싱 세부 구현을 출제 범위에서 제외합니다. 비중 20%인 Claude Code 설정과 워크플로 영역 문항은 97개뿐입니다.",
+      "stars": null,
+      "updated": null,
+      "status": "live",
+      "verifiedAt": "2026-10-05",
+      "sources": [
+        "https://thatclaude.com/",
+        "https://thatclaude.com/about",
+        "https://thatclaude.com/changelog",
+        "https://thatclaude.com/js/app.js",
+        "https://thatclaude.com/js/bank.js",
+        "https://thatclaude.com/js/bank-ccar-p.js",
+        "https://thatclaude.com/js/bank-ccao-f.js",
+        "https://thatclaude.com/js/bank-ccdv-f.js"
+      ],
+      "notes": "Site meta claims \"12,000+ questions\". Counted by running the live JS bank modules: CCA-F 10,561 (58 seed + 43 curated + 10,460 generated; 10,075 'computational' style; only 221 distinct question stems), CCAR-P 500, CCAO-F 500, CCDV-F 500 = 12,061. The site labels CCAR-F as \"CCA-F\". About: \"a deterministic parametric generator that produces thousands of provably-correct computed and matching questions\". About: \"Taking a practice set, a mock exam, or the diagnostic doesn't require an account; you only need a free account ... to view your score, domain breakdown, and explanations once you finish\". In app.js, practice mode shows the answer and explanation after each question without sign-in on all four tracks; only end-of-session result pages are gated (\"Sign in to see your results\"), so signupRequired is false. The 25-question diagnostic, 30-lesson curriculum, drill and badges are CCA-F only (app.js: the other tracks are \"practice + mock exam only\"). Content \"last verified against the Claude API and the CCA-F exam guide on August 27, 2026\"; the changelog's latest entry (2026-08-16) predates the other three tracks, so updated is null. About: \"all questions are original practice material, not reproductions of real exam items.\""
+    },
+    {
+      "id": "flashgenius",
+      "name": "FlashGenius",
+      "url": "https://flashgenius.net/",
+      "category": "question-bank",
+      "certs": ["CCAO-F", "CCDV-F", "CCAR-F", "CCAR-P"],
+      "pricing": "freemium",
+      "priceNote": "무료(하루 10문항), 프리미엄 월 $13.99 또는 3개월 $37.99",
+      "questionCount": null,
+      "languages": ["en"],
+      "operator": null,
+      "signupRequired": false,
+      "summary": "FlashGenius는 여러 분야의 자격증을 다루는 연습문제 사이트로, 4개 Claude 인증의 무료 샘플 테스트와 도메인별 연습, 학습 가이드를 제공합니다.",
+      "highlights": [
+        "가입 없이 4개 Claude 인증별 10문항 샘플 테스트",
+        "CCAR-F 250문항 이상, CCAO-F·CCAR-P 각 200문항 이상 문제은행",
+        "무료 플랜 하루 10문항, 프리미엄은 전체 자격증 무제한 이용",
+        "CISSP, AWS, PMP 등 다른 자격증도 다루는 범용 플랫폼"
+      ],
+      "caution": "CCAO-F·CCAR-F·CCAR-P 샘플 테스트 페이지는 프리미엄을 월 $14.99로 안내하지만, 홈페이지 요금표와 결제 화면은 월 $13.99로 표시해 가격 표기가 서로 다릅니다.",
+      "stars": null,
+      "updated": null,
+      "status": "live",
+      "verifiedAt": "2026-10-05",
+      "sources": [
+        "https://flashgenius.net/",
+        "https://flashgenius.net/sample-tests/ccar-f",
+        "https://flashgenius.net/sample-tests/ccdv-f",
+        "https://flashgenius.net/guides/claude-certifications-the-complete-2026-guide-to-all-four-anthropic-exams",
+        "https://flashgenius.net/assets/index-DGIYqFAV.js",
+        "https://flashgenius.net/assets/sample-tests-ccar-f-0lLfPoko.js",
+        "https://flashgenius.net/assets/sample-tests-ccao-f-CnxQ_0fL.js",
+        "https://flashgenius.net/assets/sample-tests-ccdv-f-VjmAiXd4.js",
+        "https://flashgenius.net/assets/PremiumOffer-C9KogeSx.js",
+        "https://flashgenius.net/assets/premium-subscription-CDabv99p.js",
+        "https://flashgenius.net/api/sample-questions/ccar-f/quick-start"
+      ],
+      "notes": "JavaScript single-page app; pages fetched via curl return only a shell, so facts come from the live JS bundles and API. Main bundle pricing block: Free Tier \"10 practice questions per day\", Premium Tier \"$13.99/mo\", banner \"Get unlimited access to ALL certifications for just $13.99/month\". /premium-offer and the checkout chunk: \"$13.99/month\" or \"$37.99/quarter\" (\"Subscribe to Premium ($13.99/month)\"). The CCAO-F, CCAR-F and CCAR-P sample-test pages instead say \"Premium ($14.99/month) unlocks unlimited access\" (hence the caution). Stated bank sizes: CCAR-F \"250+ question bank across all 5 domains\", CCAO-F and CCAR-P \"200+\"; none for CCDV-F and no total, so questionCount is null. CCDV-F page: \"free CCDV-F sample tests by domain plus a 10-question quick-start mock exam — no signup required\"; /api/sample-questions/<code>/quick-start returned 10 questions for each of the four codes without login. Footer: \"© FlashGenius\"; no legal entity named. The 2026 guide is dated 'Last updated August 15, 2026'. /pricing returns 404. CCDV-F page: \"FlashGenius is not affiliated with, endorsed by, or sponsored by Anthropic.\""
+    },
+    {
+      "id": "claude-architect-certification",
+      "name": "ClaudeArchitectCertification.com",
+      "url": "https://claudearchitectcertification.com/",
+      "category": "platform",
+      "certs": ["CCAO-F", "CCDV-F", "CCAR-F", "CCAR-P"],
+      "pricing": "freemium",
+      "priceNote": "기본 무료, 유료 $4.99-$24.99(1회 결제, 90일 이용, 환불 불가)",
+      "questionCount": 1960,
+      "languages": ["en"],
+      "operator": "Moonlit Marketing Solutions LLP",
+      "signupRequired": false,
+      "summary": "ClaudeArchitectCertification.com은 CCAR-F 중심의 대비 사이트로, 무료 진단 테스트와 개념 가이드, 유료 모의고사를 4개 인증에 대해 제공합니다.",
+      "highlights": [
+        "4개 인증 1,960문항, 이 중 CCAR-F 532문항",
+        "회원가입 없이 10문항 진단 테스트, 개념 가이드 71개, 프로덕션 시나리오 25개",
+        "전체 모의고사와 적응형 학습 계획은 유료 플랜 전용",
+        "유료 플랜 4종: Single $4.99, Base $14.99, Pro $19.99, All-Access $24.99"
+      ],
+      "caution": "홈페이지는 CCA-F(CCAR-F의 이전 명칭)와 함께 CCA-P, CCD-F, CCA-A라는 비공식 코드를 사용합니다. 공식 코드는 각각 CCAR-P, CCDV-F, CCAO-F입니다. 운영 방법(Methodology) 페이지는 자료 출처 중 하나로 'Anthropic Partner Network 내부 브리핑(베타 응시자들이 어려워한 부분)'을 들고 있습니다.",
+      "stars": null,
+      "updated": null,
+      "status": "live",
+      "verifiedAt": "2026-10-05",
+      "sources": [
+        "https://claudearchitectcertification.com/",
+        "https://claudearchitectcertification.com/pricing",
+        "https://claudearchitectcertification.com/about",
+        "https://claudearchitectcertification.com/practice",
+        "https://claudearchitectcertification.com/methodology"
+      ],
+      "notes": "About page (updated 2026-09-13): \"4 certifications\", \"1,960 Original practice questions\", \"71 concepts\", \"25 scenarios\"; \"Every question is written for this site. None is copied from a real exam.\"; legal name Moonlit Marketing Solutions LLP, registered in India (Chennai). Homepage: \"532 CCA-F questions, four practice modes\" (sample, diagnostic, warm-up, mock); per-exam counts for the other three are not stated. Homepage codes: \"CCA-F\", \"CCA-P\", \"CCD-F\", \"CCA-A\"; the pricing page uses the official codes. Pricing page: Single $4.99 (1 mock, 1 cert), Base $14.99 (1 per cert), Pro $19.99 (3 per cert + study tools), All-Access $24.99 (unlimited), \"One payment · 90 days · no auto-renew\"; FAQ: \"Can I get a refund? No. All sales are final.\" Free: \"10-question diagnostic ... no account needed\" and \"Study pages are open to everyone\". The practice hub labels mocks \"FROM $19.99\" and the nav says \"14 production architectures\", both out of step with the pricing and about pages. Methodology lists \"Anthropic Partner Network internal briefings on what beta-cohort candidates struggled with\" as a source and says the author's employer is a Partner Network member. Cred Farmer's /compare (checked 3 Sep 2026) lists this site at $0, which no longer matches."
+    },
+    {
+      "id": "claude-test-prep",
+      "name": "Claude Test Prep",
+      "url": "https://claudetestprep.com/",
+      "category": "question-bank",
+      "certs": ["CCAO-F", "CCDV-F", "CCAR-F", "CCAR-P"],
+      "pricing": "free",
+      "priceNote": "무료(원하는 금액 지불, $0 가능)",
+      "questionCount": 1439,
+      "languages": ["en"],
+      "operator": "Architoon LLC",
+      "signupRequired": false,
+      "summary": "Claude Test Prep은 4개 Claude 인증의 연습문제와 시험별 시간제한 모의고사를 원하는 금액 지불 방식으로 제공하는 사이트입니다.",
+      "highlights": [
+        "4개 인증 1,439문항, 문항별 문서 출처가 달린 해설",
+        "가입 없이 시험당 50문항, 무료 계정은 75문항과 실전 길이 모의고사",
+        "전체 문항과 무제한 모의고사는 원하는 금액 지불($0 가능)",
+        "Claude로 초안을 쓰고 자동 검증을 거친 자체 문항(사이트 설명)"
+      ],
+      "caution": null,
+      "stars": null,
+      "updated": null,
+      "status": "live",
+      "verifiedAt": "2026-10-05",
+      "sources": [
+        "https://claudetestprep.com/",
+        "https://claudetestprep.com/pricing",
+        "https://claudetestprep.com/faq",
+        "https://claudetestprep.com/legal/terms"
+      ],
+      "notes": "Homepage and /pricing: \"1,439 questions\"; \"50 questions per exam with no signup, 75 with a free account\"; pricing FAQ: \"a free account raises that to 75 and adds a full-length timed mock. After that, the full 1439-question bank and unlimited mocks unlock at pay what you want — and $0 always works\"; optional tip jar ($3, $9, $29). /faq: \"We draft them with Claude, then run each item through automated checks\" and \"Every question is original.\" /legal/terms (effective 2026-06-15): \"claudetestprep.com is operated by Architoon LLC\", governed by New Jersey law. The bare /terms path returns 404; the footer links to /legal/terms. The seed figure of '365 free questions' was not found on the site."
+    }
+  ]
+}

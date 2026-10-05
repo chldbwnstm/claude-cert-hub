@@ -1,0 +1,238 @@
+{
+  "resources": [
+    {
+      "id": "claude-certification-guide",
+      "name": "Claude Certification Guide",
+      "url": "https://claudecertificationguide.com/",
+      "category": "platform",
+      "certs": ["CCAR-F"],
+      "pricing": "free",
+      "priceNote": "무료",
+      "questionCount": null,
+      "languages": ["en"],
+      "operator": null,
+      "signupRequired": false,
+      "summary": "CCAR-F 대비 강의 30개, 연습문제 250개 이상, 시간제한 모의고사를 회원가입 없이 무료로 제공하는 독립 학습 사이트입니다.",
+      "highlights": [
+        "CCAR-F 강의 30개, 연습문제 250개 이상",
+        "28문항(56분)·60문항(120분) 모의고사와 15분 진단 테스트",
+        "CCAR-P·CCAO-F·CCDV-F는 시험 개요만 공개, 학습 트랙은 준비 중",
+        "학습자 150,000명 이상(사이트 자체 집계)"
+      ],
+      "caution": null,
+      "stars": null,
+      "updated": "2026-09-17",
+      "status": "live",
+      "verifiedAt": "2026-10-05",
+      "sources": [
+        "https://claudecertificationguide.com/",
+        "https://claudecertificationguide.com/architect-foundations",
+        "https://claudecertificationguide.com/ccar-p",
+        "https://claudecertificationguide.com/mock-exam",
+        "https://claudecertificationguide.com/changelog"
+      ],
+      "notes": "Site states 'Architect Foundations is free and open today; three more tracks are on the way'; /ccar-p page exists but is 'Coming soon · Prep track planned' with an email waitlist. FAQ: 'Most developers with Claude experience need 15-20 hours ... If you're new to Claude, allow 30-40 hours.' Exact question total stated only as '250+'. Changelog latest entry 17 September 2026."
+    },
+    {
+      "id": "claude-certified-architects",
+      "name": "ClaudeCertifiedArchitects.com (CCA Practice Platforms)",
+      "url": "https://www.claudecertifiedarchitects.com/",
+      "category": "question-bank",
+      "certs": ["CCAR-F"],
+      "pricing": "paid",
+      "priceNote": "전체 $49(1회 결제, 평생 이용, 10일 환불 보장)",
+      "questionCount": 400,
+      "languages": ["en"],
+      "operator": "CCA Practice Platforms",
+      "signupRequired": true,
+      "summary": "CCAR-F 시나리오형 연습문제 400개와 60문항 모의고사를 1회 결제로 제공하는 문제은행 사이트입니다.",
+      "highlights": [
+        "CCAR-F 400문항, 전 문항 해설 포함",
+        "10·20·30문항 연습 모드, 영역별 연습, 60문항 120분 모의고사",
+        "10문항 진단 테스트는 계정 없이, 55문항 샘플은 무료 계정으로 이용",
+        "무료 계정 3,386개 생성(사이트 자체 집계)"
+      ],
+      "caution": null,
+      "stars": null,
+      "updated": "2026-10-04",
+      "status": "live",
+      "verifiedAt": "2026-10-05",
+      "sources": [
+        "https://www.claudecertifiedarchitects.com/",
+        "https://www.claudecertifiedarchitects.com/register/",
+        "https://www.claudecertifiedarchitects.com/diagnostic/",
+        "https://www.claudecertifiedarchitects.com/refund/"
+      ],
+      "notes": "Homepage: '3,386 people have created a free account.' Pricing: '$49.00 One-time payment · Lifetime access', 'Powered by Stripe · 10-day money-back guarantee'; /refund/: full refund on request within 10 days of purchase. Free accounts draw from a 55-question sample ('Free accounts draw from a 55-question sample of the bank; enrolled accounts draw from all 400'); /diagnostic/: 'Free · No account needed', 10 questions. /register/ page only explains official registration via Anthropic Partner Academy and Pearson VUE ($125); it does not offer any workaround. Operator name from footer and terms ('CCA Practice Platforms', Illinois governing law). updated = date of the latest blog article listed on the homepage (October 4, 2026). States it is not affiliated with Anthropic."
+    },
+    {
+      "id": "certified-architect",
+      "name": "Certified Architect (certified-architect.com, 구 claudecertified.io)",
+      "url": "https://certified-architect.com/",
+      "category": "platform",
+      "certs": ["CCAR-F"],
+      "pricing": "free",
+      "priceNote": "무료(광고 게재)",
+      "questionCount": 1374,
+      "languages": ["en", "zh"],
+      "operator": null,
+      "signupRequired": true,
+      "summary": "CCAR-F 연습문제 1,374개와 영역별 학습 글 165편, 60문항 모의고사를 제공하는 광고 기반 학습 사이트입니다.",
+      "highlights": [
+        "CCAR-F 1,374문항, 학습 글 165편(영어·중국어)",
+        "60문항 90분 모의고사(합격선 72%, 실제 시험보다 30분 짧음)",
+        "학습 글·빠른 연습은 로그인 없이, 영역별 연습·모의고사는 무료 계정 필요",
+        "오답 노트, 치트시트 제공"
+      ],
+      "caution": "이용약관은 2026년 9월 10일부터 모든 기능이 무료이고 이용권 판매를 중단했다고 밝히지만, 홈페이지 FAQ에는 7일 무료 체험 후 유료 이용권($9.9~$29.9) 안내가 남아 있어 가격 안내가 페이지마다 다릅니다.",
+      "stars": null,
+      "updated": "2026-09-10",
+      "status": "moved",
+      "verifiedAt": "2026-10-05",
+      "sources": [
+        "https://claudecertified.io/",
+        "https://certified-architect.com/",
+        "https://certified-architect.com/zh/",
+        "https://certified-architect.com/about",
+        "https://certified-architect.com/terms",
+        "https://certified-architect.com/privacy",
+        "https://certified-architect.com/refund",
+        "https://certified-architect.com/cca-f-practice-questions",
+        "https://certified-architect.com/claude-certified-architect-mock-exam",
+        "https://certified-architect.com/blog/cca-foundations-exam-practice-questions-free"
+      ],
+      "notes": "claudecertified.io returns HTTP 301 to https://certified-architect.com/ (same product; search index shows the same page title under the old domain). Pricing is inconsistent across the site. Terms section 4: 'As of September 10, 2026, every feature is free and passes are no longer sold.' About: 'all of it is free. No trial, no card, nothing to buy. Ads keep the lights on.' Privacy (last updated September 10, 2026): 'The site is free to use and supported by advertising.' /pricing returns 302 to the homepage. But the homepage FAQ (also in its JSON-LD) still says 'a 7-day full-access trial (no card required) ... After the trial, one-time passes start at $9.9', the AccessGate script still contains the trial modal ('$9.9 for half a year, $19.9 for one year, or $29.9 lifetime'), /api/payment/plans still lists those three plans with Stripe and Waffo enabled, and /refund (updated August 29, 2026) still describes passes. pricing=free follows the dated terms and privacy policy; the paid path could not be ruled out without an account. Account: study-guide articles and the 'Quick Practice' / 'Advanced Practice' starter sets (/exam/claude-fundamentals/play, /exam/claude-advanced/play; 20 questions each embedded in the page) work without login; /claude-certified-architect-mock-exam/play redirects (302) to /auth/login, and the domain-practice loader (/cca-f-practice-questions/domain/N/play) shows 'Create free account' to signed-out users. Counts: About '1,374 Practice Questions', '165 Knowledge Articles ... available in English and Chinese'; domain counts 319+216+255+270+314 = 1,374. Mock: '60 questions, 90-minute time limit, 72% passing score'; FAQ: 'with a 90-minute timer and a 72% pass mark, so the pacing is slightly tighter than the real 120-minute exam' (previous caution moved to highlights; it is disclosed by the site). Shows Google AdSense and a sponsored Suno AI Music banner. States it is not affiliated with Anthropic and questions 'are not real exam questions'. updated = dated pricing change in terms and privacy policy."
+    },
+    {
+      "id": "ccaf-preparation",
+      "name": "CCAFPreparation",
+      "url": "https://www.ccafpreparation.com/",
+      "category": "platform",
+      "certs": ["CCAR-F"],
+      "pricing": "free",
+      "priceNote": "무료",
+      "questionCount": 408,
+      "languages": ["en"],
+      "operator": null,
+      "signupRequired": false,
+      "summary": "CCAR-F task statement별 강의 30개와 연습문제 408개, 모의고사, 플래시카드를 로그인 없이 무료로 제공하는 학습 사이트입니다.",
+      "highlights": [
+        "강의 30개, 연습문제 408개(시험 가이드 공식 샘플 12문항 포함)",
+        "플래시카드 385장, 치트시트 5종, 용어 219개",
+        "시험 가이드와 최신 문서의 차이를 정리한 divergence log",
+        "로그인 없이 이용"
+      ],
+      "caution": null,
+      "stars": null,
+      "updated": null,
+      "status": "live",
+      "verifiedAt": "2026-10-05",
+      "sources": [
+        "https://ccafpreparation.com/",
+        "https://www.ccafpreparation.com/",
+        "https://www.ccafpreparation.com/about",
+        "https://www.ccafpreparation.com/practice",
+        "https://www.ccafpreparation.com/mock-exam"
+      ],
+      "notes": "ccafpreparation.com redirects to www.ccafpreparation.com. '408 practice questions ... Including the 12 official sample items verbatim' (the sample items published in the official exam guide). /practice lists 396 original questions by domain; /mock-exam says questions 'are drawn from a bank of 408' (396 + 12 official samples). The official CCAR-F Exam Guide v1.0 contains exactly 12 sample questions. About: 'The twelve sample questions published in the exam guide appear verbatim; everything else is original.' 'Free, no login.' Optional tip link is the only monetisation ('no advertising'). Independent, not affiliated with Anthropic; no operator name published."
+    },
+    {
+      "id": "claude-architect-guide",
+      "name": "ClaudeArchitectGuide.com",
+      "url": "https://claudearchitectguide.com/",
+      "category": "question-bank",
+      "certs": ["CCAR-F", "CCAR-P", "CCDV-F"],
+      "pricing": "free",
+      "priceNote": "무료",
+      "questionCount": 600,
+      "languages": ["en"],
+      "operator": "Muhammad Junaid",
+      "signupRequired": false,
+      "summary": "CCAR-P, CCAR-F, CCDV-F 세 시험의 자체 제작 문제 600개와 시간제한 모의고사를 계정 없이 무료로 제공하는 연습 사이트입니다.",
+      "highlights": [
+        "3개 시험 600문항(시험별 200문항)",
+        "공개 블루프린트 93개 목표별 연습과 점수 리포트",
+        "기록은 브라우저 로컬 저장소에만 보관",
+        "CCAO-F 문제은행은 없음"
+      ],
+      "caution": "CCAR-F 모의고사는 65문항이며 사이트는 공개된 시험 가이드(블루프린트)가 65문항 형식이라고 설명하지만, 공식 시험 가이드 v1.0에는 CCAR-F 문항 수가 60개로 적혀 있습니다.",
+      "stars": null,
+      "updated": null,
+      "status": "live",
+      "verifiedAt": "2026-10-05",
+      "sources": [
+        "https://claudearchitectguide.com/",
+        "https://claudearchitectguide.com/ccar-f",
+        "https://claudearchitectguide.com/ccar-p",
+        "https://claudearchitectguide.com/ccdv-f",
+        "https://claudearchitectguide.com/about",
+        "https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification",
+        "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+      ],
+      "notes": "Homepage: 'Free practice exams for 3 of Anthropic's Claude certifications, with 600 original questions between them tagged to all 93 objectives'; each exam page says 200 questions; 'The Associate exam ... has no practice bank here' (/ccao-f returns 404). 'No account, no sign-up'; progress kept in browser local storage. Built by Muhammad Junaid (About: Senior Forward Deployed Engineer at 10Pearls; says he holds Claude Certified Architect, Professional). Caution evidence: /ccar-f says 'with a 65-item timed mock' and 'The published CCAR-F blueprint describes a 65-question form sat in 120 minutes', but the official CCAR-F Exam Guide v1.0 (PDF linked from the Anthropic Partner Academy certification page) states 'Number of items 60'. Its CCAR-P (63) and CCDV-F (53) mock lengths match the official v1.0 guides."
+    },
+    {
+      "id": "ccafoundations",
+      "name": "The CCA-F Programme (CCAFoundations)",
+      "url": "https://ccafoundations.com/",
+      "category": "guide",
+      "certs": ["CCAR-F"],
+      "pricing": "paid",
+      "priceNote": "£49(출시가, 정가 £79, 1회 결제, VAT 별도)",
+      "questionCount": 550,
+      "languages": ["en"],
+      "operator": "InfoSecAI Limited",
+      "signupRequired": true,
+      "summary": "CCAR-F 대비 298쪽 학습 매뉴얼(PDF), 모의고사 5회분 책자, 550문항 웹 테스트 엔진을 묶어 판매하는 유료 학습 패키지입니다.",
+      "highlights": [
+        "298쪽 매뉴얼, 153쪽 모의고사 책자(60문항 5회분)",
+        "550문항 테스트 엔진, 플래시카드 150장, 실습 10개",
+        "무료 20문항 진단 테스트와 12쪽 샘플 제공"
+      ],
+      "caution": null,
+      "stars": null,
+      "updated": null,
+      "status": "live",
+      "verifiedAt": "2026-10-05",
+      "sources": [
+        "https://ccafoundations.com/",
+        "https://ccafoundations.com/refunds",
+        "https://find-and-update.company-information.service.gov.uk/company/16870376",
+        "https://anthropic-partners.skilljar.com/page/faq-certifications"
+      ],
+      "notes": "'Launch price £49 Introductory price · standard price £79 after the launch period · one-time purchase'; 'Prices exclude any applicable VAT'. Free diagnostic: 'Twenty questions ... No purchase required', 'No card. No account.' /sample serves the 12-page preview PDF directly. Published by InfoSecAI Limited (England and Wales, company no. 16870376; Companies House lists INFOSECAI LTD under that number). /refunds: sold through Lemon Squeezy; refunds 'normally' granted within 14 days 'where little or no use has been made'. /portal/engine redirects to /login. States questions are original, not leaked, and not affiliated with Anthropic. signupRequired=true refers to purchase of the full programme. Minor outdated line in its FAQ: 'Registration, the free official courses, and the official practice exam live on Anthropic's certification platform at anthropic.skilljar.com', but the official certification FAQ (anthropic-partners.skilljar.com/page/faq-certifications) says 'The practice exam available on the previous platform was retired in the move to Pearson.' Kept in notes, not as a caution, because the product's exam facts (60 items, 120 minutes, 720/1,000) match the official v1.0 guide."
+    },
+    {
+      "id": "claude-certified-architect-dev",
+      "name": "ClaudeCertifiedArchitect.dev",
+      "url": "https://claudecertifiedarchitect.dev/",
+      "category": "question-bank",
+      "certs": ["CCAR-F"],
+      "pricing": "paid",
+      "priceNote": "$24.99(1회 결제, 평생 이용, 환불 불가)",
+      "questionCount": 1042,
+      "languages": ["en"],
+      "operator": null,
+      "signupRequired": true,
+      "summary": "CCAR-F 시나리오형 연습문제 1,042개와 60문항 모의고사, 난이도 조절 기능을 1회 결제로 제공하는 문제은행 사이트입니다.",
+      "highlights": [
+        "CCAR-F 1,042문항, 전 문항 해설 포함",
+        "60문항 120분 모의고사 무제한, 환산 점수 표시",
+        "정답률 80% 이상이면 난이도 상향, 50% 미만이면 하향",
+        "구매 전 무료 15문항(영역별 3문항, 회원가입 필요)"
+      ],
+      "caution": "모의고사를 'Official Exam Simulation'으로 소개하고 그 점수가 실제 시험 당일 점수와 같다고 설명하지만, 사이트는 Anthropic과 관련이 없으며 공식 시험 가이드는 환산 점수 계산 방식을 공개하지 않습니다.",
+      "stars": null,
+      "updated": null,
+      "status": "live",
+      "verifiedAt": "2026-10-05",
+      "sources": [
+        "https://claudecertifiedarchitect.dev/",
+        "https://claudecertifiedarchitect.dev/terms",
+        "https://claudecertifiedarchitect.dev/free-practice",
+        "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
+      ],
+      "notes": "'$24.99 for lifetime access', 'one-time payment · all sales final'; terms: 'All sales are final and purchases are non-refundable.' 'you can take 15 free questions (3 from each of the 5 domains) before purchasing. No credit card required to sign up.' /free-practice lists 'Results after upgrading' among what the free set includes (not tested). Adaptive difficulty: 'After 5+ questions, if you're above 80% it increases difficulty; below 50% it decreases.' Caution evidence: feature heading 'Official Exam Simulation' and 'Our simulator replicates the real weighting — so the number you see here is the number you'll see on exam day.' The official CCAR-F Exam Guide v1.0 only says 'Scaled scoring models help equate scores across multiple exam forms' and publishes no conversion. Team volume pricing on request. Links to a separate site, claudemockexams.com, for the other three exams (not covered here). States it is not affiliated with Anthropic."
+    }
+  ]
+}

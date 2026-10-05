@@ -1,0 +1,294 @@
+---
+import Base from '../layouts/Base.astro'
+import SourceList from '../components/SourceList.astro'
+import { asOf, certs, policies } from '../lib/data'
+import { fmtDate, fmtUsd, url } from '../lib/format'
+
+const toc = [
+  { id: 'eligibility', label: '응시 자격' },
+  { id: 'steps', label: '등록 절차' },
+  { id: 'delivery', label: '시험 방식' },
+  { id: 'language', label: '시험 언어' },
+  { id: 'results', label: '결과와 배지' },
+  { id: 'id', label: '신분증' },
+  { id: 'retake', label: '재응시' },
+  { id: 'cancel', label: '일정 변경과 취소' },
+  { id: 'renewal', label: '갱신' },
+  { id: 'timeline', label: '변경 이력' },
+]
+---
+
+<Base
+  title="응시 안내"
+  description="Claude 인증 시험의 응시 자격(Claude Partner Network), 등록 절차, 시험 방식과 언어, 재응시·취소·갱신 규정을 공식 문서 기준으로 정리했습니다."
+  current="exam"
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">{fmtDate(asOf)} 기준 · Anthropic Partner Academy, Pearson VUE 안내</p>
+      <h1>응시 자격과 절차</h1>
+      <p class="lead">
+        시험 등록은 Anthropic Partner Academy에서, 예약과 응시는 Pearson VUE에서 합니다. 규정은 바뀔 수 있으니 등록 전에 공식 페이지를 다시
+        확인하세요.
+      </p>
+    </header>
+
+    <div class="layout">
+      <nav class="toc" aria-label="이 페이지 목차">
+        <ol>
+          {
+            toc.map((t) => (
+              <li>
+                <a href={`#${t.id}`}>{t.label}</a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+
+      <div class="content">
+        <section id="eligibility" class="block" aria-labelledby="eligibility-h">
+          <h2 id="eligibility-h">응시 자격</h2>
+          <ul class="bullets">
+            {policies.eligibilityKo.map((s) => <li>{s}</li>)}
+          </ul>
+          <div class="callout">
+            <strong>파트너 소속이 아니라면</strong>
+            <p>
+              일부 커뮤니티와 개인이 파트너 이메일을 발급해 주거나 자기 소속 조직을 통해 응시하게 해 주겠다고 안내합니다. Anthropic이 이런 방식을
+              인정한다고 확인된 바는 없습니다. 공식 FAQ는 응시하려면 파트너 조직에서 일해야 하느냐는 질문에 '그렇다(Yes)'고 답하고, 인증 약관(Certification Terms and Conditions)은 약관 위반이나 부정행위가 있다고 판단되거나 소속 파트너가 프로그램에서 정상 자격을 잃으면 인증을 취소할 수 있다고 정합니다. 이 사이트는 이런 경로를 권하지 않습니다. 정식 경로는 소속 회사가 Claude Partner Network에 가입하는 것입니다.
+            </p>
+          </div>
+        </section>
+
+        <section id="steps" class="block" aria-labelledby="steps-h">
+          <h2 id="steps-h">등록 절차</h2>
+          <ol class="steps">
+            {policies.registrationStepsKo.map((s) => <li>{s}</li>)}
+          </ol>
+          <div class="fees">
+            <h3>응시료(정가)</h3>
+            <ul>
+              {
+                certs.map((c) => (
+                  <li>
+                    <a href={url(`certs/${c.slug}/`)}>{c.nameEn.replace('Claude Certified ', '')}</a>
+                    <span class="code-chip">{c.code}</span>
+                    <strong>{fmtUsd(c.feeUsd)}</strong>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </section>
+
+        <section id="delivery" class="block prose" aria-labelledby="delivery-h">
+          <h2 id="delivery-h">시험 방식</h2>
+          <p>{policies.deliveryKo}</p>
+        </section>
+
+        <section id="language" class="block prose" aria-labelledby="language-h">
+          <h2 id="language-h">시험 언어</h2>
+          <p>{policies.languageKo}</p>
+        </section>
+
+        {
+          policies.resultsKo && (
+            <section id="results" class="block prose" aria-labelledby="results-h">
+              <h2 id="results-h">결과와 배지</h2>
+              <p>{policies.resultsKo}</p>
+            </section>
+          )
+        }
+
+        {
+          policies.idRequirementsKo && (
+            <section id="id" class="block prose" aria-labelledby="id-h">
+              <h2 id="id-h">신분증</h2>
+              <p>{policies.idRequirementsKo}</p>
+            </section>
+          )
+        }
+
+        <section id="retake" class="block" aria-labelledby="retake-h">
+          <h2 id="retake-h">재응시</h2>
+          <ul class="bullets">
+            {policies.retakeKo.map((s) => <li>{s}</li>)}
+          </ul>
+        </section>
+
+        <section id="cancel" class="block prose" aria-labelledby="cancel-h">
+          <h2 id="cancel-h">일정 변경과 취소</h2>
+          <p>{policies.cancellationKo}</p>
+        </section>
+
+        <section id="renewal" class="block prose" aria-labelledby="renewal-h">
+          <h2 id="renewal-h">갱신</h2>
+          <p>{policies.renewalKo}</p>
+        </section>
+
+        <section id="timeline" class="block" aria-labelledby="timeline-h">
+          <h2 id="timeline-h">변경 이력</h2>
+          <ol class="timeline" role="list">
+            {
+              policies.timeline.map((t) => (
+                <li>
+                  <time datetime={t.date}>
+                    {fmtDate(t.date)}
+                    {t.date > asOf && <span class="upcoming">예정</span>}
+                  </time>
+                  <p>
+                    {t.eventKo}{' '}
+                    <a class="src" href={t.source} rel="noopener noreferrer">
+                      출처
+                    </a>
+                  </p>
+                </li>
+              ))
+            }
+          </ol>
+        </section>
+
+        <SourceList sources={policies.sources} label="이 페이지의 출처" />
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .layout {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+  .toc {
+    position: sticky;
+    top: 84px;
+    font-size: 0.92rem;
+  }
+  .toc ol {
+    list-style: none;
+    display: grid;
+    gap: 2px;
+    border-left: 1px solid var(--line);
+  }
+  .toc a {
+    display: block;
+    padding: 4px 12px;
+    color: var(--ink-2);
+    text-decoration: none;
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+  }
+  .toc a:hover {
+    color: var(--ink);
+    border-left-color: var(--line-strong);
+  }
+  @media (max-width: 900px) {
+    .toc {
+      position: static;
+    }
+    .toc ol {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-left: 0;
+    }
+    .toc a {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px 12px;
+      margin: 0;
+    }
+  }
+  .content {
+    min-width: 0;
+    max-width: 48rem;
+  }
+  .block {
+    padding: 8px 0 36px;
+    scroll-margin-top: 84px;
+  }
+  .block h2 {
+    margin-bottom: 14px;
+  }
+  .bullets {
+    padding-left: 1.2em;
+    display: grid;
+    gap: 8px;
+  }
+  .bullets + .callout {
+    margin-top: 18px;
+  }
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 12px 16px 12px 52px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 14px;
+    top: 12px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--accent-wash);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: grid;
+    place-items: center;
+  }
+  .fees {
+    margin-top: 20px;
+  }
+  .fees h3 {
+    margin-bottom: 8px;
+  }
+  .fees ul {
+    list-style: none;
+    display: grid;
+    gap: 6px;
+  }
+  .fees li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .fees strong {
+    margin-left: auto;
+  }
+  .upcoming {
+    margin-left: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-wash);
+    border-radius: 999px;
+    padding: 1px 8px;
+  }
+  .timeline p {
+    color: var(--ink-2);
+  }
+  .src {
+    font-size: 0.82rem;
+  }
+</style>

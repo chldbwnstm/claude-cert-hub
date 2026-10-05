@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro'
+import { url } from '../lib/format'
+---
+
+<Base title="페이지를 찾을 수 없습니다">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">404</p>
+      <h1>페이지를 찾을 수 없습니다</h1>
+      <p class="lead">주소가 바뀌었거나 없는 페이지입니다. 아래에서 찾아보세요.</p>
+    </header>
+    <ul class="links">
+      <li><a href={url('')}>홈</a></li>
+      <li><a href={url('certs/')}>인증 4종 비교</a></li>
+      <li><a href={url('resources/')}>학습 자료 모음</a></li>
+      <li><a href={url('exam/')}>응시 자격과 절차</a></li>
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .links {
+    padding-left: 1.2em;
+    display: grid;
+    gap: 6px;
+  }
+</style>

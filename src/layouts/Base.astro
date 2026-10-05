@@ -1,0 +1,110 @@
+---
+import '../styles/global.css'
+import { asOf } from '../lib/data'
+import { ISSUES_URL, SITE_NAME, fmtDate, url } from '../lib/format'
+
+interface Props {
+  title?: string
+  description?: string
+  current?: 'home' | 'certs' | 'roadmap' | 'resources' | 'exam' | 'about'
+}
+
+const {
+  title,
+  description = 'Anthropic의 Claude 인증 4종(Associate, Developer, Architect Foundations, Architect Professional)의 시험 정보, 응시 자격, 준비 순서와 학습 자료를 한국어로 정리한 비공식 사이트입니다.',
+  current,
+} = Astro.props
+
+const fullTitle = title ? `${title} | ${SITE_NAME} (비공식)` : `${SITE_NAME}: Claude 인증 준비 정보 (비공식)`
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const ogImage = new URL(url('og.png'), Astro.site)
+
+const nav = [
+  { key: 'certs', href: 'certs/', label: '인증 비교' },
+  { key: 'roadmap', href: 'roadmap/', label: '준비 로드맵' },
+  { key: 'resources', href: 'resources/', label: '학습 자료' },
+  { key: 'exam', href: 'exam/', label: '응시 안내' },
+  { key: 'about', href: 'about/', label: '소개' },
+] as const
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={`${SITE_NAME} (비공식)`} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="클로드 자격증 허브: Claude 인증 4종, 준비 정보를 한곳에 (비공식)" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f9f8f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={url('sitemap-index.xml')} />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">본문으로 건너뛰기</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href={url('')} aria-label={`${SITE_NAME} 홈`}>
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#256abf"></rect>
+            <rect x="7" y="7" width="7.5" height="7.5" rx="2" fill="#fff"></rect>
+            <rect x="17.5" y="7" width="7.5" height="7.5" rx="2" fill="#fff" opacity="0.75"></rect>
+            <rect x="7" y="17.5" width="7.5" height="7.5" rx="2" fill="#fff" opacity="0.75"></rect>
+            <rect x="17.5" y="17.5" width="7.5" height="7.5" rx="2" fill="#fff" opacity="0.5"></rect>
+          </svg>
+          <span>{SITE_NAME}</span>
+          <span class="badge-unofficial">비공식</span>
+        </a>
+        <nav class="site-nav" aria-label="주요 메뉴">
+          <ul>
+            {
+              nav.map((item) => (
+                <li>
+                  <a href={url(item.href)} aria-current={current === item.key ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          {SITE_NAME}는 Anthropic과 관계없는 비공식 정보 사이트입니다. Claude는 Anthropic의 상표입니다. 시험 정보는 {
+            fmtDate(asOf)
+          } 기준이며, 공식 시험 가이드와 Anthropic Partner Academy 안내가 우선합니다.
+        </p>
+        <nav aria-label="바닥글 메뉴">
+          <a href={url('about/')}>소개와 면책</a>
+          <a href={url('about/#method')}>정보 확인 방법</a>
+          <a href={ISSUES_URL} rel="noopener noreferrer">정정 요청</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

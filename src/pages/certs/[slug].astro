@@ -1,0 +1,346 @@
+---
+import Base from '../../layouts/Base.astro'
+import DomainBars from '../../components/DomainBars.astro'
+import ResourceCard from '../../components/ResourceCard.astro'
+import SourceList from '../../components/SourceList.astro'
+import {
+  asOf,
+  certs,
+  officialStudyMinutes,
+  recommendedCourses,
+  resourcesFor,
+  type Cert,
+} from '../../lib/data'
+import { certEditorial } from '../../lib/editorial'
+import { fmtDate, fmtMinutes, fmtUsd, url } from '../../lib/format'
+
+export function getStaticPaths() {
+  return certs.map((cert) => ({ params: { slug: cert.slug }, props: { cert } }))
+}
+
+interface Props {
+  cert: Cert
+}
+
+const { cert } = Astro.props
+const ed = certEditorial[cert.code]
+const shortName = cert.nameEn.replace('Claude Certified ', '')
+const courses = recommendedCourses(cert)
+const related = resourcesFor(cert.code)
+const shown = related.filter((r) => r.status === 'live').slice(0, 6)
+const index = certs.findIndex((c) => c.code === cert.code)
+const prev = certs[index - 1]
+const next = certs[index + 1]
+---
+
+<Base
+  title={`${shortName} (${cert.code})`}
+  description={`Claude Certified ${shortName}(${cert.code}) 시험의 응시료, 문항 수, 시험 영역 비중, 공식 준비 강좌와 학습 자료를 정리했습니다.`}
+  current="certs"
+>
+  <div class="wrap">
+    <header class="page-head">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href={url('certs/')}>인증 비교</a> › {cert.code}
+      </nav>
+      <div class="title-row">
+        <span class="code-chip">{cert.code}</span>
+        <span class="muted small">{cert.nameKo}</span>
+      </div>
+      <h1>{shortName}</h1>
+      <p class="lead">{cert.audienceKo}</p>
+    </header>
+
+    <section aria-labelledby="facts-title">
+      <h2 id="facts-title" class="sr-only">시험 기본 정보</h2>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">응시료(정가)</div>
+          <div class="stat-value">{fmtUsd(cert.feeUsd)}</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">문항 수</div>
+          <div class="stat-value">{cert.items}<small>개</small></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">시험 시간</div>
+          <div class="stat-value">{cert.durationMin}<small>분</small></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">합격선</div>
+          <div class="stat-value">{cert.passingScore}<small>/ 1,000</small></div>
+        </div>
+        {
+          cert.validityMonths && (
+            <div class="stat">
+              <div class="stat-label">유효기간</div>
+              <div class="stat-value">{cert.validityMonths}<small>개월</small></div>
+            </div>
+          )
+        }
+      </div>
+    </section>
+
+    <div class="cols">
+      <div class="main-col">
+        <section class="section" aria-labelledby="domains-title">
+          <h2 id="domains-title">시험 영역</h2>
+          <p class="muted small sub">
+            {cert.domains.length}개 영역, 비중이 큰 순서입니다. 문항 수는 비중에 전체 {cert.items}문항을 곱해 어림한 값입니다.
+          </p>
+          <DomainBars domains={cert.domains} items={cert.items} label={`${cert.code} 시험 영역별 비중`} showEnglish />
+        </section>
+
+        <section class="section prose" aria-labelledby="format-title">
+          <h2 id="format-title">문항 형식</h2>
+          <p>{cert.questionFormatKo}</p>
+          {cert.scenarioNoteKo && <p>{cert.scenarioNoteKo}</p>}
+        </section>
+
+        <section class="section prose" aria-labelledby="exp-title">
+          <h2 id="exp-title">권장 경력과 선수 조건</h2>
+          <p>{cert.recommendedExperienceKo}</p>
+          <p>{cert.prerequisitesKo}</p>
+          {
+            cert.countsTowardPartnerTier === false && (
+              <p class="muted">이 인증은 Claude Partner Network의 파트너 티어 산정에 반영되지 않습니다.</p>
+            )
+          }
+        </section>
+
+        <section class="section" aria-labelledby="prep-title">
+          <h2 id="prep-title">공식 준비 자료</h2>
+          <div class="prep-list">
+            {
+              cert.examGuideUrl && (
+                <div class="card prep-item">
+                  <h3>
+                    <a href={cert.examGuideUrl} rel="noopener noreferrer">
+                      시험 가이드(Exam Guide) PDF
+                    </a>
+                  </h3>
+                  <p class="small muted">
+                    {cert.examGuideVersion ?? '버전 정보 없음'} · 출제 영역, 세부 항목, 샘플 문제가 들어 있습니다. 공부를 시작하기 전에 먼저
+                    읽으세요.
+                  </p>
+                </div>
+              )
+            }
+            {
+              cert.officialPrep ? (
+                <div class="card prep-item">
+                  <h3>
+                    <a href={cert.officialPrep.url} rel="noopener noreferrer">
+                      {cert.officialPrep.title}
+                    </a>
+                  </h3>
+                  <p class="small muted">
+                    {cert.officialPrep.lessons && `레슨 ${cert.officialPrep.lessons}개`}
+                    {cert.officialPrep.minutes && ` · ${fmtMinutes(cert.officialPrep.minutes)}`}
+                  </p>
+                  {cert.officialPrep.noteKo && <p class="small">{cert.officialPrep.noteKo}</p>}
+                </div>
+              ) : (
+                <div class="card prep-item">
+                  <h3>전용 준비 과정 없음</h3>
+                  <p class="small">
+                    이 시험은 별도 준비 과정 대신 Anthropic이 아래 무료 강좌 목록을 안내합니다.
+                  </p>
+                </div>
+              )
+            }
+          </div>
+
+          {
+            courses.length > 0 && (
+              <>
+                <h3 class="courses-title">권장 무료 강좌 {courses.length}개</h3>
+                <ol class="courses" role="list">
+                  {courses.map((c) => (
+                    <li>
+                      <div class="course-top">
+                        <a href={c.url} rel="noopener noreferrer">
+                          {c.title}
+                        </a>
+                        <span class="small muted">
+                          {c.minutes ? fmtMinutes(c.minutes) : '시간 미표시'}
+                          {c.certificate && ' · 수료증'}
+                        </span>
+                      </div>
+                      <p class="small">{c.summaryKo}</p>
+                    </li>
+                  ))}
+                </ol>
+                <p class="small muted">
+                  {cert.officialPrep ? '권장 강좌와 공식 준비 과정에' : '권장 강좌에'} 표시된 시간을 더하면 {fmtMinutes(officialStudyMinutes(cert))}입니다.
+                </p>
+              </>
+            )
+          }
+        </section>
+      </div>
+
+      <aside class="side-col" aria-labelledby="estimate-title">
+        <div class="card estimate">
+          <h2 id="estimate-title">예상 학습 시간</h2>
+          <p class="est-value">{ed.studyHours}</p>
+          <p class="small muted">주 7~8시간 공부하면 {ed.studyWeeks}</p>
+          <p class="small">{ed.estimateNote}</p>
+          <p class="small muted">편집자 추정입니다.</p>
+        </div>
+        <div class="card estimate">
+          <h2 class="h-small">다음 단계</h2>
+          <ul class="side-links">
+            <li><a href={url('roadmap/')}>준비 로드맵 보기</a></li>
+            <li><a href={url('exam/')}>응시 자격과 등록 절차</a></li>
+            <li><a href={url(`resources/?cert=${cert.code}`)}>이 인증 학습 자료 {related.length}개</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <section class="section" aria-labelledby="res-title">
+      <div class="section-head">
+        <h2 id="res-title">이 인증을 다루는 자료</h2>
+        <a href={url(`resources/?cert=${cert.code}`)}>전체 {related.length}개 보기 →</a>
+      </div>
+      <div class="grid grid-3">
+        {shown.map((r) => <ResourceCard resource={r} />)}
+      </div>
+      <p class="small muted note">대부분 개인이나 업체가 만든 비공식 자료입니다. 숫자는 각 사이트가 밝힌 값입니다.</p>
+    </section>
+
+    <nav class="pager" aria-label="다른 인증">
+      {
+        prev ? (
+          <a href={url(`certs/${prev.slug}/`)} class="card card-link">
+            <span class="small muted">← 이전</span>
+            <span>{prev.nameEn.replace('Claude Certified ', '')}</span>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        next && (
+          <a href={url(`certs/${next.slug}/`)} class="card card-link to-right">
+            <span class="small muted">다음 →</span>
+            <span>{next.nameEn.replace('Claude Certified ', '')}</span>
+          </a>
+        )
+      }
+    </nav>
+
+    <p class="small muted asof">시험 정보 확인: {fmtDate(asOf)}</p>
+    <SourceList sources={cert.sources} />
+  </div>
+</Base>
+
+<style>
+  .title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0 8px;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 32px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .cols {
+      grid-template-columns: 1fr;
+    }
+  }
+  .side-col {
+    position: sticky;
+    top: 84px;
+    display: grid;
+    gap: 14px;
+    margin-top: 36px;
+  }
+  .sub {
+    margin: 6px 0 18px;
+  }
+  .estimate {
+    display: grid;
+    gap: 6px;
+  }
+  .estimate h2,
+  .h-small {
+    font-size: 1rem;
+  }
+  .est-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .side-links {
+    list-style: none;
+    display: grid;
+    gap: 6px;
+  }
+  .prep-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .prep-item {
+    display: grid;
+    gap: 4px;
+  }
+  .courses-title {
+    margin: 28px 0 12px;
+  }
+  .courses {
+    list-style: none;
+    display: grid;
+    gap: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    margin-bottom: 10px;
+  }
+  .courses li {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .courses li:last-child {
+    border-bottom: 0;
+  }
+  .course-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 12px;
+  }
+  .course-top a {
+    font-weight: 650;
+  }
+  .courses p {
+    color: var(--ink-2);
+    margin-top: 2px;
+  }
+  .note {
+    margin-top: 12px;
+  }
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .pager a {
+    gap: 2px;
+    font-weight: 650;
+  }
+  .to-right {
+    text-align: right;
+    grid-column: 2;
+  }
+  .asof {
+    margin: 32px 0 8px;
+  }
+</style>

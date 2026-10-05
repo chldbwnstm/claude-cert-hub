@@ -1,0 +1,115 @@
+---
+// Horizontal bar chart of exam domain weights. One series, so one color and no legend;
+// every bar carries its value as text, so the list itself is the table view.
+import type { Domain } from '../lib/data'
+import { fmtPercent } from '../lib/format'
+
+interface Props {
+  domains: Domain[]
+  items: number
+  label: string
+  /** Shared scale for small multiples; defaults to this chart's largest weight. */
+  max?: number
+  showEnglish?: boolean
+}
+
+const { domains, items, label, max, showEnglish = false } = Astro.props
+const scale = max ?? Math.max(...domains.map((d) => d.weight))
+const sorted = [...domains].sort((a, b) => b.weight - a.weight)
+
+function approxItems(weight: number) {
+  const n = Math.round((weight / 100) * items)
+  return n < 1 ? '1문항 미만' : `약 ${n}문항`
+}
+---
+
+<figure class="domain-bars">
+  <figcaption class="sr-only">{label}</figcaption>
+  <ol>
+    {
+      sorted.map((d) => (
+        <li>
+          <div class="dlabel">
+            <span class="dname">{d.nameKo}</span>
+            {showEnglish && (
+              <span class="den" lang="en">
+                {d.nameEn}
+              </span>
+            )}
+          </div>
+          <div class="drow">
+            <span class="dbar" style={`--w:${(d.weight / scale).toFixed(4)}`} aria-hidden="true" />
+            <span class="dval">
+              <strong>{fmtPercent(d.weight)}</strong>
+              <span class="dapprox">{approxItems(d.weight)}</span>
+            </span>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</figure>
+
+<style>
+  .domain-bars {
+    margin: 0;
+  }
+  ol {
+    list-style: none;
+    display: grid;
+    gap: 14px;
+  }
+  .dlabel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 8px;
+    font-size: 0.93rem;
+    line-height: 1.45;
+  }
+  .dname {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .den {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .drow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 5px;
+    min-height: 18px;
+    border-left: 1px solid var(--line-strong);
+  }
+  .dbar {
+    display: block;
+    flex: none;
+    height: 12px;
+    width: calc((100% - 132px) * var(--w));
+    min-width: 2px;
+    background: var(--bar);
+    border-radius: 0 4px 4px 0;
+    transition: background-color 0.15s ease;
+  }
+  li:hover .dbar {
+    background: var(--bar-hover);
+  }
+  .dval {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    white-space: nowrap;
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .dval strong {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .dapprox {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+</style>

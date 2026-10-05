@@ -1,0 +1,323 @@
+---
+import Base from '../layouts/Base.astro'
+import ResourceCard from '../components/ResourceCard.astro'
+import { asOf, CATEGORY_ORDER, CERT_ORDER, isKorean, resources, type Pricing } from '../lib/data'
+import { CATEGORY_LABEL, CERT_SHORT, fmtDate, ISSUES_URL, PRICING_LABEL, url } from '../lib/format'
+
+const groups = CATEGORY_ORDER.map((cat) => ({ cat, items: resources.filter((r) => r.category === cat) })).filter(
+  (g) => g.items.length > 0,
+)
+const pricingOrder: Pricing[] = ['free', 'freemium', 'trial', 'paid']
+const countBy = (pred: (r: (typeof resources)[number]) => boolean) => resources.filter(pred).length
+const koCount = countBy(isKorean)
+---
+
+<Base
+  title="학습 자료"
+  description={`Claude 인증 준비 사이트, 문제은행, 강의, 교재, GitHub 저장소 ${resources.length}개를 인증, 유형, 가격, 언어별로 찾아볼 수 있습니다.`}
+  current="resources"
+>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">{fmtDate(asOf)} 확인 · 자료 {resources.length}개</p>
+      <h1>학습 자료 모음</h1>
+      <p class="lead">
+        Claude 인증 준비에 쓸 수 있는 사이트, 강의, 교재, 저장소를 모았습니다. AI 도구(Claude)로 각 항목의 내용과 가격을 확인했고, 별도 검토 단계에서
+        한 번 더 확인했습니다. 공식 발표를 빼면 대부분 개인이나 업체가 만든 비공식 자료이고, 문항 수나 학습자 수는 각 사이트가 밝힌
+        값입니다.
+      </p>
+    </header>
+
+    <form class="filters" data-filters role="search" aria-label="학습 자료 필터" hidden>
+      <div class="f-search">
+        <label for="f-q">검색</label>
+        <input id="f-q" type="search" name="q" placeholder="이름, 내용으로 검색" autocomplete="off" />
+      </div>
+      <div class="f-field">
+        <label for="f-cert">인증</label>
+        <select id="f-cert" name="cert">
+          <option value="">전체</option>
+          {
+            CERT_ORDER.map((c) => (
+              <option value={c}>
+                {c} · {CERT_SHORT[c]} ({countBy((r) => r.certs.includes(c))})
+              </option>
+            ))
+          }
+        </select>
+      </div>
+      <div class="f-field">
+        <label for="f-type">유형</label>
+        <select id="f-type" name="type">
+          <option value="">전체</option>
+          {
+            groups.map((g) => (
+              <option value={g.cat}>
+                {CATEGORY_LABEL[g.cat]} ({g.items.length})
+              </option>
+            ))
+          }
+        </select>
+      </div>
+      <div class="f-field">
+        <label for="f-price">가격</label>
+        <select id="f-price" name="price">
+          <option value="">전체</option>
+          {
+            pricingOrder.map((p) => (
+              <option value={p}>
+                {PRICING_LABEL[p]} ({countBy((r) => r.pricing === p)})
+              </option>
+            ))
+          }
+        </select>
+      </div>
+      <label class="f-check">
+        <input type="checkbox" name="lang" value="ko" />
+        한국어 자료만 ({koCount})
+      </label>
+      <button type="button" class="f-reset" data-reset>초기화</button>
+    </form>
+
+    <p class="f-count" aria-live="polite" aria-atomic="true">
+      <span data-count>{resources.length}</span>개 자료
+    </p>
+
+    <div class="results">
+      {
+        groups.map((g) => (
+          <section class="rgroup" data-group={g.cat} aria-labelledby={`g-${g.cat}`}>
+            <h2 id={`g-${g.cat}`}>
+              {CATEGORY_LABEL[g.cat]} <span class="gcount" data-group-count>{g.items.length}</span>
+            </h2>
+            <div class="grid grid-3">
+              {g.items.map((r) => (
+                <ResourceCard resource={r} />
+              ))}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+
+    <div class="empty" data-empty hidden>
+      <p>조건에 맞는 자료가 없습니다.</p>
+      <button type="button" class="btn btn-secondary" data-reset>필터 초기화</button>
+    </div>
+
+    <aside class="callout callout-info excluded" aria-label="싣지 않은 자료">
+      <strong>싣지 않은 자료</strong>
+      <p>
+        실제 시험 문제를 판다고 광고하는 사이트(이른바 덤프)와, 실제 시험 자료에서 가져왔다고 밝힌 문항을 옮긴 저장소는 싣지 않았습니다.
+        시험에 등록하면 시험 문항을 어떤 형태로도 공유하거나 복제하거나 논의하지 않겠다는 정책에 동의하게 됩니다. 빠진 자료나 바뀐 정보가
+        있으면 <a href={ISSUES_URL} rel="noopener noreferrer">GitHub 이슈</a>로 알려 주세요.
+      </p>
+    </aside>
+  </div>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-filters]')
+  if (form) {
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-card]'))
+    const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-group]'))
+    const countEl = document.querySelector<HTMLElement>('[data-count]')
+    const emptyEl = document.querySelector<HTMLElement>('[data-empty]')
+    const q = form.elements.namedItem('q') as HTMLInputElement
+    const cert = form.elements.namedItem('cert') as HTMLSelectElement
+    const type = form.elements.namedItem('type') as HTMLSelectElement
+    const price = form.elements.namedItem('price') as HTMLSelectElement
+    const lang = form.elements.namedItem('lang') as HTMLInputElement
+
+    const setSelect = (select: HTMLSelectElement, value: string | null) => {
+      select.value = value && Array.from(select.options).some((o) => o.value === value) ? value : ''
+    }
+
+    const readParams = () => {
+      const params = new URLSearchParams(location.search)
+      q.value = params.get('q') ?? ''
+      setSelect(cert, params.get('cert'))
+      setSelect(type, params.get('type'))
+      setSelect(price, params.get('price'))
+      lang.checked = params.get('lang') === 'ko'
+    }
+
+    const writeParams = () => {
+      const params = new URLSearchParams()
+      if (q.value.trim()) params.set('q', q.value.trim())
+      if (cert.value) params.set('cert', cert.value)
+      if (type.value) params.set('type', type.value)
+      if (price.value) params.set('price', price.value)
+      if (lang.checked) params.set('lang', 'ko')
+      const query = params.toString()
+      history.replaceState(null, '', `${location.pathname}${query ? `?${query}` : ''}${location.hash}`)
+    }
+
+    const apply = () => {
+      const terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean)
+      let shown = 0
+      for (const card of cards) {
+        const d = card.dataset
+        const match =
+          (!cert.value || (d.certs ?? '').split(' ').includes(cert.value)) &&
+          (!type.value || d.type === type.value) &&
+          (!price.value || d.price === price.value) &&
+          (!lang.checked || d.ko === '1') &&
+          terms.every((t) => (d.search ?? '').replace(/\s+/g, '').includes(t))
+        card.hidden = !match
+        if (match) shown++
+      }
+      for (const group of groups) {
+        const visible = group.querySelectorAll('[data-card]:not([hidden])').length
+        group.hidden = visible === 0
+        const badge = group.querySelector('[data-group-count]')
+        if (badge) badge.textContent = String(visible)
+      }
+      if (countEl) countEl.textContent = String(shown)
+      if (emptyEl) emptyEl.hidden = shown > 0
+      writeParams()
+    }
+
+    form.addEventListener('submit', (e) => e.preventDefault())
+    form.addEventListener('input', apply)
+    form.addEventListener('change', apply)
+    document.querySelectorAll('[data-reset]').forEach((button) =>
+      button.addEventListener('click', () => {
+        form.reset()
+        apply()
+        q.focus()
+      }),
+    )
+
+    form.hidden = false
+    readParams()
+    apply()
+
+    // A link to a specific card (e.g. from the home page) should land on it even if filters would hide it.
+    if (location.hash) {
+      const target = document.getElementById(decodeURIComponent(location.hash.slice(1)))
+      if (target?.hidden) {
+        form.reset()
+        apply()
+      }
+      target?.scrollIntoView()
+    }
+  }
+</script>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px 14px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    position: sticky;
+    top: 68px;
+    z-index: 3;
+  }
+  @media (max-width: 1000px), (max-height: 600px) {
+    .filters {
+      position: static;
+    }
+  }
+  .f-search {
+    flex: 1 1 200px;
+    display: grid;
+    gap: 3px;
+  }
+  .f-search label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .f-search input,
+  .f-field select {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--muted);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    min-height: 40px;
+  }
+  .f-search input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+  .f-field {
+    display: grid;
+    gap: 3px;
+    flex: 1 1 140px;
+  }
+  .f-field label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .f-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    font-size: 0.93rem;
+    cursor: pointer;
+  }
+  .f-check input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent-bg);
+  }
+  .f-reset {
+    font: inherit;
+    font-size: 0.9rem;
+    min-height: 40px;
+    padding: 0 12px;
+    color: var(--ink-2);
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .f-reset:hover {
+    color: var(--ink);
+    border-color: var(--ink-2);
+  }
+  .f-count {
+    margin: 18px 0 4px;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .rgroup {
+    padding: 22px 0 10px;
+  }
+  .rgroup h2 {
+    font-size: 1.2rem;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .gcount {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .empty {
+    padding: 48px 0;
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    color: var(--ink-2);
+  }
+  .excluded {
+    margin-top: 36px;
+  }
+</style>

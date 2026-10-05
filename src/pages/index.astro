@@ -1,0 +1,290 @@
+---
+import Base from '../layouts/Base.astro'
+import CertCard from '../components/CertCard.astro'
+import { asOf, certs, isKorean, policies, resources, type Resource } from '../lib/data'
+import { personas } from '../lib/editorial'
+import { CATEGORY_LABEL, CERT_SHORT, fmtDate, fmtNumber, url } from '../lib/format'
+
+const live = resources.filter((r) => r.status === 'live')
+const passing = [...new Set(certs.map((c) => c.passingScore))]
+const durations = [...new Set(certs.map((c) => c.durationMin))]
+const validity = [...new Set(certs.map((c) => c.validityMonths))]
+
+const picks: { title: string; note: string; items: Resource[]; more: string }[] = [
+  {
+    title: '한국어 자료',
+    note: '한국어로 개념을 잡을 수 있는 교재와 후기',
+    items: live.filter(isKorean).slice(0, 4),
+    more: 'resources/?lang=ko',
+  },
+  {
+    title: '4개 인증 무료 연습',
+    note: '네 시험 모두 무료로 문제를 풀 수 있는 사이트',
+    items: live
+      .filter(
+        (r) =>
+          r.category === 'question-bank' &&
+          r.certs.length === 4 &&
+          r.pricing === 'free' &&
+          !r.caution,
+      )
+      .sort((a, b) => (b.questionCount ?? 0) - (a.questionCount ?? 0))
+      .slice(0, 4),
+    more: 'resources/?price=free&type=question-bank',
+  },
+  {
+    title: '공식 발표와 안내',
+    note: 'Anthropic과 Pearson VUE가 직접 낸 자료',
+    items: live.filter((r) => r.category === 'article' && /Anthropic|Pearson/.test(r.operator ?? '')).slice(0, 4),
+    more: 'resources/?type=article',
+  },
+  {
+    title: 'GitHub 인기 저장소',
+    note: 'GitHub에서 별을 많이 받은 학습 자료',
+    items: live
+      .filter((r) => r.category === 'github')
+      .sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0))
+      .slice(0, 4),
+    more: 'resources/?type=github',
+  },
+]
+
+const recent = policies.timeline
+  .filter((t) => t.date <= asOf)
+  .slice(-4)
+  .reverse()
+---
+
+<Base current="home">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">비공식 가이드 · {fmtDate(asOf)} 확인</p>
+      <h1>Claude 인증 4종,<br />준비 정보를 한곳에</h1>
+      <p class="lead">
+        Anthropic의 Claude 인증 시험 네 개의 응시 조건, 시험 범위, 공식 강좌를 정리하고 준비 자료 {
+          fmtNumber(resources.length)
+        }개를 모았습니다. 시험 정보는 공식 시험 가이드와 Anthropic 안내 페이지에서, 자료 정보는 각 사이트에서 확인했습니다. 수집과 검토에는 AI 도구(Claude)를 썼습니다.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href={url('certs/')}>인증 비교하기</a>
+        <a class="btn btn-secondary" href={url('resources/')}>학습 자료 찾기</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="callout" aria-label="응시 자격 안내">
+      <strong>응시 전에 확인하세요</strong>
+      <p>
+        Claude 인증 시험은 Claude Partner Network에 가입한 회사의 구성원만 볼 수 있습니다. 회사 도메인 이메일로 등록해야 하고, 개인
+        이메일로는 등록할 수 없습니다. <a href={url('exam/')}>응시 자격과 절차 보기</a>
+      </p>
+    </aside>
+
+    <section class="section" aria-labelledby="facts-title">
+      <h2 id="facts-title" class="sr-only">공통 시험 조건</h2>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">인증 시험</div>
+          <div class="stat-value">{certs.length}<small>개</small></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">합격선(1,000점 만점)</div>
+          <div class="stat-value">{passing.join(', ')}<small>점</small></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">시험 시간</div>
+          <div class="stat-value">{durations.join(', ')}<small>분</small></div>
+        </div>
+        {
+          validity.length === 1 && validity[0] !== null && (
+            <div class="stat">
+              <div class="stat-label">자격 유효기간</div>
+              <div class="stat-value">{validity[0]}<small>개월</small></div>
+            </div>
+          )
+        }
+        <div class="stat">
+          <div class="stat-label">확인한 준비 자료</div>
+          <div class="stat-value">{resources.length}<small>개</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="certs-title">
+      <div class="section-head">
+        <h2 id="certs-title">인증 4종 한눈에</h2>
+        <a href={url('certs/')}>표로 비교하기 →</a>
+      </div>
+      <div class="grid grid-4">
+        {certs.map((cert) => <CertCard cert={cert} />)}
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="start-title">
+      <div class="section-head">
+        <h2 id="start-title">어디서부터 시작할까</h2>
+        <p class="small">선수 조건이 없어서 어느 시험부터 봐도 됩니다(응시 자격은 위 안내 참고). 아래 순서는 편집자 추천입니다.</p>
+      </div>
+      <div class="grid grid-3">
+        {
+          personas.map((p) => (
+            <div class="card persona">
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+              <ol class="path" aria-label="추천 순서">
+                {p.path.map((code) => {
+                  const cert = certs.find((c) => c.code === code)!
+                  return (
+                    <li>
+                      <a href={url(`certs/${cert.slug}/`)}>{CERT_SHORT[code]}</a>
+                      <span class="code-chip">{code}</span>
+                    </li>
+                  )
+                })}
+              </ol>
+            </div>
+          ))
+        }
+      </div>
+      <p class="small muted next">
+        일정과 공부 순서는 <a href={url('roadmap/')}>준비 로드맵</a>에 정리했습니다.
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="picks-title">
+      <div class="section-head">
+        <h2 id="picks-title">자주 찾는 자료</h2>
+        <a href={url('resources/')}>전체 {resources.length}개 보기 →</a>
+      </div>
+      <div class="grid grid-2">
+        {
+          picks
+            .filter((group) => group.items.length > 0)
+            .map((group) => (
+              <div class="card pick">
+                <div class="pick-head">
+                  <h3>{group.title}</h3>
+                  <p class="small muted">{group.note}</p>
+                </div>
+                <ul>
+                  {group.items.map((r) => (
+                    <li>
+                      <a href={url(`resources/#${r.id}`)}>{r.name}</a>
+                      <span class="small muted">
+                        {CATEGORY_LABEL[r.category]} · {r.priceNote}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <a class="more" href={url(group.more)}>
+                  더 보기 →<span class="sr-only"> ({group.title})</span>
+                </a>
+              </div>
+            ))
+        }
+      </div>
+    </section>
+
+    {
+      recent.length > 0 && (
+        <section class="section" aria-labelledby="recent-title">
+          <div class="section-head">
+            <h2 id="recent-title">최근 바뀐 점</h2>
+            <a href={url('exam/#timeline')}>변경 이력 전체 보기 →</a>
+          </div>
+          <ol class="timeline" role="list">
+            {recent.map((t) => (
+              <li>
+                <time datetime={t.date}>{fmtDate(t.date)}</time>
+                <p>{t.eventKo}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .hero {
+    padding: 64px 0 36px;
+  }
+  .hero h1 {
+    margin-top: 12px;
+  }
+  .hero .lead {
+    margin-top: 18px;
+    max-width: 44rem;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 26px;
+  }
+  .callout {
+    margin-top: 8px;
+  }
+  .persona {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .persona p {
+    color: var(--ink-2);
+    font-size: 0.95rem;
+    flex: 1;
+  }
+  .path {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 4px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .path li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 650;
+  }
+  .path li + li::before {
+    content: '→';
+    color: var(--muted);
+    font-weight: 400;
+    margin-right: 2px;
+  }
+  .next {
+    margin-top: 14px;
+  }
+  .pick {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pick-head {
+    display: grid;
+    gap: 2px;
+  }
+  .pick ul {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+  .pick li {
+    display: grid;
+    gap: 1px;
+  }
+  .pick li a {
+    font-weight: 600;
+  }
+  .timeline p {
+    color: var(--ink-2);
+    font-size: 0.95rem;
+    max-width: 50rem;
+  }
+</style>

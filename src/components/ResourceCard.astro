@@ -1,0 +1,194 @@
+---
+import type { Resource } from '../lib/data'
+import { isKorean } from '../lib/data'
+import { CATEGORY_LABEL, PRICING_LABEL, fmtDate, fmtNumber, hostOf, languagesLabel } from '../lib/format'
+
+interface Props {
+  resource: Resource
+  /** Heading level inside the page outline. */
+  level?: 'h3' | 'h4'
+}
+
+const { resource: r, level = 'h3' } = Astro.props
+const Heading = level
+const searchText = [r.name, r.operator, r.summary, ...r.highlights, r.priceNote, hostOf(r.url)]
+  .filter(Boolean)
+  .join(' ')
+  .toLowerCase()
+const facts = [
+  r.questionCount ? `문항 ${fmtNumber(r.questionCount)}개` : null,
+  r.stars !== null ? `★ ${fmtNumber(r.stars)}` : null,
+  r.updated ? `업데이트 ${fmtDate(r.updated)}` : null,
+].filter(Boolean)
+---
+
+<article
+  class="rcard"
+  id={r.id}
+  data-card
+  data-certs={r.certs.join(' ')}
+  data-type={r.category}
+  data-price={r.pricing}
+  data-ko={isKorean(r) ? '1' : '0'}
+  data-search={searchText}
+>
+  <div class="rtags">
+    <span class="tag">{CATEGORY_LABEL[r.category]}</span>
+    <span class={r.pricing === 'free' ? 'tag tag-price-free' : 'tag'}>{PRICING_LABEL[r.pricing]}</span>
+    {isKorean(r) && <span class="tag tag-ko">한국어</span>}
+    {r.status === 'unreachable' && <span class="tag tag-down">접속 안 됨</span>}
+  </div>
+  <Heading class="rname">
+    <a href={r.url} target="_blank" rel="noopener noreferrer">
+      {r.name}<span class="sr-only"> (새 창)</span>
+      <span class="ext" aria-hidden="true">↗</span>
+    </a>
+  </Heading>
+  <p class="rmeta">
+    {r.operator && <span>{r.operator}</span>}
+    <span>{hostOf(r.url)}</span>
+    <span>{languagesLabel(r.languages)}</span>
+  </p>
+  <p class="rsummary">{r.summary}</p>
+  <p class="rprice"><span class="rprice-label">가격</span> {r.priceNote}</p>
+  <ul class="rhighlights">
+    {r.highlights.map((h) => <li>{h}</li>)}
+  </ul>
+  {
+    r.caution && (
+      <p class="rcaution">
+        <strong>주의</strong> {r.caution}
+      </p>
+    )
+  }
+  <div class="rfoot">
+    {
+      r.certs.length > 0 && (
+        <ul class="rcerts" aria-label="다루는 인증">
+          {r.certs.map((c) => (
+            <li class="code-chip">{c}</li>
+          ))}
+        </ul>
+      )
+    }
+    {facts.length > 0 && <p class="rfacts">{facts.join(' · ')}</p>}
+  </div>
+</article>
+
+<style>
+  .rcard {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 184px;
+  }
+  .rcard:target {
+    border-color: var(--bar);
+    box-shadow: 0 0 0 3px var(--accent-wash);
+  }
+  .rtags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tag-down {
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+  }
+  .rname {
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .rname a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .rname a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  .ext {
+    display: inline-block;
+    margin-left: 4px;
+    font-size: 0.85em;
+    color: var(--muted);
+  }
+  .rmeta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: -4px;
+  }
+  .rsummary {
+    color: var(--ink-2);
+    font-size: 0.95rem;
+  }
+  .rprice {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .rprice-label {
+    font-weight: 500;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+  .rhighlights {
+    list-style: none;
+    display: grid;
+    gap: 3px;
+    font-size: 0.9rem;
+  }
+  .rhighlights li {
+    position: relative;
+    padding-left: 14px;
+  }
+  .rhighlights li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0.72em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+  .rcaution {
+    font-size: 0.86rem;
+    color: var(--warn-ink);
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-line);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+  }
+  .rfoot {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 6px;
+  }
+  .rcerts {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .rcerts .code-chip {
+    font-size: 0.72rem;
+  }
+  .rfacts {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+</style>

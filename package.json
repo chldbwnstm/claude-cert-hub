@@ -1,0 +1,17 @@
+{
+  "name": "claude-cert-hub",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "클로드 자격증 허브: Claude 인증 4종 준비 정보와 학습 자료 모음 (비공식)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/validate-data.mjs && astro build",
+    "preview": "astro preview",
+    "validate": "node scripts/validate-data.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.4",
+    "astro": "^5.18.2"
+  }
+}

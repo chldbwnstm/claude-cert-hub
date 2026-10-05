@@ -1,0 +1,70 @@
+---
+import type { Cert } from '../lib/data'
+import { certEditorial } from '../lib/editorial'
+import { fmtUsd, url } from '../lib/format'
+
+interface Props {
+  cert: Cert
+}
+
+const { cert } = Astro.props
+const ed = certEditorial[cert.code]
+const shortName = cert.nameEn.replace('Claude Certified ', '')
+---
+
+<a class="card card-link cert-card" href={url(`certs/${cert.slug}/`)}>
+  <span class="code-chip">{cert.code}</span>
+  <h3>
+    {shortName}
+    <span class="ko">{cert.nameKo}</span>
+  </h3>
+  <p class="aud">{ed.audienceShort}</p>
+  <dl class="facts">
+    <div><dt>응시료</dt><dd>{fmtUsd(cert.feeUsd)}</dd></div>
+    <div><dt>문항</dt><dd>{cert.items}개</dd></div>
+    <div><dt>시간</dt><dd>{cert.durationMin}분</dd></div>
+  </dl>
+  <span class="more">자세히 보기 →</span>
+</a>
+
+<style>
+  .cert-card {
+    height: 100%;
+  }
+  .cert-card .code-chip {
+    align-self: flex-start;
+  }
+  h3 {
+    font-size: 1.12rem;
+    display: grid;
+    gap: 2px;
+  }
+  .ko {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .aud {
+    color: var(--ink-2);
+    font-size: 0.95rem;
+    flex: 1;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 0;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .facts dt {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .facts dd {
+    margin: 0;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+</style>

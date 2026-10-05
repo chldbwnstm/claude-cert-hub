@@ -1,0 +1,473 @@
+{
+  "resources": [
+    {
+      "questionCount": null,
+      "languages": [
+        "en"
+      ],
+      "signupRequired": true,
+      "caution": null,
+      "stars": null,
+      "updated": null,
+      "status": "live",
+      "verifiedAt": "2026-10-05",
+      "notes": "Category page lists 4 products at $14.99 each. CCAR-F product: 1 randomized test, 3 timed sets, 3 review sets, 5 section-based quizzes, flashcards, 'Unlimited Access for 1 Year'. Total question count not stated on product pages. CCAR-F description contains a likely copy-paste line: 'alignment with trusted Microsoft resources'. No ratings yet on product pages. Category page bundle text: '10 % OFF Buy 2 practice tests', 'Promo does not apply on eBooks and video courses'. The old ...-cca-f-practice-exams/ product URL redirects to ...-ccar-f-practice-exams/. All four product pages show $14.99 USD, four modes, 'Unlimited Access for 1 Year' and 0 ratings (checked 2026-10-05).",
+      "id": "tutorials-dojo-claude-practice-exams",
+      "name": "Tutorials Dojo Claude Practice Exams",
+      "url": "https://portal.tutorialsdojo.com/product-category/claude-practice-exams/",
+      "category": "question-bank",
+      "certs": [
+        "CCAO-F",
+        "CCDV-F",
+        "CCAR-F",
+        "CCAR-P"
+      ],
+      "pricing": "paid",
+      "priceNote": "시험당 $14.99",
+      "operator": "Tutorials Dojo",
+      "summary": "Tutorials Dojo가 4개 Claude 인증별로 판매하는 모의고사 상품으로, 해설과 참고 링크가 달린 문제를 여러 모드로 풀 수 있습니다.",
+      "highlights": [
+        "4개 인증별 모의고사 각 $14.99",
+        "랜덤·시간제한·리뷰·섹션별 4가지 풀이 모드",
+        "결제 후 1년 이용, 모의고사 2개 구매 시 10% 할인",
+        "영상 강의와 eBook은 별도 판매"
+      ],
+      "sources": [
+        "https://portal.tutorialsdojo.com/product-category/claude-practice-exams/",
+        "https://portal.tutorialsdojo.com/courses/claude-certified-architect-foundations-ccar-f-practice-exams/",
+        "https://portal.tutorialsdojo.com/courses/claude-certified-associate-foundations-ccao-f-practice-exams/",
+        "https://portal.tutorialsdojo.com/courses/claude-certified-developer-foundations-ccdv-f-practice-exams/",
+        "https://portal.tutorialsdojo.com/courses/claude-certified-architect-professional-ccar-p-practice-exams/"
+      ]
+    },
+    {
+      "questionCount": null,
+      "languages": [
+        "en"
+      ],
+      "signupRequired": false,
+      "caution": null,
+      "stars": null,
+      "updated": "2026-08-11",
+      "status": "live",
+      "verifiedAt": "2026-10-05",
+      "notes": "Page shows 'Last updated on August 11, 2026'. Domain weights listed: 27/18/20/20/15. Links to Anthropic official exam guide and courses; promotes TD practice exams. Page metadata: datePublished 2026-03-27, dateModified 2026-08-11. Contains two sample questions ('Question 1', 'Question 2') with explanations. Weights match Anthropic's CCAR-F exam guide v1.0. Written by Lois Angelo Dar Juan.",
+      "id": "tutorials-dojo-ccar-f-study-guide",
+      "name": "Tutorials Dojo CCAR-F Study Guide",
+      "url": "https://tutorialsdojo.com/ccar-f-claude-certified-architect-foundations-study-guide/",
+      "category": "guide",
+      "certs": [
+        "CCAR-F"
+      ],
+      "pricing": "free",
+      "priceNote": "무료",
+      "operator": "Tutorials Dojo",
+      "summary": "Tutorials Dojo가 무료로 공개한 CCAR-F 학습 가이드로, 도메인 비중과 주요 출제 주제, 해설이 달린 예시 문제를 정리했습니다.",
+      "highlights": [
+        "5개 도메인 비중과 도메인별 핵심 주제",
+        "Agent SDK, MCP, Claude Code, Claude API 학습 포인트",
+        "해설이 달린 예시 문제 2개",
+        "자사 유료 모의고사 안내 포함"
+      ],
+      "sources": [
+        "https://tutorialsdojo.com/ccar-f-claude-certified-architect-foundations-study-guide/"
+      ]
+    },
+    {
+      "questionCount": null,
+      "languages": [
+        "en"
+      ],
+      "signupRequired": true,
+      "caution": null,
+      "stars": null,
+      "updated": "2026-09-28",
+      "status": "live",
+      "verifiedAt": "2026-10-05",
+      "notes": "Course page itself returned 403 (Cloudflare); data from Udemy public API. content_info '15 total hours', num_lectures 137 (API), avg_rating 4.16, 3,471 reviews, published 2026-05-11. Price returned by API was A$29.99 (AUD, geo-dependent); seed's $34.99 list price not confirmed. Description: 'This course contains the use of artificial intelligence. However, every lecture recording involves me reading the scripts'. Curriculum includes 'Practice Exam 1 - Warm-Up' and 'Practice Exam 2 - Moderate Difficulty'. Re-checked 2026-10-05 via API: num_quizzes 20 = 18 section quizzes (1A-5D) plus the 2 practice exams; num_practice_tests 2; last_update_date 2026-09-28.",
+      "id": "udemy-ccar-f-2026-exam-prep-bushong",
+      "name": "Claude Certified Architect (CCAR-F) - 2026 Exam Prep (Udemy)",
+      "url": "https://www.udemy.com/course/certified-claude-architect-masterclass-2026/",
+      "category": "course",
+      "certs": [
+        "CCAR-F"
+      ],
+      "pricing": "paid",
+      "priceNote": "유료(조회 시 A$29.99, 지역·할인에 따라 다름)",
+      "operator": "Jacob Bushong (Udemy)",
+      "summary": "Jacob Bushong의 Udemy 영상 강의로, CCAR-F 5개 도메인을 순서대로 다루고 도메인별 퀴즈와 모의고사를 제공합니다.",
+      "highlights": [
+        "영상 약 15시간",
+        "도메인별 퀴즈와 모의고사 2회",
+        "수강생 31,742명, 평점 4.2(리뷰 3,471개, Udemy 표시 기준)",
+        "강의 설명에 AI 활용 제작 명시"
+      ],
+      "sources": [
+        "https://www.udemy.com/course/certified-claude-architect-masterclass-2026/",
+        "https://www.udemy.com/api-2.0/courses/certified-claude-architect-masterclass-2026/?fields[course]=title,headline,price,price_detail,num_subscribers,avg_rating,num_reviews,content_info,last_update_date,published_time,locale,num_lectures,num_quizzes,num_practice_tests,is_paid,description,visible_instructors",
+        "https://www.udemy.com/api-2.0/courses/7150101/public-curriculum-items/?page_size=100"
+      ]
+    },
+    {
+      "questionCount": null,
+      "languages": [
+        "en"
+      ],
+      "signupRequired": true,
+      "caution": null,
+      "stars": null,
+      "updated": "2026-07-22",
+      "status": "live",
+      "verifiedAt": "2026-10-05",
+      "notes": "Course page 403; data from Udemy public API. content_info '2 total hours', 12 lectures, no practice tests. Description: 'Update (July 2026): Anthropic restructured its certification program... the fee is $125'. Also states 'Independent study material. Not affiliated with or endorsed by Anthropic.' Price A$29.99 as returned (geo-dependent). The $125 fee matches Anthropic's CCAR-F exam guide v1.0 (effective July 2026). Curriculum: 12 lectures incl. 'All 6 Exam Scenarios, Dissected' and 'Exam-Day Strategy & Finale'.",
+      "id": "udemy-ccar-f-full-course-amilkanthawar",
+      "name": "Claude Certified Architect (CCAR-F) Exam Prep: Full Course (Udemy)",
+      "url": "https://www.udemy.com/course/claude-certified-architect-cca-f-exam-prep-full-course/",
+      "category": "course",
+      "certs": [
+        "CCAR-F"
+      ],
+      "pricing": "paid",
+      "priceNote": "유료(조회 시 A$29.99, 지역·할인에 따라 다름)",
+      "operator": "Vivek Amilkanthawar (Udemy)",
+      "summary": "Vivek Amilkanthawar의 Udemy 영상 강의로, CCAR-F 5개 도메인과 6개 시험 시나리오, 시험 당일 전략을 짧게 정리합니다.",
+      "highlights": [
+        "영상 약 2시간, 강의 12개",
+        "6개 시험 시나리오별 예제 문제 풀이",
+        "2026년 7월 인증 체계 개편 내용 반영",
+        "수강생 773명, 평점 4.4(리뷰 21개, Udemy 표시 기준)"
+      ],
+      "sources": [
+        "https://www.udemy.com/course/claude-certified-architect-cca-f-exam-prep-full-course/",
+        "https://www.udemy.com/api-2.0/courses/claude-certified-architect-cca-f-exam-prep-full-course/?fields[course]=title,headline,price,price_detail,num_subscribers,avg_rating,num_reviews,content_info,last_update_date,published_time,locale,num_lectures,num_quizzes,num_practice_tests,is_paid,description,visible_instructors",
+        "https://www.udemy.com/api-2.0/courses/7234325/public-curriculum-items/?page_size=100"
+      ]
+    },
+    {
+      "questionCount": 304,
+      "languages": [
+        "en"
+      ],
+      "signupRequired": true,
+      "caution": null,
+      "stars": null,
+      "updated": "2026-05-29",
+      "status": "live",
+      "verifiedAt": "2026-10-05",
+      "notes": "Course page 403; data from Udemy public API. content_info '304 questions', 6 practice tests; description says '300+ original practice questions across 6 full-length tests of 50 questions each' and also 'It fully covers all 13 domains' while stating the exam covers five domains (inconsistent). Uses the old name CCA-F. Rating 4.5 from 2 reviews. 6 x 50 = 300, while content_info says 304 questions. Last updated 2026-05-29, before Anthropic's July 2026 v1.0 exam guides; the v1.0 CCAR-F guide also has five domains (27/18/20/20/15); the pre-July CCA-F guide was not checked. No real-exam-question claims found.",
+      "id": "udemy-cca-f-practice-exam-szumilas",
+      "name": "Claude Certified Architect Foundations (CCA-F) Practice Exam (Udemy)",
+      "url": "https://www.udemy.com/course/claude-certified-architect-foundations-cca-f-practice-exam/",
+      "category": "question-bank",
+      "certs": [
+        "CCAR-F"
+      ],
+      "pricing": "paid",
+      "priceNote": "유료(조회 시 A$29.99, 지역·할인에 따라 다름)",
+      "operator": "Lukasz Szumilas (Udemy)",
+      "summary": "Lukasz Szumilas의 Udemy 모의고사 과정으로, CCAR-F(구 CCA-F) 시나리오형 문제 304개를 6회분으로 제공합니다.",
+      "highlights": [
+        "6회분 304문항",
+        "선택지별 해설과 공식 문서 링크",
+        "수강생 24명(Udemy 표시 기준)"
+      ],
+      "sources": [
+        "https://www.udemy.com/course/claude-certified-architect-foundations-cca-f-practice-exam/",
+        "https://www.udemy.com/api-2.0/courses/claude-certified-architect-foundations-cca-f-practice-exam/?fields[course]=title,headline,price,price_detail,num_subscribers,avg_rating,num_reviews,content_info,last_update_date,published_time,locale,num_lectures,num_quizzes,num_practice_tests,is_paid,description,visible_instructors",
+        "https://www.udemy.com/api-2.0/courses/7172300/public-curriculum-items/?page_size=100"
+      ]
+    },
+    {
+      "questionCount": 395,
+      "languages": [
+        "en"
+      ],
+      "signupRequired": true,
+      "caution": null,
+      "stars": null,
+      "updated": "2026-09-21",
+      "status": "live",
+      "verifiedAt": "2026-10-05",
+      "notes": "Seed said this course sells 'Real Exams Questions' bonus sets; not confirmed. Its curriculum titles are 'Claude Certified Architect CCAR-F Practice Exam 1-4' and '6 Production Scenarios: CCAR-F : Set 1/2', and the description ends with 'Disclaimer: These are practice exams ... and not exam dumps'. The 'BONUS : Real Exams Questions' sets belong to a different course (claude-certified-architect-foundations-practice-exams, excluded). Description lists 'Exam Fees: USD 99'; Anthropic's certifications page and CCAR-F exam guide v1.0 list $125 USD, so that line is outdated. Description: 'designed to mirror the rigors of the official Anthropic exam' (format claim, not a real-question claim). Course page 403; data from Udemy public API.",
+      "id": "udemy-cca-f-ccar-f-exams-v2-certification-trainer",
+      "name": "CLAUDE Certified Architect Foundations CCA-F/CCAR-F EXAMS v2 (Udemy)",
+      "url": "https://www.udemy.com/course/new-claude-certified-architect-foundations-cca-f-exams/",
+      "category": "question-bank",
+      "certs": [
+        "CCAR-F"
+      ],
+      "pricing": "paid",
+      "priceNote": "유료(조회 시 A$29.99, 지역·할인에 따라 다름)",
+      "operator": "Certification Trainer (Udemy)",
+      "summary": "Certification Trainer의 Udemy 모의고사 과정으로, CCAR-F 문제 395개를 일반 모의고사 4회와 시나리오 세트 2회로 제공합니다.",
+      "highlights": [
+        "6회분 395문항",
+        "6개 시험 시나리오 기반 세트 2회",
+        "수강생 3,827명, 평점 4.4(리뷰 264개, Udemy 표시 기준)"
+      ],
+      "sources": [
+        "https://www.udemy.com/course/new-claude-certified-architect-foundations-cca-f-exams/",
+        "https://www.udemy.com/api-2.0/courses/new-claude-certified-architect-foundations-cca-f-exams/?fields[course]=title,headline,price,price_detail,num_subscribers,avg_rating,num_reviews,content_info,last_update_date,published_time,locale,num_lectures,num_quizzes,num_practice_tests,is_paid,description,visible_instructors",
+        "https://www.udemy.com/api-2.0/courses/7103081/public-curriculum-items/?page_size=100",
+        "https://www.udemy.com/api-2.0/courses/7103081/?fields[course]=title,objectives,what_you_will_learn_data,who_should_attend_data",
+        "https://anthropic-partners.skilljar.com/page/partner-certifications"
+      ]
+    },
+    {
+      "questionCount": 453,
+      "languages": [
+        "en"
+      ],
+      "signupRequired": true,
+      "caution": null,
+      "stars": null,
+      "updated": "2026-07-12",
+      "status": "live",
+      "verifiedAt": "2026-10-05",
+      "notes": "Course page 403; data from Udemy public API. content_info '453 questions', 5 practice tests titled 'Claude Certified Developer Foundations Exam Questions #1-#5'. Description states 'not affiliated with, sponsored by, or endorsed by Anthropic'. Rating 5.0 from 1 review. Title and test names use 'Exam Questions', but the full description calls it a 'practice test course' with an 'Independent course notice'; no claims of real or leaked exam content found (checked 2026-10-05).",
+      "id": "udemy-ccdv-f-exam-questions-itcertify-zone",
+      "name": "Claude Certified Developer Foundations Exam Questions (Udemy)",
+      "url": "https://www.udemy.com/course/claude-certified-developer-foundations-exam-questions-prep/",
+      "category": "question-bank",
+      "certs": [
+        "CCDV-F"
+      ],
+      "pricing": "paid",
+      "priceNote": "유료(조회 시 A$29.99, 지역·할인에 따라 다름)",
+      "operator": "ITCertify Zone (Udemy)",
+      "summary": "ITCertify Zone의 Udemy 모의고사 과정으로, CCDV-F 대비 객관식·복수 응답·시나리오형 문제 453개를 5회분으로 제공합니다.",
+      "highlights": [
+        "5회분 453문항",
+        "API, 에이전트, Claude Code, MCP, 보안 주제 포함",
+        "수강생 30명(Udemy 표시 기준)"
+      ],
+      "sources": [
+        "https://www.udemy.com/course/claude-certified-developer-foundations-exam-questions-prep/",
+        "https://www.udemy.com/api-2.0/courses/claude-certified-developer-foundations-exam-questions-prep/?fields[course]=title,headline,price,price_detail,num_subscribers,avg_rating,num_reviews,content_info,last_update_date,published_time,locale,num_lectures,num_quizzes,num_practice_tests,is_paid,description,visible_instructors",
+        "https://www.udemy.com/api-2.0/courses/7254081/public-curriculum-items/?page_size=100"
+      ]
+    },
+    {
+      "questionCount": 318,
+      "languages": [
+        "en"
+      ],
+      "signupRequired": true,
+      "caution": null,
+      "stars": null,
+      "updated": "2026-07-15",
+      "status": "live",
+      "verifiedAt": "2026-10-05",
+      "notes": "Course page 403; data from Udemy public API. content_info '318 questions', 6 practice tests ('Exam #1-#6'), pass mark 72% per test. 111 reviews.",
+      "id": "udemy-ccdv-f-mock-exams-krakowiak",
+      "name": "Claude Certified Developer - Foundations [Mock Exams 2026] (Udemy)",
+      "url": "https://www.udemy.com/course/claude-certified-developer-foundations/",
+      "category": "question-bank",
+      "certs": [
+        "CCDV-F"
+      ],
+      "pricing": "paid",
+      "priceNote": "유료(조회 시 A$29.99, 지역·할인에 따라 다름)",
+      "operator": "Paweł Krakowiak (Udemy)",
+      "summary": "Paweł Krakowiak의 Udemy 모의고사 과정으로, CCDV-F 대비 문제 318개를 6회분으로 나누고 선택지별 해설을 제공합니다.",
+      "highlights": [
+        "6회분 318문항",
+        "재응시 시 문항과 보기 순서 섞임",
+        "수강생 2,487명, 평점 4.6(리뷰 111개, Udemy 표시 기준)"
+      ],
+      "sources": [
+        "https://www.udemy.com/course/claude-certified-developer-foundations/",
+        "https://www.udemy.com/api-2.0/courses/claude-certified-developer-foundations/?fields[course]=title,headline,price,price_detail,num_subscribers,avg_rating,num_reviews,content_info,last_update_date,published_time,locale,num_lectures,num_quizzes,num_practice_tests,is_paid,description,visible_instructors",
+        "https://www.udemy.com/api-2.0/courses/7253777/public-curriculum-items/?page_size=100"
+      ]
+    },
+    {
+      "questionCount": 315,
+      "languages": [
+        "en"
+      ],
+      "signupRequired": true,
+      "caution": "과정 설명은 CCAR-P를 5개 공식 도메인으로 소개하지만 Anthropic 공식 CCAR-P 시험 가이드(v1.0)는 7개 도메인으로 구성되어 있습니다. 설명에 Claude 3 모델 계열(Opus, Sonnet, Haiku)을 다룬다고 적혀 있어 최신 내용과 차이가 있을 수 있습니다.",
+      "stars": null,
+      "updated": "2026-07-20",
+      "status": "live",
+      "verifiedAt": "2026-10-05",
+      "notes": "Course page 403; data from Udemy public API. Description: '5 Full-Length Practice Exams (63 Questions Each = 315 Total Questions) perfectly balanced across the 5 official exam domains' and 'Master the Claude 3 model family (Opus, Sonnet, Haiku)'. Anthropic's official CCAR-P exam guide (Version 1.0, effective July 2026) lists 7 domains (17/13/19/16/14/14/7%) and 63 items; it does not name a model family. The course lists its five domains as 'platform and solution design, enterprise integration, responsible AI and safety, stakeholder engagement, and team enablement'. Headline claim: 'the instructor who scored 986/1000' (unverified self-claim). 6 reviews.",
+      "id": "udemy-ccar-p-5-practice-exams-majumdar",
+      "name": "Claude Certified Architect Professional: 5 Practice Exams (Udemy)",
+      "url": "https://www.udemy.com/course/claude-architect-professional-practice-exams/",
+      "category": "question-bank",
+      "certs": [
+        "CCAR-P"
+      ],
+      "pricing": "paid",
+      "priceNote": "유료(조회 시 A$29.99, 지역·할인에 따라 다름)",
+      "operator": "Santanu Majumdar (Udemy)",
+      "summary": "Santanu Majumdar의 Udemy 모의고사 과정으로, CCAR-P 대비 문제 315개를 63문항씩 5회분으로 제공합니다.",
+      "highlights": [
+        "5회분 315문항(회당 63문항)",
+        "문항별 정답·오답 해설",
+        "수강생 80명, 평점 3.7(리뷰 6개, Udemy 표시 기준)"
+      ],
+      "sources": [
+        "https://www.udemy.com/course/claude-architect-professional-practice-exams/",
+        "https://www.udemy.com/api-2.0/courses/claude-architect-professional-practice-exams/?fields[course]=title,headline,price,price_detail,num_subscribers,avg_rating,num_reviews,content_info,last_update_date,published_time,locale,num_lectures,num_quizzes,num_practice_tests,is_paid,description,visible_instructors",
+        "https://www.udemy.com/api-2.0/courses/7264309/public-curriculum-items/?page_size=100",
+        "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542810%2FClaude+Certified+Architect+%E2%80%93+Professional+Exam+Guide.pdf"
+      ]
+    },
+    {
+      "questionCount": null,
+      "languages": [
+        "en"
+      ],
+      "signupRequired": true,
+      "caution": null,
+      "stars": null,
+      "updated": null,
+      "status": "live",
+      "verifiedAt": "2026-10-05",
+      "notes": "Page shows 'Included with' Coursera Plus, '1 hour to complete', 5 modules (readings + one AI-graded quiz), 'Shareable certificate', 'Taught in English' (28 languages available). Seed's '~3 h' not confirmed. FAQ says certificate requires purchasing the Certificate experience; eligible learners may start with a Free Trial. Not exam-specific, but Anthropic's official CCAR-F prep courses page lists it among free prep courses (so certs set to CCAR-F). The same-named course on Anthropic Academy (anthropic.skilljar.com/claude-code-in-action) shows 'Register | FREE'; the Coursera FAQ says the Coursera version adds Coursera Coach and extra practice quizzes to Anthropic's standalone content. '28 languages available': page data lists Korean (ko) as machine-translated. 79 reviews; module times sum to 52 minutes.",
+      "id": "coursera-claude-code-in-action",
+      "name": "Claude Code in Action (Coursera)",
+      "url": "https://www.coursera.org/learn/claude-code-in-action",
+      "category": "course",
+      "certs": [
+        "CCAR-F"
+      ],
+      "pricing": "trial",
+      "priceNote": "Coursera Plus 포함(무료 체험 후 유료)",
+      "operator": "Anthropic (Coursera)",
+      "summary": "Anthropic이 Coursera에 개설한 Claude Code 활용 과정으로, 장기 세션 운영, CLAUDE.md, hooks, 자동화를 다루고 수료증을 발급합니다.",
+      "highlights": [
+        "5개 모듈, 약 1시간, 한국어 기계 번역 지원",
+        "plan mode, hooks, 권한 모드, GitHub Actions 포함",
+        "수강생 29,828명, 평점 4.3(리뷰 79개, Coursera 표시 기준)",
+        "Anthropic 공식 CCAR-F 준비 과정 목록에 포함",
+        "Anthropic Academy에서 같은 이름의 과정 무료 제공"
+      ],
+      "sources": [
+        "https://www.coursera.org/learn/claude-code-in-action",
+        "https://anthropic-partners.skilljar.com/page/claude-certified-architect-foundations-prep-courses",
+        "https://anthropic.skilljar.com/claude-code-in-action"
+      ]
+    },
+    {
+      "questionCount": null,
+      "languages": [
+        "en"
+      ],
+      "signupRequired": true,
+      "caution": null,
+      "stars": null,
+      "updated": "2026-08-27",
+      "status": "live",
+      "verifiedAt": "2026-10-05",
+      "notes": "Press release dated August 27, 2026. Course 1355 CCAR-F 3 days $2,785; 1357 CCDV-F 3 days $2,785; 1356 CCAR-P 2 days $2,050; 1353 Associate 2 days $2,050. Learning Tree labels the Associate exam 'CCA-F' (Anthropic's code is CCAO-F; CCA-F was the former Architect name). Press release: 'Led by instructors who hold Anthropic Claude architect certifications' (self-claim) and 'Anthropic certification exams are currently available to eligible individuals employed by organizations in the Claude Partner Network'. Locations seen: Virtual, Herndon VA, Ottawa. All four course pages list sessions at 9:00 AM - 4:30 PM EDT/EST (late night to early morning in Korea). Next dates shown on 2026-10-05: Associate Oct 26-27, CCDV-F Oct 28-30, CCAR-F Nov 4-6, CCAR-P Nov 9-10 (2026). Each course page lists 'After-Course Instructor Coaching Included' and a full mock exam.",
+      "id": "learning-tree-claude-exam-prep",
+      "name": "Learning Tree International Claude Certification Exam Prep",
+      "url": "https://www.learningtree.com/press-releases/anthropic-claude-certification-courses/",
+      "category": "course",
+      "certs": [
+        "CCAO-F",
+        "CCDV-F",
+        "CCAR-F",
+        "CCAR-P"
+      ],
+      "pricing": "paid",
+      "priceNote": "과정당 $2,050~$2,785",
+      "operator": "Learning Tree International",
+      "summary": "Learning Tree International이 운영하는 Claude 인증 대비 실시간 강사 주도 과정으로, 4개 시험별 2~3일 과정과 모의고사를 제공합니다.",
+      "highlights": [
+        "CCAR-F·CCDV-F 3일 $2,785, CCAR-P·CCAO-F 2일 $2,050",
+        "온라인 또는 오타와·버지니아주 헌던 현장 수업(미국 동부 시간 9:00~16:30)",
+        "실습 환경과 과정 후 강사 코칭 포함",
+        "기업 단체 교육 가능"
+      ],
+      "sources": [
+        "https://www.learningtree.com/press-releases/anthropic-claude-certification-courses/",
+        "https://www.learningtree.com/courses/claude-architect-foundations-prep/",
+        "https://www.learningtree.com/courses/claude-architect-professional-prep/",
+        "https://www.learningtree.com/courses/claude-developer-exam-prep/",
+        "https://www.learningtree.com/courses/exam-prep-claude-certified-associate-foundations-cca-f/"
+      ]
+    },
+    {
+      "questionCount": null,
+      "languages": [
+        "en"
+      ],
+      "signupRequired": true,
+      "caution": null,
+      "stars": null,
+      "updated": null,
+      "status": "live",
+      "verifiedAt": "2026-10-05",
+      "notes": "Regional prices on the sprint pages (India / Asia-Gulf / US-Europe): Associate sprint ₹19,999 / $349 / $699; Developer & Architect sprint ₹39,999 launch (₹50,000 after the first cohort starts) / $749 / $1,400. The Asia/Gulf tier is 'For the Gulf, Singapore, Hong Kong, wider Asia, Africa and Latin America', which would include Korea. The overview page shows only the INR prices. Both sprints have status 'waitlist' ('Join the waitlist'; 'One email when dates open'; 'a date roughly every eight weeks'). Sessions are 'evenings'; the sprint pages do not state a time zone (other theCRUX programs on the homepage list IST). Guarantee text: 'Show us your score report and you're in the next cohort at no charge.' Exam fees not included. Footer: 'Not affiliated with, endorsed by, or sponsored by Anthropic, PBC' and 'All practice questions are original — we never reproduce real exam content.' The page says Anthropic requires a Claude Partner Network company email to book an exam; its 'team route' link goes to a team assessment page (/teams), not an email workaround.",
+      "id": "thecrux-exam-prep-sprints",
+      "name": "theCRUX Claude Exam Prep Sprints",
+      "url": "https://cruxlevel.com/certifications/exam-prep",
+      "category": "course",
+      "certs": [
+        "CCAO-F",
+        "CCDV-F",
+        "CCAR-F",
+        "CCAR-P"
+      ],
+      "pricing": "paid",
+      "priceNote": "CCAO-F $349, 기술 3종 통합 $749(아시아 요금, 지역별 상이)",
+      "operator": "theCRUX",
+      "summary": "theCRUX가 운영하는 Claude 시험 대비 실시간 코칭 과정으로, CCAO-F 과정과 기술 시험 3종(CCDV-F·CCAR-F·CCAR-P) 통합 과정을 기수제로 진행합니다.",
+      "highlights": [
+        "CCAO-F 2주, 2시간 세션 3회",
+        "CCDV-F·CCAR-F·CCAR-P 통합 3주, 2시간 세션 6회",
+        "불합격 시 다음 기수 무료 재수강(사이트 안내)",
+        "AI 튜터 Sherpa 12개월 이용 포함",
+        "현재 대기자 명단만 접수, 다음 기수 일정 미공개"
+      ],
+      "sources": [
+        "https://cruxlevel.com/",
+        "https://cruxlevel.com/certifications/exam-prep",
+        "https://cruxlevel.com/programs/associate-exam-sprint",
+        "https://cruxlevel.com/programs/developer-architect-exam-sprint"
+      ]
+    },
+    {
+      "questionCount": null,
+      "languages": [
+        "en"
+      ],
+      "signupRequired": true,
+      "caution": "첫 화면에 'official Anthropic exam prep'이라는 문구가 있으나 FAQ에는 Anthropic과 제휴 관계가 없다고 적혀 있습니다. 또한 CCAR-P 상품 설명에는 CCAR-F가 선수 조건이라고 되어 있지만, Anthropic 공식 CCAR-P 시험 가이드에는 응시에 필요한 선수 조건이나 과정이 없다고 적혀 있습니다.",
+      "stars": null,
+      "updated": null,
+      "status": "live",
+      "verifiedAt": "2026-10-05",
+      "notes": "Homepage: '4 Claude Certifications — CCAR-F, CCDV-F, CCAR-P, CCAO-F — official Anthropic exam prep with full question banks and domain drills'; FAQ: 'No. ClaudeExam.com is an independent training platform. We are not affiliated with, endorsed by, or sponsored by Anthropic.' Prices from page script: INR 2,499 per cert prep (USD 29), bundle INR 9,999 (USD 99); 'Payments are processed in INR via Razorpay'. Free practice exam requires Google sign-in. 7-day refund if under 20% accessed. Total question count not stated. 'Join 2,000+ professionals' is a self-claim. Site also sells non-Claude-cert courses (AI Risk, finance etc.). CCAR-P card: 'Requires CCAR-F as prerequisite.' Official CCAR-P exam guide v1.0: 'There are no mandatory prerequisites or courses required to sit this exam.' Page script INR_PRICES lists ₹2,499 for each of the four cert preps (USD base 29) and ₹9,999 for the bundle (USD base 99). FAQ: 'Our certification credentials are issued by ClaudeExam.com, not Anthropic.'",
+      "id": "claudeexam-com",
+      "name": "ClaudeExam.com",
+      "url": "https://claudeexam.com/",
+      "category": "question-bank",
+      "certs": [
+        "CCAO-F",
+        "CCDV-F",
+        "CCAR-F",
+        "CCAR-P"
+      ],
+      "pricing": "paid",
+      "priceNote": "인증별 ₹2,499(1회 결제), 전체 번들 ₹9,999",
+      "operator": "ClaudeExam.com",
+      "summary": "ClaudeExam.com은 4개 Claude 인증별 문제은행, 모의고사, 도메인별 드릴을 1회 결제로 판매하는 독립 학습 사이트입니다.",
+      "highlights": [
+        "4개 인증별 문제은행과 도메인 드릴",
+        "인증별 ₹2,499(약 $29), 평생 이용",
+        "Google 로그인 후 무료 체험 시험",
+        "학습자 2,000명 이상(사이트 자체 집계)"
+      ],
+      "sources": [
+        "https://claudeexam.com/",
+        "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542810%2FClaude+Certified+Architect+%E2%80%93+Professional+Exam+Guide.pdf"
+      ]
+    }
+  ]
+}
