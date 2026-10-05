@@ -1,24 +1,27 @@
 ---
-import type { Resource } from '../lib/data'
-import { isKorean } from '../lib/data'
-import { CATEGORY_LABEL, PRICING_LABEL, fmtDate, fmtNumber, hostOf, languagesLabel } from '../lib/format'
+import { isKorean, resourceText, type Resource } from '../lib/data'
+import { fmtDate, fmtNumber, hostOf, languagesLabel } from '../lib/format'
+import { CATEGORY_LABEL, PRICING_LABEL, ui, type Lang } from '../i18n/ui'
 
 interface Props {
   resource: Resource
+  lang: Lang
   /** Heading level inside the page outline. */
   level?: 'h3' | 'h4'
 }
 
-const { resource: r, level = 'h3' } = Astro.props
+const { resource: r, lang, level = 'h3' } = Astro.props
+const t = ui[lang]
+const text = resourceText(r, lang)
 const Heading = level
-const searchText = [r.name, r.operator, r.summary, ...r.highlights, r.priceNote, hostOf(r.url)]
+const searchText = [text.name, r.name, text.operator, text.summary, ...text.highlights, text.priceNote, hostOf(r.url)]
   .filter(Boolean)
   .join(' ')
   .toLowerCase()
 const facts = [
-  r.questionCount ? `문항 ${fmtNumber(r.questionCount)}개` : null,
+  r.questionCount ? t.questions(fmtNumber(r.questionCount)) : null,
   r.stars !== null ? `★ ${fmtNumber(r.stars)}` : null,
-  r.updated ? `업데이트 ${fmtDate(r.updated)}` : null,
+  r.updated ? t.updated(fmtDate(r.updated, lang)) : null,
 ].filter(Boolean)
 ---
 
@@ -29,42 +32,42 @@ const facts = [
   data-certs={r.certs.join(' ')}
   data-type={r.category}
   data-price={r.pricing}
-  data-ko={isKorean(r) ? '1' : '0'}
+  data-langs={r.languages.join(' ')}
   data-search={searchText}
 >
   <div class="rtags">
-    <span class="tag">{CATEGORY_LABEL[r.category]}</span>
-    <span class={r.pricing === 'free' ? 'tag tag-price-free' : 'tag'}>{PRICING_LABEL[r.pricing]}</span>
-    {isKorean(r) && <span class="tag tag-ko">한국어</span>}
-    {r.status === 'unreachable' && <span class="tag tag-down">접속 안 됨</span>}
+    <span class="tag">{CATEGORY_LABEL[lang][r.category]}</span>
+    <span class={r.pricing === 'free' ? 'tag tag-price-free' : 'tag'}>{PRICING_LABEL[lang][r.pricing]}</span>
+    {isKorean(r) && <span class="tag tag-ko">{t.korean}</span>}
+    {r.status === 'unreachable' && <span class="tag tag-down">{t.unreachable}</span>}
   </div>
   <Heading class="rname">
     <a href={r.url} target="_blank" rel="noopener noreferrer">
-      {r.name}<span class="sr-only"> (새 창)</span>
+      {text.name}<span class="sr-only"> {t.newTab}</span>
       <span class="ext" aria-hidden="true">↗</span>
     </a>
   </Heading>
   <p class="rmeta">
-    {r.operator && <span>{r.operator}</span>}
+    {text.operator && <span>{text.operator}</span>}
     <span>{hostOf(r.url)}</span>
-    <span>{languagesLabel(r.languages)}</span>
+    <span>{languagesLabel(r.languages, lang)}</span>
   </p>
-  <p class="rsummary">{r.summary}</p>
-  <p class="rprice"><span class="rprice-label">가격</span> {r.priceNote}</p>
+  <p class="rsummary">{text.summary}</p>
+  <p class="rprice"><span class="rprice-label">{t.price}</span> {text.priceNote}</p>
   <ul class="rhighlights">
-    {r.highlights.map((h) => <li>{h}</li>)}
+    {text.highlights.map((h) => <li>{h}</li>)}
   </ul>
   {
-    r.caution && (
+    text.caution && (
       <p class="rcaution">
-        <strong>주의</strong> {r.caution}
+        <strong>{t.caution}</strong> {text.caution}
       </p>
     )
   }
   <div class="rfoot">
     {
       r.certs.length > 0 && (
-        <ul class="rcerts" aria-label="다루는 인증">
+        <ul class="rcerts" aria-label={t.certsCovered}>
           {r.certs.map((c) => (
             <li class="code-chip">{c}</li>
           ))}

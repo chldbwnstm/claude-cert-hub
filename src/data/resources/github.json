@@ -3,6 +3,7 @@
     {
       "id": "gh-daronyondem-claude-architect-exam-guide",
       "name": "daronyondem/claude-architect-exam-guide",
+      "nameEn": null,
       "url": "https://github.com/daronyondem/claude-architect-exam-guide",
       "category": "github",
       "certs": [
@@ -10,20 +11,30 @@
       ],
       "pricing": "free",
       "priceNote": "무료",
+      "priceNoteEn": "Free",
       "questionCount": null,
       "languages": [
         "en"
       ],
       "operator": "daronyondem",
+      "operatorEn": null,
       "signupRequired": false,
       "summary": "CCAR-F 시험 범위를 11개 지식 영역으로 나눠 핵심 개념과 흔한 함정을 설명하는 커뮤니티 학습 가이드입니다.",
+      "summaryEn": "Community study guide that divides the CCAR-F exam scope into 11 knowledge areas and explains key concepts and common pitfalls.",
       "highlights": [
         "11개 지식 영역별 개념 설명과 흔한 함정",
         "요약 치트시트, 학습 전략, 공식 문서 링크",
         "릴리스에서 PDF·EPUB 다운로드(v1.1.0)",
         "시험 문제 미포함 명시, CC BY 4.0"
       ],
+      "highlightsEn": [
+        "Concept explanations and common pitfalls for each of the 11 knowledge areas",
+        "Summary cheat sheet, study strategy, and links to official documentation",
+        "PDF and EPUB downloads from the releases page (v1.1.0)",
+        "Explicitly states that no exam questions are included; CC BY 4.0"
+      ],
       "caution": null,
+      "cautionEn": null,
       "stars": 1113,
       "updated": "2026-06-10",
       "status": "live",
@@ -37,6 +48,7 @@
     {
       "id": "gh-olivieralter-claude-certified-architect-foundations-certification-exam",
       "name": "OlivierAlter/Claude-Certified-Architect-Foundations-Certification-Exam",
+      "nameEn": null,
       "url": "https://github.com/OlivierAlter/Claude-Certified-Architect-Foundations-Certification-Exam",
       "category": "github",
       "certs": [
@@ -44,20 +56,30 @@
       ],
       "pricing": "free",
       "priceNote": "무료",
+      "priceNoteEn": "Free",
       "questionCount": 77,
       "languages": [
         "en"
       ],
       "operator": "Olivier Legris (Alter)",
+      "operatorEn": null,
       "signupRequired": false,
       "summary": "공식 시험 가이드를 바탕으로 만든 CCAR-F 시나리오형 연습문제 77개와 Claude Code에서 모의시험을 진행하는 skill을 제공하는 저장소입니다.",
+      "summaryEn": "Repository with 77 scenario-based CCAR-F practice questions built from the official exam guide, plus a skill for running mock exams in Claude Code.",
       "highlights": [
         "시나리오형 4지선다 77문항, 전 문항 해설",
         "공식 샘플 문항 외 자체 작성 65문항 추가",
         "Claude Code skill로 10·20·40·77문항 세션 진행",
         "2026년 3월 이후 업데이트 없음"
       ],
+      "highlightsEn": [
+        "77 scenario-based, four-option multiple-choice questions, all with explanations",
+        "65 original questions added on top of the official sample questions",
+        "Claude Code skill for 10-, 20-, 40-, or 77-question sessions",
+        "No updates since March 2026"
+      ],
       "caution": null,
+      "cautionEn": null,
       "stars": 239,
       "updated": "2026-03-15",
       "status": "live",
@@ -72,6 +94,7 @@
     {
       "id": "gh-dnacenta-claude-certified-architect",
       "name": "dnacenta/claude-certified-architect",
+      "nameEn": null,
       "url": "https://github.com/dnacenta/claude-certified-architect",
       "category": "github",
       "certs": [
@@ -79,20 +102,30 @@
       ],
       "pricing": "free",
       "priceNote": "무료",
+      "priceNoteEn": "Free",
       "questionCount": null,
       "languages": [
         "en"
       ],
       "operator": "dnacenta",
+      "operatorEn": null,
       "signupRequired": false,
       "summary": "CCAR-F 5개 도메인을 코드 예제, 안티패턴, 판단 기준, 연습문제와 함께 설명하는 학습 가이드로, 웹사이트와 PDF로도 제공합니다.",
+      "summaryEn": "Study guide that explains the five CCAR-F domains with code examples, anti-patterns, decision frameworks, and practice questions, also available as a website and PDF.",
       "highlights": [
         "5개 도메인별 상세 가이드와 4주 학습 계획",
         "GitHub Pages 웹사이트와 영문 PDF 자동 빌드",
         "CCAO-F·CCDV-F·CCAR-P는 개요 문서만 제공",
         "README 기준 2026년 9월 25일 갱신"
       ],
+      "highlightsEn": [
+        "Detailed guide for each of the five domains and a four-week study plan",
+        "Automatically built GitHub Pages website and English PDF",
+        "Overview documents only for CCAO-F, CCDV-F, and CCAR-P",
+        "Updated September 25, 2026, according to the README"
+      ],
       "caution": null,
+      "cautionEn": null,
       "stars": 123,
       "updated": "2026-09-26",
       "status": "live",
@@ -106,6 +139,7 @@
     {
       "id": "gh-aderegil-claude-certified-architect",
       "name": "aderegil/claude-certified-architect",
+      "nameEn": null,
       "url": "https://github.com/aderegil/claude-certified-architect",
       "category": "github",
       "certs": [
@@ -113,19 +147,28 @@
       ],
       "pricing": "free",
       "priceNote": "무료(실습 실행 시 API 사용료 별도)",
+      "priceNoteEn": "Free (API usage fees extra when running the labs)",
       "questionCount": null,
       "languages": [
         "en"
       ],
       "operator": "aderegil",
+      "operatorEn": null,
       "signupRequired": false,
       "summary": "CCAR-F 6개 시나리오를 직접 구현해 보는 Python 실습 6개로 5개 도메인과 30개 과제 항목을 다루는 저장소입니다.",
+      "summaryEn": "Repository of six Python labs in which you implement the six CCAR-F scenarios yourself, covering the five domains and 30 task statements.",
       "highlights": [
         "실습 6개(시나리오별 1개), 30개 과제 항목 대응",
         "Claude API·Agent SDK·Claude Code 실습 코드",
         "실행에 Python 3.11 이상과 Anthropic API 키 필요"
       ],
+      "highlightsEn": [
+        "Six labs (one per scenario) mapped to the 30 task statements",
+        "Lab code using the Claude API, Agent SDK, and Claude Code",
+        "Python 3.11 or later and an Anthropic API key required to run"
+      ],
       "caution": null,
+      "cautionEn": null,
       "stars": 106,
       "updated": "2026-05-19",
       "status": "live",
@@ -138,6 +181,7 @@
     {
       "id": "gh-aakash1999-claude-certified-architect",
       "name": "aakash1999/claude-certified-architect",
+      "nameEn": null,
       "url": "https://github.com/aakash1999/claude-certified-architect",
       "category": "github",
       "certs": [
@@ -145,19 +189,28 @@
       ],
       "pricing": "free",
       "priceNote": "무료",
+      "priceNoteEn": "Free",
       "questionCount": null,
       "languages": [
         "en"
       ],
       "operator": "aakash1999",
+      "operatorEn": null,
       "signupRequired": false,
       "summary": "Claude Certified Architect 영상 강좌 시리즈의 데모 코드와 강의 슬라이드를 모아 둔 저장소로, 저장소 설명과 README는 없습니다.",
+      "summaryEn": "Repository collecting the demo code and lecture slides for a Claude Certified Architect video course series; it has no repository description or README.",
       "highlights": [
         "강의 슬라이드 19개(PPTX·PDF)",
         "에이전트 루프, 멀티 에이전트, tool_choice 등 Python 예제",
         "공식 샘플 12문항 해설과 추가 4문항을 다룬 보너스 회차 원고"
       ],
+      "highlightsEn": [
+        "19 lecture slide decks (PPTX and PDF)",
+        "Python examples on the agent loop, multi-agent systems, tool_choice, and more",
+        "Script for a bonus episode that explains the 12 official sample questions and covers four additional questions"
+      ],
       "caution": null,
+      "cautionEn": null,
       "stars": 85,
       "updated": "2026-06-23",
       "status": "live",
@@ -172,6 +225,7 @@
     {
       "id": "gh-amey-thakur-claude-certifications",
       "name": "Amey-Thakur/CLAUDE-CERTIFICATIONS",
+      "nameEn": null,
       "url": "https://github.com/Amey-Thakur/CLAUDE-CERTIFICATIONS",
       "category": "github",
       "certs": [
@@ -182,20 +236,30 @@
       ],
       "pricing": "free",
       "priceNote": "무료",
+      "priceNoteEn": "Free",
       "questionCount": 320,
       "languages": [
         "en"
       ],
       "operator": "Amey Thakur",
+      "operatorEn": null,
       "signupRequired": false,
       "summary": "4개 Claude 인증 전체에 대해 시험별 학습 가이드, 공식 시험 가이드 PDF, 치트시트, 연습문제와 모의고사를 제공하는 저장소이자 웹사이트입니다.",
+      "summaryEn": "Repository and website covering all four Claude certifications, with a study guide for each exam, the official exam guide PDFs, cheat sheets, practice questions, and mock exams.",
       "highlights": [
         "4개 인증 자체 작성 320문항(시험별 연습 35문항, 모의고사 3회)",
         "플래시카드 110장(Anki·Quizlet용 TSV 포함)",
         "브라우저·터미널 모의시험 엔진",
         "Claude Code exam coach skill, 인쇄용 PDF 안내서"
       ],
+      "highlightsEn": [
+        "320 original questions across the four certifications (35 practice questions and three mock exams per exam)",
+        "110 flashcards (including a TSV file for Anki and Quizlet)",
+        "Mock exam engine for the browser and terminal",
+        "Claude Code exam coach skill and a printable PDF guide"
+      ],
       "caution": null,
+      "cautionEn": null,
       "stars": 55,
       "updated": "2026-10-03",
       "status": "live",
@@ -211,6 +275,7 @@
     {
       "id": "gh-maludb-learn-claude",
       "name": "maludb/learn-claude",
+      "nameEn": null,
       "url": "https://github.com/maludb/learn-claude",
       "category": "tool",
       "certs": [
@@ -218,20 +283,30 @@
       ],
       "pricing": "free",
       "priceNote": "무료",
+      "priceNoteEn": "Free",
       "questionCount": 150,
       "languages": [
         "en"
       ],
       "operator": "Edward Honour",
+      "operatorEn": null,
       "signupRequired": false,
       "summary": "Claude Code 플러그인으로 설치해 CCAR-F 30개 주제 학습, 문제 풀이, 60문항 모의시험, 진도 관리를 터미널에서 진행하는 학습 도구입니다.",
+      "summaryEn": "Study tool installed as a Claude Code plugin for working through 30 CCAR-F topics, practice questions, a 60-question mock exam, and progress tracking, all in the terminal.",
       "highlights": [
         "주제별 레슨 30개, 문제은행 150문항",
         "60문항 시간제한 모의시험과 환산 점수",
         "도메인별 정답률을 로컬 Markdown 파일로 기록",
         "README 기준 2026년 7월 내용"
       ],
+      "highlightsEn": [
+        "30 topic lessons and a 150-question bank",
+        "60-question timed mock exam with a scaled score",
+        "Per-domain accuracy recorded in local Markdown files",
+        "Content current as of July 2026, according to the README"
+      ],
       "caution": null,
+      "cautionEn": null,
       "stars": 52,
       "updated": "2026-07-03",
       "status": "live",
@@ -245,6 +320,7 @@
     {
       "id": "gh-vkorost-claude-certified-architect-guide",
       "name": "vkorost/claude-certified-architect-guide",
+      "nameEn": null,
       "url": "https://github.com/vkorost/claude-certified-architect-guide",
       "category": "github",
       "certs": [
@@ -252,21 +328,32 @@
       ],
       "pricing": "free",
       "priceNote": "무료",
+      "priceNoteEn": "Free",
       "questionCount": null,
       "languages": [
         "en"
       ],
       "operator": "vkorost",
+      "operatorEn": null,
       "signupRequired": false,
       "summary": "CCAR-F 5개 도메인을 12개 장으로 정리한 실무형 학습서로, Markdown 원고와 PDF·EPUB을 무료로 제공합니다.",
+      "summaryEn": "Practitioner-oriented study book that organizes the five CCAR-F domains into 12 chapters, with the Markdown manuscript, PDF, and EPUB available for free.",
       "highlights": [
         "12개 장, 도메인별 장 배치",
         "PDF·EPUB 다운로드(최신 릴리스)",
         "저자가 응시 결과를 반영해 보완했다고 설명",
         "Claude로 작성했다고 README에 명시",
-        "2026년 8월까지의 문서 기준, 저자는 스스로 개정할 계획이 없다고 밝힘"
+        "2026년 8월까지의 문서 기준, 저자는 스스로 개정할 가능성은 낮다고 밝힘"
+      ],
+      "highlightsEn": [
+        "12 chapters, arranged by domain",
+        "PDF and EPUB downloads (latest release)",
+        "Author says it was improved based on their exam results",
+        "Written with Claude, as stated in the README",
+        "Based on documentation through August 2026; author says they are unlikely to revise it on their own initiative"
       ],
       "caution": null,
+      "cautionEn": null,
       "stars": 41,
       "updated": "2026-08-26",
       "status": "live",
@@ -279,6 +366,7 @@
     {
       "id": "gh-vkorost-claude-certified-developer-guide",
       "name": "vkorost/claude-certified-developer-guide",
+      "nameEn": null,
       "url": "https://github.com/vkorost/claude-certified-developer-guide",
       "category": "github",
       "certs": [
@@ -286,13 +374,16 @@
       ],
       "pricing": "free",
       "priceNote": "무료",
+      "priceNoteEn": "Free",
       "questionCount": null,
       "languages": [
         "en"
       ],
       "operator": "vkorost",
+      "operatorEn": null,
       "signupRequired": false,
       "summary": "CCDV-F 8개 도메인의 25개 기술을 23개 장으로 다루는 실무형 학습서로, Markdown 원고와 PDF·EPUB을 무료로 제공합니다.",
+      "summaryEn": "Practitioner-oriented study book that covers the 25 skills in the eight CCDV-F domains across 23 chapters, with the Markdown manuscript, PDF, and EPUB available for free.",
       "highlights": [
         "23개 장, 약 7만 5천 단어",
         "도메인별 커버리지 맵과 용어집",
@@ -300,7 +391,15 @@
         "저자가 2026년 9월 14일 응시해 합격했다고 밝힘",
         "Claude Code로 작성했다고 README에 명시"
       ],
+      "highlightsEn": [
+        "23 chapters, about 75,000 words",
+        "Coverage map by domain and a glossary",
+        "No practice questions (stated in the README)",
+        "Author says they took the exam on September 14, 2026, and passed",
+        "Written with Claude Code, as stated in the README"
+      ],
       "caution": null,
+      "cautionEn": null,
       "stars": 19,
       "updated": "2026-09-15",
       "status": "live",
@@ -313,6 +412,7 @@
     {
       "id": "gh-connectry-io-connectrylab-architect-cert-mcp",
       "name": "Connectry-io/connectrylab-architect-cert-mcp",
+      "nameEn": null,
       "url": "https://github.com/Connectry-io/connectrylab-architect-cert-mcp",
       "category": "tool",
       "certs": [
@@ -320,13 +420,16 @@
       ],
       "pricing": "free",
       "priceNote": "무료",
+      "priceNoteEn": "Free",
       "questionCount": 390,
       "languages": [
         "en"
       ],
       "operator": "Connectry",
+      "operatorEn": null,
       "signupRequired": false,
       "summary": "Claude를 CCAR-F 튜터로 쓰게 해 주는 오픈소스 MCP 서버로, 390문항 문제은행과 간격 반복 복습, 60문항 모의시험을 로컬에서 제공합니다.",
+      "summaryEn": "Open-source MCP server that lets you use Claude as a CCAR-F tutor, with a 390-question bank, spaced-repetition review, and 60-question mock exams, all run locally.",
       "highlights": [
         "5개 도메인 390문항(과제 항목당 13문항)",
         "SM-2 간격 반복, 15문항 진단 평가",
@@ -334,7 +437,15 @@
         "npm 설치, 계정·클라우드 없이 로컬 실행",
         "2026년 3월 이후 업데이트 없음"
       ],
+      "highlightsEn": [
+        "390 questions across five domains (13 per task statement)",
+        "SM-2 spaced repetition and a 15-question diagnostic assessment",
+        "30 concept handouts and six TypeScript reference projects",
+        "Installed via npm; runs locally with no account or cloud",
+        "No updates since March 2026"
+      ],
       "caution": null,
+      "cautionEn": null,
       "stars": 36,
       "updated": "2026-03-19",
       "status": "live",
@@ -349,6 +460,7 @@
     {
       "id": "gh-utkarsh1agarwal-claude-architect-exam-guide",
       "name": "utkarsh1agarwal/claude-architect-exam-guide",
+      "nameEn": null,
       "url": "https://github.com/utkarsh1agarwal/claude-architect-exam-guide",
       "category": "github",
       "certs": [
@@ -356,20 +468,30 @@
       ],
       "pricing": "free",
       "priceNote": "무료",
+      "priceNoteEn": "Free",
       "questionCount": 360,
       "languages": [
         "en"
       ],
       "operator": "utkarsh1agarwal",
+      "operatorEn": null,
       "signupRequired": false,
       "summary": "CCAR-F 도메인별 학습 자료와 60문항 모의고사 6회분을 제공하고 브라우저용 모의시험 플레이어를 함께 운영하는 저장소입니다.",
+      "summaryEn": "Repository with study materials for each CCAR-F domain and six 60-question mock exams, plus a browser-based mock exam player.",
       "highlights": [
         "모의고사 6회 360문항, 답안·해설 포함",
         "타이머·문항 지도·자동 채점 웹 플레이어",
         "도메인별 학습 문서 5개와 치트시트, 학습 계획",
         "유출 문제 미포함 원칙 명시"
       ],
+      "highlightsEn": [
+        "Six mock exams totaling 360 questions, with answers and explanations",
+        "Web player with a timer, question map, and automatic scoring",
+        "Five per-domain study documents, a cheat sheet, and a study plan",
+        "Explicitly states a policy of including no leaked exam questions"
+      ],
       "caution": null,
+      "cautionEn": null,
       "stars": 28,
       "updated": "2026-07-28",
       "status": "live",

@@ -1,0 +1,356 @@
+---
+import Base from '../layouts/Base.astro'
+import SourceList from '../components/SourceList.astro'
+import { asOf, certs, policyText, shortName } from '../lib/data'
+import { fmtDate, fmtUsd, url } from '../lib/format'
+import type { Lang } from '../i18n/ui'
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const en = lang === 'en'
+const p = policyText(lang)
+
+const T = en
+  ? {
+      title: 'Taking the exam',
+      description:
+        'Eligibility (Claude Partner Network), registration steps, how the exam is delivered, language, retakes, cancellations and renewal for the Claude certification exams, based on official documents.',
+      eyebrow: `As of ${fmtDate(asOf, lang)} · Anthropic Partner Academy and Pearson VUE guidance`,
+      h1: 'Eligibility and procedure',
+      lead: 'You register for the exam in Anthropic Partner Academy, then schedule and take it with Pearson VUE. Rules can change, so check the official pages again before you register.',
+      tocAria: 'On this page',
+      toc: [
+        ['eligibility', 'Eligibility'],
+        ['steps', 'Registration'],
+        ['delivery', 'Delivery'],
+        ['language', 'Language'],
+        ['results', 'Results and badge'],
+        ['id', 'ID'],
+        ['retake', 'Retakes'],
+        ['cancel', 'Rescheduling and cancelling'],
+        ['renewal', 'Renewal'],
+        ['timeline', 'Change log'],
+      ],
+      calloutTitle: 'If you are not at a partner company',
+      calloutBody:
+        "Some communities and individuals offer to issue you a partner email address or to register you through their own organization. Anthropic has not confirmed that it accepts such routes. The official FAQ answers “Yes” to whether you must work at a partner organization, and the Certification Terms and Conditions say Anthropic may revoke a certification if it finds a breach of the terms or misconduct, or if your partner loses good standing in the program. This site does not recommend these routes. The official route is for your company to join the Claude Partner Network.",
+      stepsTitle: 'Registration steps',
+      feesTitle: 'Exam fees (list price)',
+      deliveryTitle: 'How the exam is delivered',
+      languageTitle: 'Exam language',
+      resultsTitle: 'Results and badge',
+      idTitle: 'ID',
+      retakeTitle: 'Retakes',
+      cancelTitle: 'Rescheduling and cancelling',
+      renewalTitle: 'Renewal',
+      timelineTitle: 'Change log',
+      upcoming: 'upcoming',
+      source: 'source',
+      sources: 'Sources for this page',
+    }
+  : {
+      title: '응시 안내',
+      description:
+        'Claude 인증 시험의 응시 자격(Claude Partner Network), 등록 절차, 시험 방식과 언어, 재응시·취소·갱신 규정을 공식 문서 기준으로 정리했습니다.',
+      eyebrow: `${fmtDate(asOf, lang)} 기준 · Anthropic Partner Academy, Pearson VUE 안내`,
+      h1: '응시 자격과 절차',
+      lead: '시험 등록은 Anthropic Partner Academy에서, 예약과 응시는 Pearson VUE에서 합니다. 규정은 바뀔 수 있으니 등록 전에 공식 페이지를 다시 확인하세요.',
+      tocAria: '이 페이지 목차',
+      toc: [
+        ['eligibility', '응시 자격'],
+        ['steps', '등록 절차'],
+        ['delivery', '시험 방식'],
+        ['language', '시험 언어'],
+        ['results', '결과와 배지'],
+        ['id', '신분증'],
+        ['retake', '재응시'],
+        ['cancel', '일정 변경과 취소'],
+        ['renewal', '갱신'],
+        ['timeline', '변경 이력'],
+      ],
+      calloutTitle: '파트너 소속이 아니라면',
+      calloutBody:
+        "일부 커뮤니티와 개인이 파트너 이메일을 발급해 주거나 자기 소속 조직을 통해 응시하게 해 주겠다고 안내합니다. Anthropic이 이런 방식을 인정한다고 확인된 바는 없습니다. 공식 FAQ는 응시하려면 파트너 조직에서 일해야 하느냐는 질문에 '그렇다(Yes)'고 답하고, 인증 약관(Certification Terms and Conditions)은 약관 위반이나 부정행위가 있다고 판단되거나 소속 파트너가 프로그램에서 정상 자격을 잃으면 인증을 취소할 수 있다고 정합니다. 이 사이트는 이런 경로를 권하지 않습니다. 정식 경로는 소속 회사가 Claude Partner Network에 가입하는 것입니다.",
+      stepsTitle: '등록 절차',
+      feesTitle: '응시료(정가)',
+      deliveryTitle: '시험 방식',
+      languageTitle: '시험 언어',
+      resultsTitle: '결과와 배지',
+      idTitle: '신분증',
+      retakeTitle: '재응시',
+      cancelTitle: '일정 변경과 취소',
+      renewalTitle: '갱신',
+      timelineTitle: '변경 이력',
+      upcoming: '예정',
+      source: '출처',
+      sources: '이 페이지의 출처',
+    }
+---
+
+<Base lang={lang} title={T.title} description={T.description} current="exam">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">{T.eyebrow}</p>
+      <h1>{T.h1}</h1>
+      <p class="lead">{T.lead}</p>
+    </header>
+
+    <div class="layout">
+      <nav class="toc" aria-label={T.tocAria}>
+        <ol>
+          {
+            T.toc.map(([id, label]) => (
+              <li>
+                <a href={`#${id}`}>{label}</a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+
+      <div class="content">
+        <section id="eligibility" class="block" aria-labelledby="eligibility-h">
+          <h2 id="eligibility-h">{T.toc[0][1]}</h2>
+          <ul class="bullets">
+            {p.eligibility.map((s) => <li>{s}</li>)}
+          </ul>
+          <div class="callout">
+            <strong>{T.calloutTitle}</strong>
+            <p>{T.calloutBody}</p>
+          </div>
+        </section>
+
+        <section id="steps" class="block" aria-labelledby="steps-h">
+          <h2 id="steps-h">{T.stepsTitle}</h2>
+          <ol class="steps">
+            {p.registrationSteps.map((s) => <li>{s}</li>)}
+          </ol>
+          <div class="fees">
+            <h3>{T.feesTitle}</h3>
+            <ul>
+              {
+                certs.map((c) => (
+                  <li>
+                    <a href={url(`certs/${c.slug}/`, lang)}>{shortName(c)}</a>
+                    <span class="code-chip">{c.code}</span>
+                    <strong>{fmtUsd(c.feeUsd)}</strong>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </section>
+
+        <section id="delivery" class="block prose" aria-labelledby="delivery-h">
+          <h2 id="delivery-h">{T.deliveryTitle}</h2>
+          <p>{p.delivery}</p>
+        </section>
+
+        <section id="language" class="block prose" aria-labelledby="language-h">
+          <h2 id="language-h">{T.languageTitle}</h2>
+          <p>{p.language}</p>
+        </section>
+
+        {
+          p.results && (
+            <section id="results" class="block prose" aria-labelledby="results-h">
+              <h2 id="results-h">{T.resultsTitle}</h2>
+              <p>{p.results}</p>
+            </section>
+          )
+        }
+
+        {
+          p.idRequirements && (
+            <section id="id" class="block prose" aria-labelledby="id-h">
+              <h2 id="id-h">{T.idTitle}</h2>
+              <p>{p.idRequirements}</p>
+            </section>
+          )
+        }
+
+        <section id="retake" class="block" aria-labelledby="retake-h">
+          <h2 id="retake-h">{T.retakeTitle}</h2>
+          <ul class="bullets">
+            {p.retake.map((s) => <li>{s}</li>)}
+          </ul>
+        </section>
+
+        <section id="cancel" class="block prose" aria-labelledby="cancel-h">
+          <h2 id="cancel-h">{T.cancelTitle}</h2>
+          <p>{p.cancellation}</p>
+        </section>
+
+        <section id="renewal" class="block prose" aria-labelledby="renewal-h">
+          <h2 id="renewal-h">{T.renewalTitle}</h2>
+          <p>{p.renewal}</p>
+        </section>
+
+        <section id="timeline" class="block" aria-labelledby="timeline-h">
+          <h2 id="timeline-h">{T.timelineTitle}</h2>
+          <ol class="timeline" role="list">
+            {
+              p.timeline.map((t) => (
+                <li>
+                  <time datetime={t.date}>
+                    {fmtDate(t.date, lang)}
+                    {t.date > asOf && <span class="upcoming">{T.upcoming}</span>}
+                  </time>
+                  <p>
+                    {t.event}{' '}
+                    <a class="src" href={t.source} rel="noopener noreferrer">
+                      {T.source}
+                    </a>
+                  </p>
+                </li>
+              ))
+            }
+          </ol>
+        </section>
+
+        <SourceList sources={p.sources} label={T.sources} lang={lang} />
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .layout {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+  .toc {
+    position: sticky;
+    top: 84px;
+    font-size: 0.92rem;
+  }
+  .toc ol {
+    list-style: none;
+    display: grid;
+    gap: 2px;
+    border-left: 1px solid var(--line);
+  }
+  .toc a {
+    display: block;
+    padding: 4px 12px;
+    color: var(--ink-2);
+    text-decoration: none;
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+  }
+  .toc a:hover {
+    color: var(--ink);
+    border-left-color: var(--line-strong);
+  }
+  @media (max-width: 900px) {
+    .toc {
+      position: static;
+    }
+    .toc ol {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-left: 0;
+    }
+    .toc a {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px 12px;
+      margin: 0;
+    }
+  }
+  .content {
+    min-width: 0;
+    max-width: 48rem;
+  }
+  .block {
+    padding: 8px 0 36px;
+    scroll-margin-top: 84px;
+  }
+  .block h2 {
+    margin-bottom: 14px;
+  }
+  .bullets {
+    padding-left: 1.2em;
+    display: grid;
+    gap: 8px;
+  }
+  .bullets + .callout {
+    margin-top: 18px;
+  }
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 12px 16px 12px 52px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 14px;
+    top: 12px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--accent-wash);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: grid;
+    place-items: center;
+  }
+  .fees {
+    margin-top: 20px;
+  }
+  .fees h3 {
+    margin-bottom: 8px;
+  }
+  .fees ul {
+    list-style: none;
+    display: grid;
+    gap: 6px;
+  }
+  .fees li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .fees strong {
+    margin-left: auto;
+  }
+  .upcoming {
+    margin-left: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-wash);
+    border-radius: 999px;
+    padding: 1px 8px;
+  }
+  .timeline p {
+    color: var(--ink-2);
+  }
+  .src {
+    font-size: 0.82rem;
+  }
+</style>

@@ -9,6 +9,7 @@
       "track": "Associate",
       "level": "Foundations",
       "audienceKo": "운영, 마케팅, 프로젝트 관리, 교육, 커뮤니케이션 등 일상 업무에서 Claude를 생산성 도구로 쓰는 실무자와 Claude 도입을 돕는 외부 컨설턴트를 대상으로 합니다. 기술 수준은 낮음에서 중간 정도를 가정하며, API로 개발하거나 에이전트 시스템을 설계하는 개발자는 대상이 아닙니다.",
+      "audienceEn": "This certification is intended for professionals in areas such as operations, marketing, project management, education, and communications who use Claude as a productivity tool in their daily work, and for external consultants who support Claude adoption. It assumes limited to moderate technical expertise and is not intended for developers who build against APIs or design agentic systems.",
       "feeUsd": 99,
       "items": 60,
       "durationMin": 120,
@@ -16,9 +17,13 @@
       "scoreScale": "100-1000",
       "validityMonths": 12,
       "questionFormatKo": "객관식 단일 정답형과 복수 응답형 문항으로 구성되며, 문항마다 골라야 할 답의 개수가 표시됩니다.",
+      "questionFormatEn": "The exam uses multiple-choice items with a single correct answer and multiple-response items, and each item states how many responses to select.",
       "scenarioNoteKo": null,
+      "scenarioNoteEn": null,
       "recommendedExperienceKo": "업무 환경에서 Claude를 정기적으로 직접 사용한 경험, 구조적 문제 해결·워크플로 설계·디지털 도구 활용에 대한 기초 이해, 비즈니스 분석가·프로젝트 매니저·운영 리드·컨설턴트 같은 직무 경험, 환각·컨텍스트 제약·데이터 민감성 등 AI 한계에 대한 실무적 이해를 권장합니다.",
+      "recommendedExperienceEn": "Recommended: regular, hands-on experience using Claude in a professional setting; a foundational understanding of structured problem-solving, workflow design, and digital tool usage; experience in roles such as business analyst, project manager, operations lead, or consultant; and a practical understanding of AI limitations such as hallucinations, context constraints, and data sensitivity.",
       "prerequisitesKo": "응시 전에 갖춰야 할 자격증이나 이수 과정이 없고 소프트웨어 개발·API 경험도 요구하지 않습니다. 단, 응시는 Claude Partner Network 소속 조직 구성원만 가능합니다.",
+      "prerequisitesEn": "No prior certification or course is needed to take the exam, and no software development or API experience is required. However, the exam is open only to members of organizations in the Claude Partner Network.",
       "countsTowardPartnerTier": false,
       "domains": [
         { "nameEn": "Prompting and Task Execution", "nameKo": "프롬프트 작성과 작업 실행", "weight": 14 },
@@ -34,7 +39,8 @@
         "url": "https://anthropic-partners.skilljar.com/path/claude-certified-associate-foundations",
         "lessons": 8,
         "minutes": 389,
-        "noteKo": "Anthropic Partner Academy에서 파트너 대상으로 무료 제공됩니다. 분량은 레슨 8개에 표시된 시간을 합산한 값입니다."
+        "noteKo": "Anthropic Partner Academy에서 파트너 대상으로 무료 제공됩니다. 분량은 레슨 8개에 표시된 시간을 합산한 값입니다.",
+        "noteEn": "Available free to partners on the Anthropic Partner Academy. The total length is the sum of the times shown for its eight lessons."
       },
       "recommendedCourseIds": ["claude-101", "ai-fluency", "ai-capabilities-limitations"],
       "examGuideUrl": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542847%2FClaude+Certified+Associate+%E2%80%93+Foundations+Exam+Guide.pdf",
@@ -57,6 +63,7 @@
       "track": "Developer",
       "level": "Foundations",
       "audienceKo": "Claude 플랫폼으로 프로덕션 수준의 AI 애플리케이션, 에이전트, 워크플로를 만들고 통합·배포하는 AI/ML 엔지니어, 기술 리드, 시니어 소프트웨어 엔지니어를 대상으로 합니다. 개발 경험이 없는 사용자나 프롬프트 작성만 맡는 역할은 대상이 아닙니다.",
+      "audienceEn": "This certification is intended for AI/ML engineers, technical leads, and senior software engineers who build, integrate, and ship production-grade AI applications, agents, and workflows using the Claude platform. It is not intended for users without development experience or for roles limited to writing prompts.",
       "feeUsd": 125,
       "items": 53,
       "durationMin": 120,
@@ -64,9 +71,13 @@
       "scoreScale": "100-1000",
       "validityMonths": 12,
       "questionFormatKo": "객관식 단일 정답형과 복수 응답형 문항으로 구성되며, 문항마다 골라야 할 답의 개수가 표시됩니다.",
+      "questionFormatEn": "The exam uses multiple-choice items with a single correct answer and multiple-response items, and each item states how many responses to select.",
       "scenarioNoteKo": null,
+      "scenarioNoteEn": null,
       "recommendedExperienceKo": "소프트웨어 엔지니어링 경력 1~5년, Claude 또는 유사한 LLM 기반 시스템을 직접 다룬 경험 6개월 이상, Python 또는 TypeScript 숙련, REST API와 CLI 도구 활용 능력, LLM 기초·에이전트·컨텍스트 관리·MCP에 대한 이해를 권장합니다.",
+      "recommendedExperienceEn": "Recommended: one to five years of software engineering experience; at least six months of hands-on experience with Claude or comparable LLM-based systems; proficiency in Python or TypeScript; fluency with REST APIs and CLI tools; and an understanding of LLM fundamentals, agents, context management, and MCP.",
       "prerequisitesKo": "응시 전에 갖춰야 할 자격증이나 이수 과정이 없으며, 위 경험은 권장 사항입니다. 단, 응시는 Claude Partner Network 소속 조직 구성원만 가능합니다.",
+      "prerequisitesEn": "No prior certification or course is needed to take the exam, and the experience above is recommended, not required. However, the exam is open only to members of organizations in the Claude Partner Network.",
       "countsTowardPartnerTier": true,
       "domains": [
         { "nameEn": "Agents and Workflows", "nameKo": "에이전트와 워크플로", "weight": 14.7 },
@@ -83,7 +94,8 @@
         "url": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations",
         "lessons": 5,
         "minutes": 774,
-        "noteKo": "Anthropic Partner Academy에서 파트너 대상으로 무료 제공됩니다. 분량은 레슨 5개에 표시된 시간을 합산한 값입니다."
+        "noteKo": "Anthropic Partner Academy에서 파트너 대상으로 무료 제공됩니다. 분량은 레슨 5개에 표시된 시간을 합산한 값입니다.",
+        "noteEn": "Available free to partners on the Anthropic Partner Academy. The total length is the sum of the times shown for its five lessons."
       },
       "recommendedCourseIds": [
         "claude-101",
@@ -116,6 +128,7 @@
       "track": "Architect",
       "level": "Foundations",
       "audienceKo": "Claude로 프로덕션 애플리케이션을 설계하고 구현하는 솔루션 아키텍트를 대상으로 하며, Claude Code, Claude Agent SDK, Claude API, MCP를 쓸 때의 아키텍처·구성·트레이드오프 판단을 평가합니다.",
+      "audienceEn": "This certification is intended for solution architects who design and implement production applications with Claude, and it tests judgment about architecture, configuration, and tradeoffs when working with Claude Code, the Claude Agent SDK, the Claude API, and MCP.",
       "feeUsd": 125,
       "items": 60,
       "durationMin": 120,
@@ -123,9 +136,13 @@
       "scoreScale": "100-1000",
       "validityMonths": 12,
       "questionFormatKo": "객관식 단일 정답형과 복수 응답형 문항으로 구성되며, 문항마다 골라야 할 답의 개수가 표시됩니다. 문항은 시나리오 단위로 묶여 출제됩니다.",
+      "questionFormatEn": "The exam uses multiple-choice items with a single correct answer and multiple-response items, and each item states how many responses to select. Items are grouped by scenario.",
       "scenarioNoteKo": "6개 시나리오 가운데 4개가 무작위로 출제되고, 각 시나리오가 실제 운영 상황을 제시한 뒤 관련 문항이 이어집니다. 시나리오는 고객 지원 해결 에이전트, Claude Code를 활용한 코드 생성, 멀티 에이전트 리서치 시스템, Claude를 활용한 개발자 생산성, 지속적 통합(CI)을 위한 Claude Code, 구조화된 데이터 추출입니다.",
+      "scenarioNoteEn": "Four of the six scenarios are picked at random for the exam, and each scenario presents a realistic production context followed by related items. The scenarios are Customer Support Resolution Agent, Code Generation with Claude Code, Multi-Agent Research System, Developer Productivity with Claude, Claude Code for Continuous Integration, and Structured Data Extraction.",
       "recommendedExperienceKo": "Claude API, Agent SDK, Claude Code, MCP로 개발한 실무 경험 6개월 이상(가이드가 설명하는 일반적인 응시자 기준). Agent SDK 기반 멀티 에이전트 구축, CLAUDE.md·Agent Skills·plan mode를 활용한 Claude Code 팀 설정, MCP 도구 설계, CI/CD 연동 경험이 있는 응시자를 상정합니다.",
+      "recommendedExperienceEn": "The typical candidate described in the exam guide has at least six months of practical experience building with the Claude API, Agent SDK, Claude Code, and MCP. Candidates are assumed to have experience building multi-agent systems with the Agent SDK; setting up Claude Code for teams with CLAUDE.md, Agent Skills, and plan mode; designing MCP tools; and integrating with CI/CD.",
       "prerequisitesKo": "시험 가이드에 별도 선수 조건이 명시되어 있지 않습니다. 단, 응시는 Claude Partner Network 소속 조직 구성원만 가능합니다.",
+      "prerequisitesEn": "The exam guide does not specify any prerequisites. However, the exam is open only to members of organizations in the Claude Partner Network.",
       "countsTowardPartnerTier": true,
       "domains": [
         { "nameEn": "Agentic Architecture & Orchestration", "nameKo": "에이전트 아키텍처와 오케스트레이션", "weight": 27 },
@@ -164,6 +181,7 @@
       "track": "Architect",
       "level": "Professional",
       "audienceKo": "LLM, 특히 Claude로 프로덕션 수준의 AI 솔루션을 설계·구축·납품하는 중간~시니어급 솔루션 아키텍트, AI/ML 엔지니어, 기술 리드, 시니어 소프트웨어 엔지니어를 대상으로 합니다. 입문 개발자, 가볍게 쓰는 사용자, 엔드투엔드 AI 시스템을 설계해 본 경험이 없는 사람은 대상이 아닙니다.",
+      "audienceEn": "This certification is intended for mid- to senior-level solution architects, AI/ML engineers, technical leads, and senior software engineers who design, build, and deliver production-grade AI solutions with LLMs, particularly Claude. It is not intended for entry-level developers, casual users, or people without experience designing end-to-end AI systems.",
       "feeUsd": 175,
       "items": 63,
       "durationMin": 120,
@@ -171,9 +189,13 @@
       "scoreScale": "100-1000",
       "validityMonths": 12,
       "questionFormatKo": "객관식 단일 정답형과 복수 응답형 문항으로 구성되며, 문항마다 골라야 할 답의 개수가 표시됩니다.",
+      "questionFormatEn": "The exam uses multiple-choice items with a single correct answer and multiple-response items, and each item states how many responses to select.",
       "scenarioNoteKo": null,
+      "scenarioNoteEn": null,
       "recommendedExperienceKo": "모듈 설계·관심사 분리·확장성 등 소프트웨어 엔지니어링 기본기, 시스템 아키텍처 또는 플랫폼 엔지니어링 경력 3년 이상, 프로덕션 환경에서 Claude 또는 유사한 LLM 기반 시스템을 다룬 경험 6개월 이상, 요구사항 파악부터 배포·운영까지 엔드투엔드 시스템을 납품한 경험을 권장합니다.",
+      "recommendedExperienceEn": "Recommended: software engineering fundamentals such as modular design, separation of concerns, and scalability; at least three years of experience in systems architecture or platform engineering; at least six months of hands-on experience with Claude or comparable LLM-based systems in production; and experience delivering end-to-end systems from requirements discovery through deployment and operation.",
       "prerequisitesKo": "응시 전에 갖춰야 할 자격증이나 이수 과정이 없으며, 아키텍트 파운데이션(CCAR-F)을 취득하지 않아도 응시할 수 있습니다. 단, 응시는 Claude Partner Network 소속 조직 구성원만 가능합니다.",
+      "prerequisitesEn": "No prior certification or course is needed to take the exam, and candidates can take it without first earning Architect – Foundations (CCAR-F). However, the exam is open only to members of organizations in the Claude Partner Network.",
       "countsTowardPartnerTier": true,
       "domains": [
         { "nameEn": "Solution Design & Architecture", "nameKo": "솔루션 설계와 아키텍처", "weight": 17 },
@@ -189,7 +211,8 @@
         "url": "https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional",
         "lessons": 5,
         "minutes": 733,
-        "noteKo": "Anthropic Partner Academy에서 파트너 대상으로 무료 제공됩니다. 분량은 레슨 5개에 표시된 시간을 합산한 값입니다."
+        "noteKo": "Anthropic Partner Academy에서 파트너 대상으로 무료 제공됩니다. 분량은 레슨 5개에 표시된 시간을 합산한 값입니다.",
+        "noteEn": "Available free to partners on the Anthropic Partner Academy. The total length is the sum of the times shown for its five lessons."
       },
       "recommendedCourseIds": [
         "claude-101",

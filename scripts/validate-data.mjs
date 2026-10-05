@@ -22,6 +22,10 @@ const fail = (path, msg) => errors.push(`${current}: ${path}: ${msg}`)
 
 const isStr = (v) => typeof v === 'string' && v.trim() !== ''
 const isKo = (v) => isStr(v) && HANGUL.test(v)
+// English text may quote a Korean title, but must be mostly English.
+const hangulShare = (v) => (v.match(/[가-힣]/g) || []).length / Math.max(1, v.replace(/\s/g, '').length)
+const isEn = (v) => isStr(v) && /[A-Za-z]/.test(v) && hangulShare(v) < 0.3
+const enText = (max) => (v) => isEn(v) && v.length <= max
 const isUrl = (v) => isStr(v) && /^https?:\/\/\S+$/.test(v)
 const isDate = (v) => isStr(v) && /^\d{4}-\d{2}(-\d{2})?$/.test(v)
 const isInt = (v) => Number.isInteger(v) && v >= 0
@@ -56,6 +60,12 @@ const RESOURCE = {
   summary: [(v) => isKo(v) && v.length <= 140, 'one Korean sentence, <= 140 chars'],
   highlights: [arrayOf((h) => isKo(h) && h.length <= 80, { min: 1, max: 5 }), '1-5 Korean phrases, each <= 80 chars'],
   caution: [orNull(isKo), 'Korean string or null'],
+  nameEn: [orNull(enText(160)), 'English display name, or null when name is already English'],
+  operatorEn: [orNull(isEn), 'English/romanized operator, or null when operator needs no translation'],
+  summaryEn: [enText(240), 'one English sentence, <= 240 chars'],
+  highlightsEn: [arrayOf(enText(120), { min: 1, max: 5 }), '1-5 English phrases, each <= 120 chars'],
+  priceNoteEn: [enText(90), 'English price label, <= 90 chars'],
+  cautionEn: [orNull(isEn), 'English string or null'],
   stars: [orNull(isInt), 'integer or null'],
   updated: [orNull(isDate), 'YYYY-MM or YYYY-MM-DD or null'],
   status: [(v) => STATUS.includes(v), `one of ${STATUS.join('|')}`],
@@ -76,6 +86,7 @@ const PREP = {
   lessons: [orNull(isInt), 'integer or null'],
   minutes: [orNull(isInt), 'integer or null'],
   noteKo: [orNull(isKo), 'Korean string or null'],
+  noteEn: [orNull(isEn), 'English string or null (null exactly when noteKo is null)'],
 }
 
 const CERT = {
@@ -86,6 +97,7 @@ const CERT = {
   track: [(v) => ['Associate', 'Developer', 'Architect'].includes(v), 'Associate|Developer|Architect'],
   level: [(v) => ['Foundations', 'Professional'].includes(v), 'Foundations|Professional'],
   audienceKo: [isKo, 'Korean sentence'],
+  audienceEn: [isEn, 'English sentence'],
   feeUsd: [(v) => typeof v === 'number' && v >= 0, 'number'],
   items: [isInt, 'integer'],
   durationMin: [isInt, 'integer minutes'],
@@ -93,9 +105,13 @@ const CERT = {
   scoreScale: [isStr, 'e.g. 100-1000'],
   validityMonths: [orNull(isInt), 'integer or null'],
   questionFormatKo: [isKo, 'Korean description of item types'],
+  questionFormatEn: [isEn, 'English description of item types'],
   scenarioNoteKo: [orNull(isKo), 'Korean string or null'],
+  scenarioNoteEn: [orNull(isEn), 'English string or null (null exactly when scenarioNoteKo is null)'],
   recommendedExperienceKo: [isKo, 'Korean string'],
+  recommendedExperienceEn: [isEn, 'English string'],
   prerequisitesKo: [isKo, 'Korean string, e.g. 없음'],
+  prerequisitesEn: [isEn, 'English string'],
   countsTowardPartnerTier: [orNull((v) => typeof v === 'boolean'), 'boolean or null'],
   domains: [arrayOf((d) => d && typeof d === 'object', { min: 1 }), 'array of domain objects'],
   officialPrep: [(v) => v === null || (v && typeof v === 'object'), 'object or null'],
@@ -112,6 +128,7 @@ const COURSE = {
   provider: [isStr, 'e.g. Anthropic Academy'],
   minutes: [orNull(isInt), 'integer or null'],
   summaryKo: [(v) => isKo(v) && v.length <= 160, 'Korean sentence, <= 160 chars'],
+  summaryEn: [enText(260), 'English sentence, <= 260 chars'],
   free: [(v) => typeof v === 'boolean', 'boolean'],
   certificate: [orNull((v) => typeof v === 'boolean'), 'boolean or null'],
   relevantCerts: [certList, `array of ${CERTS.join('|')}`],
@@ -120,21 +137,43 @@ const COURSE = {
 const TIMELINE = {
   date: [isDate, 'YYYY-MM or YYYY-MM-DD'],
   eventKo: [isKo, 'Korean sentence'],
+  eventEn: [isEn, 'English sentence'],
   source: [isUrl, 'URL'],
 }
 
 const POLICIES = {
   eligibilityKo: [arrayOf(isKo, { min: 1 }), 'array of Korean sentences'],
+  eligibilityEn: [arrayOf(isEn, { min: 1 }), 'array of English sentences, same length as eligibilityKo'],
   registrationStepsKo: [arrayOf(isKo, { min: 1 }), 'array of Korean steps'],
+  registrationStepsEn: [arrayOf(isEn, { min: 1 }), 'array of English steps, same length as registrationStepsKo'],
   retakeKo: [arrayOf(isKo, { min: 1 }), 'array of Korean sentences'],
+  retakeEn: [arrayOf(isEn, { min: 1 }), 'array of English sentences, same length as retakeKo'],
   cancellationKo: [isKo, 'Korean string'],
+  cancellationEn: [isEn, 'English string'],
   renewalKo: [isKo, 'Korean string'],
+  renewalEn: [isEn, 'English string'],
   languageKo: [isKo, 'Korean string'],
+  languageEn: [isEn, 'English string'],
   deliveryKo: [isKo, 'Korean string'],
+  deliveryEn: [isEn, 'English string'],
   resultsKo: [orNull(isKo), 'Korean string or null'],
+  resultsEn: [orNull(isEn), 'English string or null (null exactly when resultsKo is null)'],
   idRequirementsKo: [orNull(isKo), 'Korean string or null'],
+  idRequirementsEn: [orNull(isEn), 'English string or null (null exactly when idRequirementsKo is null)'],
   timeline: [arrayOf((t) => t && typeof t === 'object'), 'array of timeline objects'],
   sources: [arrayOf(isUrl, { min: 1 }), 'non-empty array of URLs'],
+}
+
+// Korean and English versions must line up: same list lengths, and null in the same places.
+function checkParity(obj, path, pairs) {
+  if (!obj || typeof obj !== 'object') return
+  for (const [ko, en] of pairs) {
+    const a = obj[ko]
+    const b = obj[en]
+    if (Array.isArray(a) && Array.isArray(b) && a.length !== b.length)
+      fail(path, `${en} has ${b.length} item(s) but ${ko} has ${a.length}`)
+    if ((a === null) !== (b === null)) fail(path, `${en} must be null exactly when ${ko} is null`)
+  }
 }
 
 function readJson(file) {
@@ -154,6 +193,13 @@ function validateResources(file) {
   data.resources.forEach((r, i) => {
     const path = `resources[${i}]${r && r.id ? ` (${r.id})` : ''}`
     checkObject(r, path, RESOURCE)
+    checkParity(r, path, [
+      ['highlights', 'highlightsEn'],
+      ['caution', 'cautionEn'],
+    ])
+    if (r && HANGUL.test(String(r.name)) && !r.nameEn) fail(path, 'name contains Korean, so nameEn is required')
+    if (r && r.operator && HANGUL.test(r.operator) && !r.operatorEn)
+      fail(path, 'operator contains Korean, so operatorEn is required')
     if (r && r.category === 'github') {
       if (!isInt(r.stars)) fail(path, 'github entries need an integer "stars"')
       if (!String(r.url).startsWith('https://github.com/')) fail(path, 'github entries need a https://github.com/ url')
@@ -179,7 +225,11 @@ function validateCerts(file, courseIds) {
       const sum = c.domains.reduce((s, d) => s + (Number(d && d.weight) || 0), 0)
       if (sum < 98 || sum > 102) fail(`${path}.domains`, `weights sum to ${sum}, expected ~100`)
     }
-    if (c.officialPrep) checkObject(c.officialPrep, `${path}.officialPrep`, PREP)
+    checkParity(c, path, [['scenarioNoteKo', 'scenarioNoteEn']])
+    if (c.officialPrep) {
+      checkObject(c.officialPrep, `${path}.officialPrep`, PREP)
+      checkParity(c.officialPrep, `${path}.officialPrep`, [['noteKo', 'noteEn']])
+    }
     if (courseIds && Array.isArray(c.recommendedCourseIds))
       for (const id of c.recommendedCourseIds)
         if (!courseIds.has(id)) fail(`${path}.recommendedCourseIds`, `"${id}" is not an id in courses.json`)
@@ -204,6 +254,13 @@ function validatePolicies(file) {
   const data = readJson(file)
   if (!data) return
   checkObject(data, '(root)', POLICIES)
+  checkParity(data, '(root)', [
+    ['eligibilityKo', 'eligibilityEn'],
+    ['registrationStepsKo', 'registrationStepsEn'],
+    ['retakeKo', 'retakeEn'],
+    ['resultsKo', 'resultsEn'],
+    ['idRequirementsKo', 'idRequirementsEn'],
+  ])
   if (Array.isArray(data.timeline)) data.timeline.forEach((t, i) => checkObject(t, `timeline[${i}]`, TIMELINE))
 }
 

@@ -3,6 +3,7 @@
     {
       "id": "wikidocs-claude-architect-guide",
       "name": "Claude Architect 자격증 준비 가이드 (WikiDocs)",
+      "nameEn": "Claude Architect certification prep guide (WikiDocs, in Korean)",
       "url": "https://wikidocs.net/book/19518",
       "category": "guide",
       "certs": [
@@ -10,20 +11,30 @@
       ],
       "pricing": "free",
       "priceNote": "무료",
+      "priceNoteEn": "Free",
       "questionCount": 50,
       "languages": [
         "ko"
       ],
       "operator": "AI_Innovation_Studio",
+      "operatorEn": null,
       "signupRequired": false,
       "summary": "CCAR-F(구 CCA-F) 5개 도메인과 6개 시나리오를 한국어로 설명하고 연습문제와 학습 계획을 담은 WikiDocs 무료 온라인 책입니다.",
+      "summaryEn": "Free Korean-language online book on WikiDocs that explains the five domains and six scenarios of CCAR-F (formerly CCA-F), with practice questions and a study plan.",
       "highlights": [
         "31개 장과 부록 4개(용어 사전, 치트시트, 추가 학습 리소스, 실습 코드)",
         "공식 샘플 문제 Q1~Q12 해설과 도메인별 연습문제 50개",
         "시나리오 6종 해설, 출제·비출제 범위 정리, 12주 학습 계획표",
         "같은 내용이 GitHub 저장소로도 공개"
       ],
+      "highlightsEn": [
+        "31 chapters and four appendices (glossary, cheat sheet, additional study resources, hands-on code)",
+        "Explanations of official sample questions Q1–Q12 and 50 practice questions organized by domain",
+        "Explanations of the six scenarios, a summary of what is and is not in scope, and a 12-week study plan",
+        "Same content also published as a GitHub repository"
+      ],
       "caution": "시험 명칭이 CCA-F이던 시기의 시험 가이드 v0.1을 기준으로 작성되었습니다. 책에는 문제 형식이 4지선다 객관식으로 적혀 있지만 현재 CCAR-F 시험 가이드(v1.0, 2026년 7월)에는 복수 응답 문항도 있으므로 함께 비교해 보는 것이 좋습니다. 이 내용은 2026년 5월 9일 자 웹 보관본과 GitHub에 공개된 같은 내용의 저장소를 기준으로 했으며, WikiDocs 페이지는 자동 접속이 막혀 다시 확인하지 못했습니다.",
+      "cautionEn": "Based on Exam Guide v0.1, from when the exam was called CCA-F. The book describes the question format as four-option multiple choice, but the current CCAR-F Exam Guide (v1.0, July 2026) also includes multiple-response items, so it is worth comparing the two. This entry is based on a web archive copy dated May 9, 2026, and on the GitHub repository that publishes the same content; the WikiDocs page blocks automated access and could not be rechecked.",
       "stars": null,
       "updated": null,
       "status": "live",
@@ -39,6 +50,7 @@
     {
       "id": "gh-lsszz2100-claude-architect-certification",
       "name": "lsszz2100/Claude-architect-Certification",
+      "nameEn": null,
       "url": "https://github.com/lsszz2100/Claude-architect-Certification",
       "category": "github",
       "certs": [
@@ -46,19 +58,28 @@
       ],
       "pricing": "free",
       "priceNote": "무료",
+      "priceNoteEn": "Free",
       "questionCount": 50,
       "languages": [
         "ko"
       ],
       "operator": "lsszz2100",
+      "operatorEn": null,
       "signupRequired": false,
       "summary": "WikiDocs 'Claude Architect 자격증 준비 가이드'와 같은 내용을 Markdown 파일로 공개한 한국어 CCAR-F(구 CCA-F) 학습서 저장소입니다.",
+      "summaryEn": "Repository of a Korean-language CCAR-F (formerly CCA-F) study book, published as Markdown files with the same content as the WikiDocs \"Claude Architect certification prep guide.\"",
       "highlights": [
         "도메인별 연습문제 50개와 공식 샘플 문제 12개 해설",
         "실전 시나리오 6종, 12주 학습 계획표, 시험 당일 전략",
         "용어 사전, 치트시트, 실습 코드 부록"
       ],
+      "highlightsEn": [
+        "50 practice questions organized by domain and explanations of the 12 official sample questions",
+        "Six exam scenarios, a 12-week study plan, and exam-day strategy",
+        "Appendices with a glossary, cheat sheet, and hands-on code"
+      ],
       "caution": "시험 명칭이 CCA-F이던 시기의 시험 가이드 v0.1을 기준으로 작성되었고 2026년 4월 이후 갱신되지 않았습니다. 문제 형식을 4지선다 객관식으로 안내하지만 현재 시험 가이드(v1.0)에는 복수 응답 문항도 있습니다.",
+      "cautionEn": "Based on Exam Guide v0.1, from when the exam was called CCA-F, and not updated since April 2026. It describes the question format as four-option multiple choice, but the current Exam Guide (v1.0) also includes multiple-response items.",
       "stars": 38,
       "updated": "2026-04-05",
       "status": "live",
@@ -73,6 +94,7 @@
     {
       "id": "koding-cca-f-exam-textbook",
       "name": "Claude CCA-F 자격시험 교재 (에이전트김, Koding)",
+      "nameEn": "Claude CCA-F certification exam textbook (Agent Kim, Koding, in Korean)",
       "url": "https://koding.kr/ebooks/claude-certified-architect-foundations-cca-f-%EC%9E%90%EA%B2%A9%EC%8B%9C%ED%97%98-%EA%B5%90%EC%9E%AC-7oi2kh",
       "category": "guide",
       "certs": [
@@ -80,21 +102,31 @@
       ],
       "pricing": "free",
       "priceNote": "무료(제9장부터 무료 회원가입 필요)",
+      "priceNoteEn": "Free (free sign-up required from Chapter 9)",
       "questionCount": null,
       "languages": [
         "ko",
         "en"
       ],
       "operator": "에이전트김(@aideveloper)",
+      "operatorEn": "Agent Kim (@aideveloper)",
       "signupRequired": true,
       "summary": "61회 연재 원고를 32개 장으로 재구성한 한국어 CCAR-F(구 CCA-F) 교재로, 이론·연습문제·해설과 영어 모의고사 3회분을 무료로 제공합니다.",
+      "summaryEn": "Korean-language CCAR-F (formerly CCA-F) textbook that reorganizes a 61-part serialized series into 32 chapters and offers theory, practice questions, explanations, and three English-language mock exams for free.",
       "highlights": [
         "32개 장, 10부 구성, 세션별 이론·연습문제·해설",
         "실전형 모의고사 60문항 1회와 실전 재현 영어 모의고사 2회",
         "FastMCP 도서 관리 MCP 서버, 멀티 에이전트 오케스트레이터 실습",
         "제1~8장은 로그인 없이 열람, 제9장부터 무료 회원가입 필요"
       ],
+      "highlightsEn": [
+        "32 chapters in 10 parts, with theory, practice questions, and explanations for each session",
+        "One 60-question exam-style mock exam and two English-language mock exams that simulate the real exam",
+        "Hands-on exercises building a book-management MCP server with FastMCP and a multi-agent orchestrator",
+        "Chapters 1–8 readable without logging in; free sign-up required from Chapter 9"
+      ],
       "caution": "교재의 시험 개요에는 응시료가 USD $99로 적혀 있으나, 공식 FAQ에 따르면 2026년 6월 30일부터 $125로 올랐습니다. 현재 공식 시험 코드는 CCAR-F입니다.",
+      "cautionEn": "The textbook's exam overview lists the exam fee as $99, but the official FAQ says the fee increased to $125 effective June 30, 2026. The current official exam code is CCAR-F.",
       "stars": null,
       "updated": "2026-07-05",
       "status": "live",
@@ -111,6 +143,7 @@
     {
       "id": "velog-railgunofpku-claude-cert-all-clear",
       "name": "Claude 자격증 올클리어 후기 (velog @railgunofpku)",
+      "nameEn": "Passing every Claude certification: a review (velog @railgunofpku, in Korean)",
       "url": "https://velog.io/@railgunofpku/claudeCertAllClear",
       "category": "article",
       "certs": [
@@ -121,20 +154,30 @@
       ],
       "pricing": "free",
       "priceNote": "무료",
+      "priceNoteEn": "Free",
       "questionCount": null,
       "languages": [
         "ko"
       ],
       "operator": "한중일 개발자(@railgunofpku)",
+      "operatorEn": "Hanjoongil Developer (@railgunofpku)",
       "signupRequired": false,
       "summary": "Claude 인증 4개에 모두 합격한 개발자가 시험별 점수, 체감 난이도, 출제 경향과 준비 방법을 정리한 한국어 합격 후기입니다.",
+      "summaryEn": "Korean-language exam report by a developer who passed all four Claude certifications, with scores, perceived difficulty, question trends, and preparation methods for each exam.",
       "highlights": [
         "CCAR-F 899점, CCAR-P 903점, CCAO-F 934점, CCDV-F 985점으로 4개 모두 합격",
         "CCAR-F를 4개 중 가장 어려운 시험으로 평가하고 가장 먼저 응시하도록 권장",
         "시험 가이드를 한 문장도 빼놓지 않고 암기하듯 공부할 것을 권장",
         "작성 시점(2026년 7월) 기준 파트너사 재직자만 응시 가능하다고 안내"
       ],
+      "highlightsEn": [
+        "Passed all four exams with scores of 899 (CCAR-F), 903 (CCAR-P), 934 (CCAO-F), and 985 (CCDV-F)",
+        "Rates CCAR-F the hardest of the four and recommends taking it first",
+        "Advises studying the exam guide as if memorizing it, without skipping a single sentence",
+        "States that, as of the time of writing (July 2026), only employees of partner companies can take the exams"
+      ],
       "caution": "후기에는 '현재는 일단 무료로 응시 가능'하다고 적혀 있지만 공식 응시료는 $99~$175이며, 할인은 소속 조직의 파트너 티어에 따라 다릅니다(Global Premier만 2026년 12월 31일까지 100% 할인).",
+      "cautionEn": "The review says the exams \"can be taken for free for now,\" but the official exam fees are $99 to $175, and discounts depend on the partner tier of the candidate's organization (only Global Premier partners get a 100% discount, which runs through December 31, 2026).",
       "stars": null,
       "updated": "2026-07-25",
       "status": "live",
@@ -148,6 +191,7 @@
     {
       "id": "devto-claude-certified-architect-5-domains-6-scenarios",
       "name": "DEV Community: The Claude Certified Architect Exam: 5 Domains, 6 Scenarios",
+      "nameEn": null,
       "url": "https://dev.to/aws-builders/the-claude-certified-architect-exam-5-domains-6-scenarios-and-everything-you-need-to-know-4le3",
       "category": "article",
       "certs": [
@@ -155,19 +199,28 @@
       ],
       "pricing": "free",
       "priceNote": "무료",
+      "priceNoteEn": "Free",
       "questionCount": null,
       "languages": [
         "en"
       ],
       "operator": "Brayan Arrieta (AWS Community Builders)",
+      "operatorEn": null,
       "signupRequired": false,
       "summary": "CCAR-F(구 CCA-F)의 6개 시나리오와 5개 도메인 비중, Anthropic Academy 강의 매핑과 실습 준비 방법을 정리한 DEV Community 글입니다.",
+      "summaryEn": "Article on DEV Community covering the six scenarios and the weights of the five domains of CCAR-F (formerly CCA-F), a mapping of Anthropic Academy courses, and how to prepare through hands-on practice.",
       "highlights": [
         "6개 시나리오별 출제 포인트 설명",
         "도메인 비중 27/18/20/20/15%와 핵심 주제 표",
         "Skilljar 무료 강의를 도메인별로 연결한 학습 순서"
       ],
+      "highlightsEn": [
+        "Key points tested in each of the six scenarios",
+        "Table of domain weights (27/18/20/20/15%) and key topics",
+        "Study sequence linking free Skilljar courses to each domain"
+      ],
       "caution": "2026년 4월 작성 글로, 지금은 폐지된 공식 연습시험 응시를 권하고 모든 문항이 정답 1개인 객관식이라고 설명합니다. 공식 FAQ에 따르면 연습시험은 Pearson VUE 이전 때 폐지되었고, 현재 시험 가이드(v1.0)에는 복수 응답 문항도 있습니다.",
+      "cautionEn": "Written in April 2026, the article recommends taking the official practice exam, which has since been retired, and says \"Every question is multiple choice — one correct answer, three distractors.\" According to the official FAQ, the practice exam was retired in the move to Pearson VUE, and the current Exam Guide (v1.0) also includes multiple-response items.",
       "stars": null,
       "updated": "2026-04-13",
       "status": "live",
@@ -182,6 +235,7 @@
     {
       "id": "yu-wenhao-ccar-f-exam-experience",
       "name": "How I Passed the Claude Certified Architect Exam (CCAR-F): 882/1000, No Question Bank",
+      "nameEn": null,
       "url": "https://yu-wenhao.com/en/blog/ccar-f-exam-experience/",
       "category": "article",
       "certs": [
@@ -189,21 +243,31 @@
       ],
       "pricing": "free",
       "priceNote": "무료",
+      "priceNoteEn": "Free",
       "questionCount": null,
       "languages": [
         "en",
         "zh"
       ],
       "operator": "WenHao Yu",
+      "operatorEn": null,
       "signupRequired": false,
       "summary": "대만의 Claude Code 강사가 시험 가이드로 만든 자체 문제, 오답 분석, 외부 모의고사로 준비해 CCAR-F에 882점으로 합격한 과정을 정리한 응시 후기입니다.",
+      "summaryEn": "Exam report by a Claude Code instructor in Taiwan who passed CCAR-F with a score of 882 after preparing with self-made questions based on the exam guide, analysis of wrong answers, and third-party mock exams.",
       "highlights": [
         "실제 시험 882점, 집중 준비 기간 한 달 남짓",
         "시험 가이드로 자체 문제를 만들고 오답 원인을 기록하는 학습법",
         "Claude Certification Guide 모의고사 5회 766→915점 기록",
         "오답 선택지 패턴 3가지와 Pearson VUE 시험장 응시 절차 설명"
       ],
+      "highlightsEn": [
+        "Score of 882 on the real exam after a little over a month of focused preparation",
+        "Study method of writing your own questions from the exam guide and logging why each answer was wrong",
+        "Five mock exams on Claude Certification Guide, with scores rising from 766 to 915",
+        "Three patterns in wrong answer options and the procedure for testing at a Pearson VUE test center"
+      ],
       "caution": "작성자가 소속 조직이 Claude Partner Network에 속해 있다며 조직을 통한 응시 관련 문의를 받고 있습니다. 이런 경로의 응시 자격은 Anthropic이 확인한 내용이 아니므로 공식 FAQ의 조건을 먼저 확인하는 것이 좋습니다.",
+      "cautionEn": "The author says their organization is in the Claude Partner Network and writes, \"I'm happy to answer questions about sitting the exam through an organization.\" Eligibility through this kind of route has not been confirmed by Anthropic, so it is best to check the conditions in the official FAQ first.",
       "stars": null,
       "updated": "2026-08-29",
       "status": "live",
@@ -217,6 +281,7 @@
     {
       "id": "karo-zieminski-ccar-f-worth-it",
       "name": "Karo Zieminski: What Is the CCAR-F Exam, and Is It Worth It?",
+      "nameEn": null,
       "url": "https://karozieminski.substack.com/p/claude-certified-architect-foundations-exam",
       "category": "article",
       "certs": [
@@ -224,20 +289,30 @@
       ],
       "pricing": "free",
       "priceNote": "무료",
+      "priceNoteEn": "Free",
       "questionCount": null,
       "languages": [
         "en"
       ],
       "operator": "Karo Zieminski (Product with Attitude)",
+      "operatorEn": null,
       "signupRequired": false,
       "summary": "CCAR-F의 응시 자격, 비용, 도메인, 무료 연습 자료, 학습 순서와 응시 가치를 판단 기준 중심으로 정리한 Substack 글입니다.",
+      "summaryEn": "Substack article on CCAR-F eligibility, cost, domains, free practice materials, study order, and whether the exam is worth taking, organized around decision criteria.",
       "highlights": [
         "응시 전 Claude Partner Network 소속 여부부터 확인하도록 안내",
         "2026년 7월 시험 가이드와 현재 Claude 문서의 차이 5가지 정리",
         "무료 연습 자료 목록과 합격자 후기 인용",
         "응시를 권하는 경우와 권하지 않는 경우 구분"
       ],
+      "highlightsEn": [
+        "Advises checking Claude Partner Network membership first, before taking the exam",
+        "Five differences between the July 2026 exam guide and current Claude documentation",
+        "List of free practice materials and quotes from people who passed",
+        "Separates cases where taking the exam is recommended from cases where it is not"
+      ],
       "caution": null,
+      "cautionEn": null,
       "stars": null,
       "updated": "2026-09-01",
       "status": "live",
@@ -250,6 +325,7 @@
     {
       "id": "datastudios-claude-certified-architect",
       "name": "Data Studios: Claude Certified Architect in 2026 (exam format, price, eligibility)",
+      "nameEn": null,
       "url": "https://www.datastudios.org/post/how-to-become-a-claude-certified-architect-current-access-path-partner-requirements-preparation",
       "category": "article",
       "certs": [
@@ -257,20 +333,30 @@
       ],
       "pricing": "free",
       "priceNote": "무료",
+      "priceNoteEn": "Free",
       "questionCount": null,
       "languages": [
         "en"
       ],
       "operator": "Data Studios (Graziano Stefanelli)",
+      "operatorEn": null,
       "signupRequired": false,
       "summary": "CCAR-F의 시험 형식, 응시료, 응시 자격, 재응시 규정과 2026년 변경 사항을 요약한 Data Studios 정리 글입니다.",
+      "summaryEn": "Overview article from Data Studios summarizing the CCAR-F exam format, exam fee, eligibility, retake rules, and 2026 changes.",
       "highlights": [
         "60문항·120분, 응시료 $125, 합격 720점, 유효기간 12개월 정리",
         "파트너 회사 이메일이 필요하다는 응시 자격 설명",
         "재응시 대기 14·30·90일과 12개월 내 최대 4회 응시 제한 안내",
         "2026년 6월 30일 Pearson 이전에 따른 변경 사항 정리"
       ],
+      "highlightsEn": [
+        "60 questions in 120 minutes, $125 exam fee, passing score of 720, 12-month validity",
+        "Explains eligibility, including the need for a partner company email address",
+        "Retake waiting periods of 14, 30, and 90 days and a maximum of four attempts within 12 months",
+        "Changes that came with the June 30, 2026, move to Pearson"
+      ],
       "caution": null,
+      "cautionEn": null,
       "stars": null,
       "updated": "2026-09-20",
       "status": "live",
@@ -283,6 +369,7 @@
     {
       "id": "medium-dynamicbalaji-cca-f-prep-guide",
       "name": "Medium: Claude Certified Architect — Foundations Certification Preparation Guide",
+      "nameEn": null,
       "url": "https://dynamicbalaji.medium.com/claude-certified-architect-foundations-certification-preparation-guide-c70546b51f51",
       "category": "article",
       "certs": [
@@ -290,20 +377,30 @@
       ],
       "pricing": "free",
       "priceNote": "무료",
+      "priceNoteEn": "Free",
       "questionCount": null,
       "languages": [
         "en"
       ],
       "operator": "Balaji Ashok Kumar (@dynamicbalaji)",
+      "operatorEn": null,
       "signupRequired": false,
       "summary": "CCAR-F(구 CCA-F)의 핵심 사고방식 5가지, 자주 나오는 오답 함정, 도메인별 치트시트를 정리한 Medium 글입니다.",
+      "summaryEn": "Medium article that lays out five key ways of thinking for CCAR-F (formerly CCA-F), common wrong-answer traps, and a cheat sheet for each domain.",
       "highlights": [
         "프로그램적 강제와 프롬프트 지침 구분 등 핵심 개념 5가지",
         "오답 함정 6가지와 올바른 접근 정리",
         "5개 도메인 세부 항목 치트시트",
         "작성자가 만든 Udemy 연습문제 강좌(360문항) 홍보 포함"
       ],
+      "highlightsEn": [
+        "Five key concepts, such as the difference between programmatic enforcement and prompt instructions",
+        "Six wrong-answer traps and the correct approaches",
+        "Cheat sheet of detailed topics in the five domains",
+        "Includes a promotion for the author's Udemy practice test course (360 questions)"
+      ],
       "caution": "2026년 3월 작성 글로, 이후 폐지된 공식 60문항 연습시험 응시를 권하는 등 Pearson VUE 이전 시점의 정보가 포함되어 있습니다.",
+      "cautionEn": "Written in March 2026, the article includes information from before the move to Pearson VUE; for example, it says to \"complete the official 60-question practice test before you sit the real thing,\" a practice test that has since been retired.",
       "stars": null,
       "updated": "2026-03-16",
       "status": "live",
@@ -317,6 +414,7 @@
     {
       "id": "udemy-blog-claude-certifications-guide",
       "name": "Udemy Blog: Claude Certifications in 2026: Which One Is Right for You?",
+      "nameEn": null,
       "url": "https://blog.udemy.com/claude-certifications-guide/",
       "category": "article",
       "certs": [
@@ -327,19 +425,28 @@
       ],
       "pricing": "free",
       "priceNote": "무료",
+      "priceNoteEn": "Free",
       "questionCount": null,
       "languages": [
         "en"
       ],
       "operator": "Udemy",
+      "operatorEn": null,
       "signupRequired": false,
       "summary": "Claude 인증 4종의 대상, 응시료, 응시 자격을 비교하고 어떤 시험이 맞는지 고르는 기준을 설명하는 Udemy 블로그 글입니다.",
+      "summaryEn": "Blog post from Udemy that compares the four Claude certifications by target audience, exam fee, and eligibility, and explains how to choose the right exam.",
       "highlights": [
         "응시료 비교: CCAO-F $99, CCDV-F·CCAR-F $125, CCAR-P $175",
         "무료 Anthropic Academy 수료증과 유료 인증 시험의 차이 설명",
         "시험별 Udemy 대비 강좌 소개 포함"
       ],
+      "highlightsEn": [
+        "Exam fee comparison: CCAO-F $99, CCDV-F and CCAR-F $125, CCAR-P $175",
+        "Explains the difference between free Anthropic Academy certificates of completion and the paid certification exams",
+        "Introduces Udemy prep courses for each exam"
+      ],
       "caution": null,
+      "cautionEn": null,
       "stars": null,
       "updated": "2026-08-28",
       "status": "live",
@@ -352,6 +459,7 @@
     {
       "id": "360dt-ccdv-f-guide",
       "name": "360 Digital Transformation: CCDV-F Certification Guide 2026",
+      "nameEn": null,
       "url": "https://www.360digitaltransformation.com/blogs/guides/ccdv-f-claude-certified-developer-foundations-guide-blog",
       "category": "article",
       "certs": [
@@ -359,20 +467,30 @@
       ],
       "pricing": "free",
       "priceNote": "무료",
+      "priceNoteEn": "Free",
       "questionCount": null,
       "languages": [
         "en"
       ],
       "operator": "360 Digital Transformation",
+      "operatorEn": null,
       "signupRequired": false,
       "summary": "CCDV-F의 시험 형식과 8개 도메인 비중, 6주 학습 로드맵을 정리한 인도 교육업체 360 Digital Transformation의 가이드 글입니다.",
+      "summaryEn": "Guide article by the Indian training company 360 Digital Transformation covering the CCDV-F exam format, the weights of its eight domains, and a six-week study roadmap.",
       "highlights": [
         "53문항·120분, 응시료 $125, 합격 720점 정리",
         "8개 도메인 비중(33.1%~2.6%)에 따른 학습 시간 배분 제안",
         "6주 주말 학습 로드맵(세션 12회)",
         "인도·미국 연봉 추정과 자사 유료 과정 안내 포함"
       ],
+      "highlightsEn": [
+        "53 questions in 120 minutes, $125 exam fee, passing score of 720",
+        "Suggested allocation of study time based on the weights of the eight domains (33.1% to 2.6%)",
+        "Six-week weekend study roadmap (12 sessions)",
+        "Includes salary estimates for India and the US and information on the company's own paid course"
+      ],
       "caution": "도메인 비중 수치는 공식 가이드와 같지만 일부 도메인 이름과 범위가 다릅니다(공식 'Model Selection and Optimization'을 'Fundamentals'로 표기). 자사를 'Anthropic 공인 교육 파트너(Authorized Training Partner)'로 소개하지만 Anthropic 공식 자료에서는 이런 프로그램을 확인하지 못했습니다. 응시 자격(Claude Partner Network 소속 조직의 회사 이메일 필요)에 대한 안내는 없습니다.",
+      "cautionEn": "The domain weights match the official guide, but some domain names and scopes differ (the official \"Model Selection and Optimization\" domain is labeled \"Fundamentals\"). The company describes itself as an Anthropic \"Authorized Training Partner,\" but no such program could be found in official Anthropic materials. The guide does not mention eligibility (a company email address at an organization in the Claude Partner Network is required).",
       "stars": null,
       "updated": "2026-09-01",
       "status": "live",

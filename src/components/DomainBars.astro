@@ -1,37 +1,36 @@
 ---
 // Horizontal bar chart of exam domain weights. One series, so one color and no legend;
 // every bar carries its value as text, so the list itself is the table view.
-import type { Domain } from '../lib/data'
+import { domainName, type Domain } from '../lib/data'
 import { fmtPercent } from '../lib/format'
+import { ui, type Lang } from '../i18n/ui'
 
 interface Props {
   domains: Domain[]
   items: number
   label: string
+  lang: Lang
   /** Shared scale for small multiples; defaults to this chart's largest weight. */
   max?: number
+  /** Korean edition: also show the official English domain name. */
   showEnglish?: boolean
 }
 
-const { domains, items, label, max, showEnglish = false } = Astro.props
+const { domains, items, label, lang, max, showEnglish = false } = Astro.props
 const scale = max ?? Math.max(...domains.map((d) => d.weight))
 const sorted = [...domains].sort((a, b) => b.weight - a.weight)
-
-function approxItems(weight: number) {
-  const n = Math.round((weight / 100) * items)
-  return n < 1 ? '1문항 미만' : `약 ${n}문항`
-}
+const approxItems = (weight: number) => ui[lang].approxItems(Math.round((weight / 100) * items))
 ---
 
 <figure class="domain-bars">
   <figcaption class="sr-only">{label}</figcaption>
-  <ol>
+  <ol role="list">
     {
       sorted.map((d) => (
         <li>
           <div class="dlabel">
-            <span class="dname">{d.nameKo}</span>
-            {showEnglish && (
+            <span class="dname">{domainName(d, lang)}</span>
+            {showEnglish && lang === 'ko' && (
               <span class="den" lang="en">
                 {d.nameEn}
               </span>
@@ -87,7 +86,7 @@ function approxItems(weight: number) {
     display: block;
     flex: none;
     height: 12px;
-    width: calc((100% - 132px) * var(--w));
+    width: calc((100% - 150px) * var(--w));
     min-width: 2px;
     background: var(--bar);
     border-radius: 0 4px 4px 0;

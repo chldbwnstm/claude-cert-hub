@@ -1,30 +1,35 @@
 ---
-import type { Cert } from '../lib/data'
+import { shortName, type Cert } from '../lib/data'
 import { certEditorial } from '../lib/editorial'
 import { fmtUsd, url } from '../lib/format'
+import { ui, type Lang } from '../i18n/ui'
 
 interface Props {
   cert: Cert
+  lang: Lang
 }
 
-const { cert } = Astro.props
-const ed = certEditorial[cert.code]
-const shortName = cert.nameEn.replace('Claude Certified ', '')
+const { cert, lang } = Astro.props
+const ed = certEditorial[lang][cert.code]
+const L =
+  lang === 'en'
+    ? { fee: 'Fee', items: 'Questions', time: 'Time', itemsValue: `${cert.items}`, timeValue: `${cert.durationMin} min` }
+    : { fee: '응시료', items: '문항', time: '시간', itemsValue: `${cert.items}개`, timeValue: `${cert.durationMin}분` }
 ---
 
-<a class="card card-link cert-card" href={url(`certs/${cert.slug}/`)}>
+<a class="card card-link cert-card" href={url(`certs/${cert.slug}/`, lang)}>
   <span class="code-chip">{cert.code}</span>
   <h3>
-    {shortName}
-    <span class="ko">{cert.nameKo}</span>
+    {shortName(cert)}
+    {lang === 'ko' && <span class="ko">{cert.nameKo}</span>}
   </h3>
   <p class="aud">{ed.audienceShort}</p>
   <dl class="facts">
-    <div><dt>응시료</dt><dd>{fmtUsd(cert.feeUsd)}</dd></div>
-    <div><dt>문항</dt><dd>{cert.items}개</dd></div>
-    <div><dt>시간</dt><dd>{cert.durationMin}분</dd></div>
+    <div><dt>{L.fee}</dt><dd>{fmtUsd(cert.feeUsd)}</dd></div>
+    <div><dt>{L.items}</dt><dd>{L.itemsValue}</dd></div>
+    <div><dt>{L.time}</dt><dd>{L.timeValue}</dd></div>
   </dl>
-  <span class="more">자세히 보기 →</span>
+  <span class="more">{ui[lang].more}</span>
 </a>
 
 <style>

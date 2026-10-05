@@ -9,6 +9,16 @@
     "응시료 할인은 소속 조직의 CPN 티어를 따릅니다. Registered 티어는 정가를 내고 Select, Preferred, Global Premier는 결제 시 50% 할인이 자동 적용되며, Global Premier는 2026년 12월 31일까지 모든 시험이 100% 할인됩니다.",
     "시험은 모든 국가에서 제공되지는 않으며, Anthropic은 특정 국가나 지역을 프로그램에서 제외할 수 있습니다."
   ],
+  "eligibilityEn": [
+    "Claude certification exams are open only to people at organizations that have joined the Claude Partner Network (CPN). Individuals outside a partner organization and general customers can't register at this time.",
+    "To register, you need an email address on a company domain listed on your organization's partner record; you can't register with a personal email address. If your domain isn't recognized, you have to send a request to partner-support@anthropic.com, and it takes 7 to 10 days for the change to take effect.",
+    "Joining the CPN is free, and new applicant organizations start at the Registered tier, the entry level. Anthropic states that the Registered level comes with a minimum commitment to 10 certified practitioners.",
+    "According to the CPN application page, eligible companies are registered businesses with 10 or more employees that operate in a supported region and offer consulting, implementation, or managed services to customers. Companies that build products on Claude rather than delivering services are directed to start with the Claude API.",
+    "Candidates must be at least 18 years old, and age is verified at check-in against a government-issued ID, whether you test online or at a test center.",
+    "A certification is granted to the individual, not the company, so it stays with you if you change jobs, and a partner can't reassign it to someone else. However, if you took the exam through a partner, Anthropic may share your exam results and certification status with that partner.",
+    "Exam fee discounts follow your organization's CPN tier. Registered-tier partners pay the list price; Select, Preferred, and Global Premier partners get 50% off, applied automatically at checkout; and through December 31, 2026, Global Premier partners get a 100% discount on all exams.",
+    "Exams aren't offered in every country, and Anthropic may exclude specific countries or regions from the program."
+  ],
   "registrationStepsKo": [
     "소속 회사가 Claude Partner Network 회원인지 확인합니다. 회원이 아니면 회사가 claude.com/partners에서 무료로 가입을 신청해야 합니다.",
     "회사 이메일로 Anthropic Partner Academy(anthropic-partners.skilljar.com)에 로그인한 뒤 응시할 인증 페이지로 이동합니다.",
@@ -20,8 +30,21 @@
     "온라인으로 응시하려면 예약 전에 OnVUE 최소 요건을 충족하는지 확인하고, 시험 당일 쓸 컴퓨터와 네트워크에서 OnVUE 시스템 테스트를 통과해 둡니다.",
     "Pearson 계정에 로그인해 날짜를 고르고 OnVUE 온라인 감독 시험과 Pearson 테스트 센터 중 하나를 선택합니다. FAQ에 따르면 등록은 5년간 유효하므로 이 기간 안에 원하는 때 예약하면 됩니다."
   ],
+  "registrationStepsEn": [
+    "Check that your company is a member of the Claude Partner Network. If it isn't, the company needs to apply to join, free of charge, at claude.com/partners.",
+    "Sign in to Anthropic Partner Academy (anthropic-partners.skilljar.com) with your company email and go to the page for the certification you want to take.",
+    "On the certification page, download the Exam Guide and review the Certification Terms and Conditions and the Certification Exam Policy. By registering, you agree to these documents and the Anthropic Usage Policy, and you may not share, reproduce, or discuss exam questions in any form, including in study groups and online forums.",
+    "Register for the exam and pay the exam fee by credit card. Your tier's discount is applied automatically at checkout.",
+    "When registration is complete, you'll receive an email with a link to schedule with Pearson. If this is your first Pearson exam, you'll also receive a Pearson username and temporary password by email.",
+    "Before scheduling, make sure the name on your Pearson profile exactly matches your ID; if it doesn't, request a correction from certifications-support@anthropic.com.",
+    "If you need accommodations, you must apply to Pearson and get approval before you schedule. Accommodations can't be added to an exam you've already scheduled, and the review takes about 10 business days, so you're advised to apply at least 10 days before your planned exam date.",
+    "To test online, confirm before scheduling that you meet the OnVUE minimum requirements, and pass the OnVUE system test in advance on the computer and network you'll use on exam day.",
+    "Sign in to your Pearson account, pick a date, and choose either an OnVUE online proctored exam or a Pearson test center. According to the FAQ, a registration is valid for 5 years, so you can schedule whenever you like within that period."
+  ],
   "deliveryKo": "시험은 Pearson VUE(Anthropic 발표문에서는 Pearson Professional Assessments로 표기)가 운영하며, OnVUE 온라인 감독 시험과 Pearson 테스트 센터 응시 중에서 고를 수 있습니다. 4개 시험 모두 객관식(multiple choice)과 시나리오 기반 복수 응답 문항으로 구성되고 제한 시간은 120분입니다. 체크인과 안내, 사후 설문까지 포함한 전체 소요 시간은 약 135분으로 안내됩니다. Pearson은 OnVUE 최소 요건으로 Windows 10 또는 macOS 14 이상, 웹캠·마이크·스피커(헤드폰 사용 불가), 모니터 1대, 다운로드 6Mbps·업로드 2Mbps 이상의 안정적인 연결을 요구하고, VPN, 회사 네트워크, 공용·공유 네트워크, 가상 머신 사용을 금지합니다. 예약 30분 전부터 체크인하며 본인과 신분증 사진 촬영, 360도 방 스캔을 거치고, 시험 중에는 디지털 화이트보드가 제공됩니다. Anthropic의 컴퓨터·네트워크 설정 안내에 따르면, 회사 PC나 네트워크에서 시험 프로그램이 실행되지 않을 때는 허용 도메인을 확인하고 시험을 막는 프로그램(Windows 목록에는 Claude 데스크톱 앱도 포함)을 종료해야 합니다. 그래도 안 되면 개인 PC와 개인 네트워크를 쓰거나 테스트 센터에서 응시하라고 안내합니다. 벨라루스, 쿠바, 북한, 러시아, 시리아에서 발급한 신분증이나 우크라이나 제한 지역에서 발급한 신분증으로는 OnVUE를 이용할 수 없어 테스트 센터에서 응시해야 하고, 이란 거주자는 2026년 9월 8일부터 온라인과 테스트 센터 모두 응시가 중단되었습니다. 등록, 일정, 감독, 시험 당일 문제는 Pearson 고객지원이 담당하며, 한국에서는 수신자 부담 번호 080-7600-880(24시간, 현지 공휴일 제외)을 이용할 수 있습니다.",
+  "deliveryEn": "Exams are delivered by Pearson VUE (referred to as Pearson Professional Assessments in Anthropic's announcement), and you can choose between an OnVUE online proctored exam and testing at a Pearson test center. All four exams consist of multiple-choice and scenario-based multiple-response questions, with a time limit of 120 minutes. Total seat time, including check-in, instructions, and a post-exam survey, is listed as about 135 minutes. Pearson's minimum requirements for OnVUE are Windows 10 or macOS 14 or later; a webcam, microphone, and speaker (no headphones); one monitor; and a stable connection of at least 6 Mbps download and 2 Mbps upload. Pearson prohibits the use of VPNs, corporate networks, public or shared networks, and virtual machines. Check-in starts 30 minutes before your appointment and includes photographing yourself and your ID and completing a 360-degree room scan, and a digital whiteboard is provided during the exam. According to Anthropic's computer and network setup guide, if the exam software won't run on a company computer or network, you should check that the required domains are allowed and shut down applications that block the exam (the Windows list includes the Claude desktop app). If it still doesn't work, the guide recommends using a personal computer on a personal network or taking the exam at a test center. With an ID issued in Belarus, Cuba, North Korea, Russia, or Syria, or in a restricted region of Ukraine, you can't use OnVUE and must test at a test center, and for residents of Iran, testing both online and at test centers has been suspended since September 8, 2026. Pearson customer support handles registration, scheduling, proctoring, and exam-day issues; in Korea, you can use the toll-free number 080-7600-880 (24 hours a day, except on local holidays).",
   "languageKo": "시험과 Anthropic Partner Academy 준비 과정은 영어로만 제공됩니다. 시험은 closed book이어서 메모, 문서, 번역 도구, AI 어시스턴트를 사용할 수 없고, Pearson 감독 플랫폼에서는 브라우저 번역 도구도 허용되지 않습니다. 공식 안내에는 비영어권 응시자를 위한 별도의 추가 시간 규정이 나와 있지 않습니다.",
+  "languageEn": "The exams and the Anthropic Partner Academy prep courses are offered in English only. The exams are closed book, so you can't use notes, documentation, translation tools, or AI assistants, and browser translation tools are also not permitted on the Pearson proctoring platform. The official guidance doesn't mention any separate extra-time provision for non-native English speakers.",
   "retakeKo": [
     "불합격하면 대기 기간이 지난 뒤 재응시할 수 있으며, 대기 기간은 1차 불합격 후 14일, 2차 불합격 후 30일, 3차 불합격 후 90일로 늘어납니다.",
     "같은 시험은 최근 12개월(rolling) 동안 최대 4회까지 응시할 수 있습니다. 이 제한은 시험별로 적용되므로 한 시험에 불합격해도 다른 트랙 등록에는 영향이 없습니다.",
@@ -30,59 +53,81 @@
     "합격한 뒤에는 점수를 올리기 위해 다시 응시할 수 없습니다.",
     "시험이 새 버전으로 바뀌면 대기 기간과 응시 횟수가 초기화됩니다."
   ],
+  "retakeEn": [
+    "If you don't pass, you can retake the exam after a waiting period, which increases with each failed attempt: 14 days after the first, 30 days after the second, and 90 days after the third.",
+    "You can take the same exam up to four times in any rolling 12-month period. The limit applies to each exam separately, so failing one exam doesn't affect registering for a different track.",
+    "Each retake means paying the exam fee again (there's no retake discount), and your tier's discount applies to retakes the same way.",
+    "To retake, you register again in Anthropic Partner Academy, and Pearson's scheduling screen won't let you pick a date before the waiting period ends.",
+    "Once you pass, you can't retake the exam to improve your score.",
+    "When the exam moves to a new version, the waiting period and attempt count reset."
+  ],
   "cancellationKo": "예약 시간 48시간 전까지는 Pearson VUE 계정이나 Pearson 고객지원을 통해 무료로 일정을 바꾸거나 취소할 수 있고, 48시간 이내에는 변경·취소가 불가하며 미응시(no-show)도 응시료가 몰수됩니다. Policies 페이지는 48시간 전에 취소하면 전액 환불된다고 밝히지만, Pearson에서 예약만 취소하면 환불이 자동으로 처리되지 않으므로 응시하지 않을 경우 certifications-support@anthropic.com에 환불을 요청해야 합니다. 온라인과 테스트 센터 간 변경도 기존 예약을 취소하고 다시 예약하는 방식이어서 같은 48시간 기준이 적용되며, 일정을 바꾼 뒤에는 확인 이메일이 왔는지 확인하라고 안내합니다. 2026년 7월 시행된 시험 가이드 버전 1.0에는 '24시간 전까지'로 적혀 있으나, 현재 Pearson VUE 안내와 Partner Academy 정책·FAQ는 모두 48시간을 기준으로 합니다.",
-  "renewalKo": "자격 유효기간은 취득일로부터 12개월입니다. 만료 전에 Anthropic Partner Academy에서 그동안 바뀐 내용을 검토하고 감독 없는 오픈북 온라인 평가를 통과하면 무료로 갱신되며, 현재 만료일로부터 12개월이 연장됩니다. 갱신 평가는 필요한 만큼 다시 볼 수 있습니다. 만료된 뒤에는 응시료를 정가로 내고 전체 시험에 다시 합격해야 자격을 되찾을 수 있고, 시험 내용이 크게 바뀌면 갱신 평가 대신 최신 버전 시험 합격을 요구할 수 있습니다. FAQ는 세부 절차를 첫 갱신 대상자가 생기기 전에 공지하겠다고 밝히고 있습니다. 2026년 6월 30일 이전에 6개월 유효기간으로 취득한 자격은 원래 취득일로부터 12개월로 자동 연장되었습니다.",
+  "cancellationEn": "Up to 48 hours before your appointment, you can reschedule or cancel free of charge through your Pearson VUE account or Pearson customer support; within 48 hours, the appointment can't be changed or canceled, and a no-show also forfeits the exam fee. The Policies page says canceling at least 48 hours ahead gets a full refund, but canceling only the appointment in Pearson doesn't process a refund automatically, so if you won't be taking the exam, you need to request a refund from certifications-support@anthropic.com. Switching between online and test center delivery also works by canceling the existing appointment and booking again, so the same 48-hour rule applies, and you're advised to check that a confirmation email arrives after you reschedule. Version 1.0 of the exam guides, effective July 2026, says \"up to 24 hours before your appointment,\" but current Pearson VUE information and the Partner Academy policies and FAQ all use 48 hours.",
+  "renewalKo": "자격 유효기간은 취득일로부터 12개월입니다. 만료 전에 Anthropic Partner Academy에서 그동안 바뀐 내용을 검토하고 감독 없는 오픈북 온라인 평가를 통과하면 무료로 갱신되며, 현재 만료일로부터 12개월이 연장됩니다. 갱신 평가는 필요한 만큼 다시 볼 수 있습니다. 만료된 뒤에는 응시료를 내고 전체 시험에 다시 합격해야 자격을 되찾을 수 있고, 시험 내용이 크게 바뀌면 갱신 평가 대신 최신 버전 시험 합격을 요구할 수 있습니다. FAQ는 세부 절차를 첫 갱신 대상자가 생기기 전에 공지하겠다고 밝히고 있습니다. 2026년 6월 30일 이전에 6개월 유효기간으로 취득한 자격은 원래 취득일로부터 12개월로 자동 연장되었습니다.",
+  "renewalEn": "A certification is valid for 12 months from the date you earn it. Before it expires, you can renew it for free on Anthropic Partner Academy by reviewing what has changed since you earned it and passing a non-proctored, open-book online assessment, which extends the certification by 12 months from its current expiration date. You can retake the renewal assessment as many times as you need. Once a certification has expired, you have to pay the full exam fee and pass the full exam again to regain it, and if the exam content changes substantially, you may be required to pass the current version of the exam instead of the renewal assessment. The FAQ says the detailed process will be announced before the first certifications come up for renewal. Certifications earned before June 30, 2026, with the previous 6-month validity were automatically extended to 12 months from their original earned date.",
   "resultsKo": "시험이 끝나면 온라인과 테스트 센터 모두 화면에 바로 점수가 표시되고, 테스트 센터 응시자는 인쇄된 점수표도 받습니다. 점수는 100~1,000 척도로 보고되며 4개 시험 모두 합격선은 720점입니다. 점수표에는 합격 여부, 척도 점수, 영역별 정답률이 나오고, 영역별 정답률은 합격 판정에 쓰이지 않습니다. 점수표는 이메일로 받으며 Pearson 계정의 'View Score reports'에서도 볼 수 있습니다. 합격하면 Credly에서 배지 수락 이메일이 오는데 온라인 응시는 보통 몇 분 안에, 테스트 센터 응시는 그보다 늦게 도착합니다. 배지는 LinkedIn 등에 공유할 수 있고 Credly에서 인증서 PDF를 내려받을 수 있으며, 이직 후에도 배지에 접근하려면 Credly 프로필에 개인 이메일을 추가하라고 권장합니다. 결과나 자격 관련 결정에 이의가 있으면 통지일(결과에 대한 이의는 시험일)로부터 14일 안에 Pearson 지원팀에 이의를 신청할 수 있습니다. 2026년 6월 30일 이전 ProctorFree에서 본 시험의 점수표는 더 이상 제공되지 않습니다.",
-  "idRequirementsKo": "체크인 때 유효기간이 남은 정부 발급 사진 신분증을 제시해야 하며, 신분증의 이름이 시험 등록 이름과 정확히 일치해야 합니다. Pearson이 인정하는 신분증에는 여권, 플라스틱 운전면허증, 국가 신분증 등이 있고, 만료되었거나 디지털, 손상, 사본 형태의 신분증은 인정되지 않습니다. 이름 정정은 시험 가이드와 Policies 페이지가 예약 전에 요청하라고 안내하고, FAQ는 늦어도 시험 24시간 전까지 요청하라고 안내합니다. 시험 등록에 쓴 이메일 주소로 certifications-support@anthropic.com에 제목 'Name Correction Request'로 보내고, 신분증과 같은 이름과 성을 구분해 라틴 문자로만 적어야 하며 처리에 24~48 영업시간이 걸립니다. 미리 정정하지 않은 이름 불일치로 입장이 거부되면 응시료가 몰수되고 다시 결제해야 합니다. Pearson 프로필의 주소와 전화번호는 본인 확인에 쓰이지 않으므로 본인 정보와 달라도 됩니다.",
+  "resultsEn": "When the exam ends, your score appears on screen right away, whether you test online or at a test center, and test center candidates also receive a printed score report. Scores are reported on a scale of 100 to 1,000, and the passing score is 720 for all four exams. The score report shows your pass or fail result, your scaled score, and the percentage of questions you answered correctly in each domain; the per-domain percentages aren't used to determine whether you pass. You receive the score report by email and can also view it under \"View Score reports\" in your Pearson account. If you pass, Credly emails you to accept your badge; for online exams the email usually arrives within minutes, and for test center exams it arrives later. You can share the badge on LinkedIn and elsewhere and download a PDF of your certificate from Credly, and adding a personal email address to your Credly profile is recommended so you can still access your badge after changing jobs. If you disagree with a result or a decision about your certification, you can appeal to Pearson support within 14 days of the date you're notified (or of your exam date, if you're disputing a result). Score reports for exams taken on ProctorFree before June 30, 2026 are no longer available.",
+  "idRequirementsKo": "체크인 때 유효기간이 남은 정부 발급 사진 신분증을 제시해야 하며, 신분증의 이름이 시험 등록 이름과 정확히 일치해야 합니다. Pearson이 인정하는 신분증에는 여권, 플라스틱 운전면허증, 국가 신분증 등이 있고, 만료되었거나 디지털, 손상, 사본 형태의 신분증은 인정되지 않습니다. 이름 정정은 시험 가이드와 Policies 페이지가 예약 전에 요청하라고 안내하고, FAQ는 늦어도 시험 24시간 전까지 요청하라고 안내합니다. 시험 등록에 쓴 이메일 주소로 certifications-support@anthropic.com에 제목 'Name Correction Request'로 보내고, 신분증과 같은 이름과 성을 구분해 라틴 문자로만 적어야 하며 처리에 보통 24~48 영업시간이 걸립니다. 미리 정정하지 않은 이름 불일치로 입장이 거부되면 응시료가 몰수되고 다시 결제해야 합니다. Pearson 프로필의 주소와 전화번호는 본인 확인에 쓰이지 않으므로 본인 정보와 달라도 됩니다.",
+  "idRequirementsEn": "At check-in, you must present an unexpired government-issued photo ID, and the name on it must exactly match the name on your exam registration. IDs that Pearson accepts include passports, plastic driver's licenses, and national ID cards; expired, digital, damaged, or copied IDs are not accepted. For name corrections, the exam guide and the Policies page say to request them before you schedule, and the FAQ says to request them at least 24 hours before the exam. Email certifications-support@anthropic.com from the email address you used to register for the exam, with the subject line \"Name Correction Request\"; give your first and last name exactly as they appear on your ID, labeling which is which, in Latin characters only. Processing typically takes 24 to 48 business hours. If you're denied entry because of a name mismatch that wasn't corrected in advance, your exam fee is forfeited and you have to pay again. The address and phone number in your Pearson profile aren't used to verify your identity, so they don't need to match your own details.",
   "timeline": [
     {
       "date": "2026-03-12",
       "eventKo": "Anthropic이 Claude Partner Network를 출범시키고 첫 Claude 기술 인증인 Claude Certified Architect, Foundations(현재 시험 코드 CCAR-F)를 파트너 대상으로 공개했습니다. CPN 가입은 무료라고 안내했습니다.",
+      "eventEn": "Anthropic launched the Claude Partner Network and made the first Claude technical certification, Claude Certified Architect, Foundations (current exam code CCAR-F), available to partners. It said joining the CPN is free.",
       "source": "https://www.anthropic.com/news/claude-partner-network"
     },
     {
       "date": "2026-06-03",
       "eventKo": "Anthropic이 Services Track(Select, Preferred, Global Premier 티어)과 Claude Partner Hub를 발표했습니다. 신규 신청 조직은 Registered에서 시작하고 자격은 개인에게 귀속된다고 명시했으며, 이때까지 10,000명 이상의 컨설턴트가 인증을 받았다고 밝혔습니다(Anthropic 발표).",
+      "eventEn": "Anthropic announced the Services Track (Select, Preferred, and Global Premier tiers) and the Claude Partner Hub. It stated that new applicant organizations start at Registered and that certifications belong to individuals, and said more than 10,000 consultants had been certified by then (Anthropic announcement).",
       "source": "https://www.anthropic.com/news/services-track-partner-hub"
     },
     {
       "date": "2026-06-25",
       "eventKo": "Anthropic Certification Exam Policy가 개정되었습니다(문서에 표기된 최종 개정일).",
+      "eventEn": "The Anthropic Certification Exam Policy was revised (the last-updated date stated in the document).",
       "source": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F34hhd92iyp94a0gtbr15cy5jk%2Fpublic%2F1782870704%2FAnthropic+Certification+Exam+Policy.pdf"
     },
     {
       "date": "2026-06-30",
       "eventKo": "시험 제공이 Pearson으로, 디지털 배지가 Credly로 이전되었고 이전 플랫폼의 연습 시험(practice exam)은 폐지되었습니다. 이 날짜 이전 Architect – Foundations 불합격 기록은 지워져 대기 기간 없이 재응시할 수 있게 되었습니다.",
+      "eventEn": "Exam delivery moved to Pearson and digital badges to Credly, and the practice exam on the previous platform was retired. Failed Architect – Foundations attempts from before this date were cleared, so those candidates could retake the exam without a waiting period.",
       "source": "https://anthropic-partners.skilljar.com/page/faq-certifications"
     },
     {
       "date": "2026-06-30",
       "eventKo": "CCAR-F 응시료가 $99에서 $125로 인상되었습니다. 이 날짜 이전에 완료한 등록에는 기존 가격이 적용되었습니다.",
+      "eventEn": "The CCAR-F exam fee rose from $99 to $125. Registrations completed before this date were charged the previous price.",
       "source": "https://anthropic-partners.skilljar.com/page/faq-certifications"
     },
     {
       "date": "2026-06-30",
       "eventKo": "자격 유효기간이 12개월로 바뀌었고, 이전 6개월 기준으로 취득한 자격은 원래 취득일로부터 12개월로 자동 연장되었습니다.",
+      "eventEn": "The certification validity period changed to 12 months, and certifications earned under the previous 6-month validity were automatically extended to 12 months from their original earned date.",
       "source": "https://anthropic-partners.skilljar.com/page/faq-certifications"
     },
     {
       "date": "2026-07",
       "eventKo": "CCAO-F, CCDV-F, CCAR-F, CCAR-P 4개 시험의 시험 가이드 버전 1.0이 시행되었습니다(각 가이드 표기: Effective July 2026).",
+      "eventEn": "Version 1.0 of the exam guides for the four exams, CCAO-F, CCDV-F, CCAR-F, and CCAR-P, took effect (each guide states \"Effective July 2026\").",
       "source": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542847%2FClaude+Certified+Associate+%E2%80%93+Foundations+Exam+Guide.pdf"
     },
     {
       "date": "2026-07-23",
       "eventKo": "Anthropic이 Claude Certification Program을 4개 역할 기반 인증으로 확대한다고 발표했습니다. 신규 시험은 CCAO-F, CCDV-F, CCAR-P이며, 3월 이후 1,300개 이상 조직에서 36,000명 이상이 인증을 받았다고 밝혔습니다(Anthropic 발표).",
+      "eventEn": "Anthropic announced it was expanding the Claude Certification Program to four role-based certifications. The new exams are CCAO-F, CCDV-F, and CCAR-P, and Anthropic said more than 36,000 people at more than 1,300 organizations had been certified since March (Anthropic announcement).",
       "source": "https://claude.com/blog/four-role-based-claude-certifications"
     },
     {
       "date": "2026-09-08",
       "eventKo": "미국 OFAC의 General License G 효력 정지에 따라 Pearson이 이란 거주자 대상 시험 제공을 온라인과 테스트 센터 모두 중단했습니다.",
+      "eventEn": "Following the suspension of General License G by the U.S. Office of Foreign Assets Control (OFAC), Pearson suspended exam delivery for residents of Iran, both online and at test centers.",
       "source": "https://anthropic-partners.skilljar.com/page/faq-certifications"
     },
     {
       "date": "2026-12-31",
       "eventKo": "Global Premier 파트너의 100% 응시료 할인이 이 날짜까지 적용되고, 이후에는 50% 할인으로 바뀔 예정입니다.",
+      "eventEn": "Global Premier partners' 100% exam fee discount applies through this date and is scheduled to change to a 50% discount afterward.",
       "source": "https://anthropic-partners.skilljar.com/page/faq-certifications"
     }
   ],

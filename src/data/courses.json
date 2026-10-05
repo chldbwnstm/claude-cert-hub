@@ -7,6 +7,7 @@
       "provider": "Claude Academy",
       "minutes": 150,
       "summaryKo": "Claude를 일상 업무에 쓰는 방법을 처음부터 다루며 프롬프트 작성과 개선, Projects·Skills·Artifacts 활용, Connectors·Enterprise Search·Research 연결을 배웁니다.",
+      "summaryEn": "Course on using Claude for everyday work, starting from the basics: writing and refining prompts; using Projects, Skills, and Artifacts; and connecting Claude to other sources with Connectors, Enterprise Search, and Research.",
       "free": true,
       "certificate": true,
       "relevantCerts": [
@@ -23,6 +24,7 @@
       "provider": "Claude Academy",
       "minutes": 240,
       "summaryKo": "Delegation, Description, Discernment, Diligence로 이뤄진 4D 프레임워크로 AI와 효과적이고 책임 있게 협업하는 방법을 배우는 과정으로, Coursera에서도 제공됩니다.",
+      "summaryEn": "Course on collaborating with AI effectively and responsibly using the 4D framework of Delegation, Description, Discernment, and Diligence; also available on Coursera.",
       "free": true,
       "certificate": true,
       "relevantCerts": [
@@ -39,6 +41,7 @@
       "provider": "Claude Academy",
       "minutes": 210,
       "summaryKo": "다음 토큰 예측, 지식, 작업 기억(컨텍스트 창), 조종성(steerability)의 네 가지 특성으로 LLM의 능력과 한계를 이해하고 실패 원인을 진단하는 법을 배우는 과정으로, Coursera에서도 제공됩니다.",
+      "summaryEn": "Course on understanding the capabilities and limitations of LLMs and diagnosing the causes of failures through four properties: next-token prediction, knowledge, working memory (the context window), and steerability; also available on Coursera.",
       "free": true,
       "certificate": true,
       "relevantCerts": [
@@ -54,6 +57,7 @@
       "provider": "Claude Academy",
       "minutes": 90,
       "summaryKo": "Claude Code 설치, Plan Mode, Explore→Plan→Code→Commit 작업 흐름, 컨텍스트 관리, CLAUDE.md, subagents, MCP, hooks 설정을 배우는 입문 과정으로, Coursera에서도 제공됩니다.",
+      "summaryEn": "Introductory course on installing Claude Code, Plan Mode, the Explore → Plan → Code → Commit workflow, context management, and setting up CLAUDE.md, subagents, MCP, and hooks; also available on Coursera.",
       "free": true,
       "certificate": true,
       "relevantCerts": [
@@ -67,6 +71,7 @@
       "provider": "Claude Academy",
       "minutes": 90,
       "summaryKo": "첫 API 요청, 모델 선택, agent loop 직접 구현, tool use와 extended thinking, Skills·MCP 연결, managed agents까지 Claude Platform 개발 기초를 배우는 과정으로, Coursera에서도 제공됩니다.",
+      "summaryEn": "Course on the basics of building on the Claude Platform: making a first API request, model selection, implementing the agent loop by hand, tool use and extended thinking, connecting Skills and MCP, and managed agents; also available on Coursera.",
       "free": true,
       "certificate": true,
       "relevantCerts": [
@@ -80,6 +85,7 @@
       "provider": "Claude Academy",
       "minutes": 540,
       "summaryKo": "Claude API로 대화 구현, 프롬프트 평가와 엔지니어링, tool use, RAG, extended thinking, prompt caching, MCP, 에이전트 워크플로를 단계별로 배우는 과정으로, Coursera에서도 제공됩니다.",
+      "summaryEn": "Step-by-step course on implementing conversations with the Claude API, prompt evaluation and engineering, tool use, RAG, extended thinking, prompt caching, MCP, and agent workflows; also available on Coursera.",
       "free": true,
       "certificate": true,
       "relevantCerts": [
@@ -95,6 +101,7 @@
       "provider": "Claude Academy",
       "minutes": 60,
       "summaryKo": "Python SDK로 MCP 서버와 클라이언트를 직접 만들면서 tools, resources, prompts 세 가지 기본 요소와 각각의 사용 시점을 배우는 과정으로, Coursera에서도 제공됩니다.",
+      "summaryEn": "Hands-on course in which you build MCP servers and clients with the Python SDK and learn the three core primitives (tools, resources, and prompts) and when to use each; also available on Coursera.",
       "free": true,
       "certificate": true,
       "relevantCerts": [
@@ -110,6 +117,7 @@
       "provider": "Claude Academy",
       "minutes": 90,
       "summaryKo": "MCP의 sampling, notifications, roots와 stdio·SSE·stateless HTTP 등 transport 선택 기준을 배우는 심화 과정으로, Coursera에서도 제공됩니다.",
+      "summaryEn": "Advanced course on MCP sampling, notifications, and roots, and on the criteria for choosing a transport such as stdio, SSE, or stateless HTTP; also available on Coursera.",
       "free": true,
       "certificate": true,
       "relevantCerts": [
@@ -123,6 +131,7 @@
       "provider": "Claude Academy",
       "minutes": 60,
       "summaryKo": "긴 Claude Code 세션을 plan mode와 compaction으로 조정하고 CLAUDE.md, skills, hooks, headless 실행, GitHub Actions, plugins로 작업을 자동화·검증하는 법을 배우는 과정으로, Coursera에서도 제공됩니다.",
+      "summaryEn": "Course on steering long Claude Code sessions with plan mode and compaction, and on automating and verifying work with CLAUDE.md, skills, hooks, headless runs, GitHub Actions, and plugins; also available on Coursera.",
       "free": true,
       "certificate": true,
       "relevantCerts": [
@@ -138,6 +147,7 @@
       "provider": "Claude Academy",
       "minutes": 60,
       "summaryKo": "Claude Code skill을 SKILL.md frontmatter와 allowed-tools로 만들고 CLAUDE.md·subagents·hooks·MCP와 구분해 쓰며 팀에 배포하는 법을 배우는 과정으로, Coursera에서도 제공됩니다.",
+      "summaryEn": "Course on creating Claude Code skills with SKILL.md frontmatter and allowed-tools, deciding when to use them instead of CLAUDE.md, subagents, hooks, or MCP, and distributing them to a team; also available on Coursera.",
       "free": true,
       "certificate": false,
       "relevantCerts": []
@@ -149,6 +159,7 @@
       "provider": "Claude Academy",
       "minutes": 480,
       "summaryKo": "Amazon Bedrock에서 Claude를 호출해 프롬프트 평가, tool use, RAG, extended thinking, prompt caching, MCP, Claude Code 활용을 구현하는 법을 배우는 과정입니다.",
+      "summaryEn": "Course on calling Claude through Amazon Bedrock to implement prompt evaluation, tool use, RAG, extended thinking, prompt caching, and MCP, and to use Claude Code.",
       "free": true,
       "certificate": true,
       "relevantCerts": [
@@ -162,6 +173,7 @@
       "provider": "Claude Academy",
       "minutes": 510,
       "summaryKo": "Google Cloud Vertex AI에서 Claude로 프롬프트 평가, tool use, RAG, MCP, 에이전트 워크플로를 구현하는 법을 배우는 과정으로, Partner Academy의 CCAR-F 준비 목록에는 'Claude on Google Cloud'로 표기됩니다.",
+      "summaryEn": "Course on implementing prompt evaluation, tool use, RAG, MCP, and agent workflows with Claude on Google Cloud Vertex AI; the Partner Academy lists it as \"Claude on Google Cloud\" in its CCAR-F prep list.",
       "free": true,
       "certificate": true,
       "relevantCerts": [
@@ -175,6 +187,7 @@
       "provider": "Claude Academy",
       "minutes": 45,
       "summaryKo": "Claude Code subagent가 별도 컨텍스트 창에서 작업하고 요약을 돌려주는 원리와 /agents 명령으로 subagent를 만들고 설계하는 법을 배우는 과정으로, Coursera에서도 제공됩니다.",
+      "summaryEn": "Course on how Claude Code subagents work in a separate context window and return a summary, and on creating and designing subagents with the /agents command; also available on Coursera.",
       "free": true,
       "certificate": false,
       "relevantCerts": []
@@ -186,6 +199,7 @@
       "provider": "Anthropic Partner Academy",
       "minutes": 389,
       "summaryKo": "CCAO-F 대비 공식 과정으로 모델·기능 선택, 프롬프트 작성, 출력 검증, 워크플로 설계, Projects 구성, 거버넌스, 문제 해결을 8개 레슨으로 다루며 Claude Partner Network 회원만 이용할 수 있습니다.",
+      "summaryEn": "Official CCAO-F prep course, available only to Claude Partner Network members, with eight lessons on model and feature selection, prompting, output validation, workflow design, Projects configuration, governance, and troubleshooting.",
       "free": true,
       "certificate": null,
       "relevantCerts": [
@@ -199,6 +213,7 @@
       "provider": "Anthropic Partner Academy",
       "minutes": 774,
       "summaryKo": "CCDV-F 대비 공식 과정으로 모델 기초, 프롬프트·tool use·에이전트 구현, Claude Code·MCP 연동, 평가·보안, 재사용 가능한 accelerator 제작을 5개 레슨으로 다루며 Claude Partner Network 회원만 이용할 수 있습니다.",
+      "summaryEn": "Official CCDV-F prep course, available only to Claude Partner Network members, with five lessons on model fundamentals; implementing prompts, tool use, and agents; integrating Claude Code and MCP; evaluation and security; and building reusable accelerators.",
       "free": true,
       "certificate": null,
       "relevantCerts": [
@@ -212,6 +227,7 @@
       "provider": "Anthropic Partner Academy",
       "minutes": 733,
       "summaryKo": "CCAR-P 대비 공식 과정으로 솔루션 설계, 엔터프라이즈 통합, 안전·리스크 통제, 이해관계자 소통과 수명주기 관리, 팀 운영 지원을 5개 레슨으로 다루며 Claude Partner Network 회원만 이용할 수 있습니다.",
+      "summaryEn": "Official CCAR-P prep course, available only to Claude Partner Network members, with five lessons on solution design, enterprise integration, safety and risk controls, stakeholder communication and lifecycle management, and supporting team operations.",
       "free": true,
       "certificate": null,
       "relevantCerts": [

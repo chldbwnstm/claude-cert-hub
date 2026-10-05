@@ -225,14 +225,40 @@ ol {
   font-weight: 650;
   background: var(--surface-2);
 }
+.lang-switch {
+  margin-left: auto;
+  flex: none;
+  padding: 4px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.lang-switch:hover {
+  color: var(--ink);
+  border-color: var(--ink-2);
+}
 @media (max-width: 860px) {
   .header-inner {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'brand switch' 'nav nav';
+    align-items: center;
+    gap: 0 12px;
     padding-top: 10px;
   }
+  .brand {
+    grid-area: brand;
+  }
+  .lang-switch {
+    grid-area: switch;
+    margin-left: 0;
+  }
   .site-nav {
+    grid-area: nav;
     margin: 0 -8px;
     padding: 4px 0 8px;
   }

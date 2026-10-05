@@ -1,12 +1,14 @@
 ---
 import { hostOf } from '../lib/format'
+import { ui, type Lang } from '../i18n/ui'
 
 interface Props {
   sources: string[]
+  lang: Lang
   label?: string
 }
 
-const { sources, label = '출처' } = Astro.props
+const { sources, lang, label = ui[lang].sourcesLabel } = Astro.props
 const unique = [...new Set(sources)]
 
 function pathOf(href: string) {
@@ -22,7 +24,7 @@ function pathOf(href: string) {
 ---
 
 <details class="sources">
-  <summary>{label} {unique.length}개</summary>
+  <summary>{ui[lang].sources(label, unique.length)}</summary>
   <ol>
     {
       unique.map((href) => (

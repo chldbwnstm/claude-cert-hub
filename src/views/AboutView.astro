@@ -1,0 +1,192 @@
+---
+import Base from '../layouts/Base.astro'
+import { asOf, resourceCount } from '../lib/data'
+import { EN_RELEASE } from '../lib/editorial'
+import { ISSUES_URL, REPO_URL, fmtDate, url } from '../lib/format'
+import { ui, type Lang } from '../i18n/ui'
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const en = lang === 'en'
+const name = ui[lang].siteName
+---
+
+<Base
+  lang={lang}
+  title={en ? 'About and disclaimer' : '소개와 면책'}
+  description={en
+    ? 'What Claude Cert Hub is, how the exam facts and study resources were checked, and how to ask for a correction.'
+    : '클로드 자격증 허브가 어떤 사이트인지, 시험 정보와 학습 자료를 어떻게 확인했는지, 정정은 어떻게 요청하는지 안내합니다.'}
+  current="about"
+>
+  <div class="wrap">
+    {
+      en ? (
+        <>
+          <header class="page-head">
+            <h1>About and disclaimer</h1>
+            <p class="lead">
+              {name} is an unofficial site that collects exam facts and study resources for people preparing for Anthropic’s Claude certification exams. It was
+              first written in Korean.
+            </p>
+          </header>
+
+          <div class="prose">
+            <section class="block" aria-labelledby="about-h">
+              <h2 id="about-h">This is an unofficial site</h2>
+              <p>
+                This site has no affiliation with Anthropic or Pearson VUE. Claude and Anthropic are trademarks of Anthropic PBC. Anthropic and Pearson VUE make every decision about exam registration, eligibility and results. If this site and
+                the official guidance differ, follow the official guidance.
+              </p>
+            </section>
+
+            <section id="method" class="block" aria-labelledby="method-h">
+              <h2 id="method-h">How we checked the information</h2>
+              <ol>
+                <li>
+                  Collection, organization and review were done with an AI tool (Claude). The work was split into a compiling step and a review step, and the review step checked everything against the original sources again.
+                </li>
+                <li>
+                  <strong>Exam facts</strong> come from the official Exam Guides for the four exams (version 1.0, effective July 2026), the certification, policy and FAQ pages on Anthropic Partner Academy, Pearson VUE’s page for Anthropic and Anthropic’s announcements.
+                </li>
+                <li>
+                  <strong>The {resourceCount} study resources</strong> were checked for the exams they cover, price, question count and whether you need an account, and the review step re-checked each entry’s numbers and cautions. GitHub star counts and update dates come from the GitHub API.
+                </li>
+                <li>
+                  Some pages block automated access and were checked another way. The seven Udemy courses were checked through Udemy’s public API, the Medium article and the Udemy blog post through a text-extraction service, and the WikiDocs book through a May 9, 2026 web archive copy and the identical repository published on GitHub. Members-only content (Koding textbook chapters 9 and later, paid mock exams and so on) could not be checked.
+                </li>
+                <li>Numbers that a site reports about itself (learner counts, pass rates and the like) are labeled as self-reported.</li>
+                <li>Estimated study time, the suggested order and the 12-week schedule are the editor’s estimates and are labeled as such on their pages.</li>
+                <li>
+                  The English edition was translated from the Korean text with Claude, and a second review pass compared every English field with the Korean. The Korean edition is the original; if the two differ, the Korean text and the official sources decide.
+                </li>
+              </ol>
+              <p>The information is as of {fmtDate(asOf, lang)}. Exam fees, rules and site prices can change.</p>
+            </section>
+
+            <section class="block" aria-labelledby="excluded-h">
+              <h2 id="excluded-h">Resources we do not list</h2>
+              <p>
+                We left out sites that advertise real exam questions, repositories that reproduce questions they say came from real exam materials or from the non-public practice exam, and repositories and videos that promote such sites. When you register for an exam you agree not to share, copy or discuss exam questions in any form.
+              </p>
+              <p>
+                Sites that offer to issue you a partner email address or to register you through another organization stay listed, with a caution. Anthropic has not confirmed that it accepts these routes, and the official FAQ says you must work at a partner organization to take an exam. This site does not recommend these routes.
+              </p>
+            </section>
+
+            <section class="block" aria-labelledby="fix-h">
+              <h2 id="fix-h">Report a correction</h2>
+              <p>
+                If something is wrong, a price has changed or a resource is missing, tell us in a <a href={ISSUES_URL} rel="noopener noreferrer">GitHub issue</a>. The site’s source and data are in the <a href={REPO_URL} rel="noopener noreferrer">GitHub repository</a>.
+              </p>
+            </section>
+
+            <section class="block" aria-labelledby="log-h">
+              <h2 id="log-h">Update log</h2>
+              <ul>
+                <li>{fmtDate(EN_RELEASE, lang)}: English edition added.</li>
+                <li>{fmtDate(asOf, lang)}: First release. Exam facts and {resourceCount} study resources checked.</li>
+              </ul>
+            </section>
+
+            <p><a href={url('', lang)}>← Back to home</a></p>
+          </div>
+        </>
+      ) : (
+        <>
+          <header class="page-head">
+            <h1>소개와 면책</h1>
+            <p class="lead">
+              {name}는 Anthropic의 Claude 인증 시험을 준비하는 사람을 위해 시험 정보와 준비 자료를 한국어로 정리한 비공식 사이트입니다.
+            </p>
+          </header>
+
+          <div class="prose">
+            <section class="block" aria-labelledby="about-h">
+              <h2 id="about-h">비공식 사이트입니다</h2>
+              <p>
+                이 사이트는 Anthropic, Pearson VUE와 관계가 없습니다. Claude와 Anthropic은 Anthropic PBC의 상표입니다. 시험 등록, 응시 자격, 결과에
+                관한 결정은 모두 Anthropic과 Pearson VUE가 합니다. 이 사이트의 내용과 공식 안내가 다르면 공식 안내를 따르세요.
+              </p>
+            </section>
+
+            <section id="method" class="block" aria-labelledby="method-h">
+              <h2 id="method-h">정보를 확인한 방법</h2>
+              <ol>
+                <li>자료 수집, 정리, 검토는 AI 도구(Claude)로 했습니다. 정리하는 단계와 검토하는 단계를 나눠, 검토 단계에서 원문과 다시 대조했습니다.</li>
+                <li>
+                  <strong>시험 정보</strong>는 네 시험의 공식 시험 가이드(Exam Guide, 버전 1.0, 2026년 7월 시행) PDF, Anthropic Partner Academy의
+                  인증·정책·FAQ 페이지, Pearson VUE의 Anthropic 안내 페이지, Anthropic 발표문을 바탕으로 정리했습니다.
+                </li>
+                <li>
+                  <strong>학습 자료 {resourceCount}개</strong>는 각 사이트와 저장소에서 다루는 인증, 가격, 문항 수, 회원가입 여부를 확인했고, 검토
+                  단계에서 각 항목을 다시 확인해 숫자와 주의 문구를 점검했습니다. GitHub 별 개수와 업데이트 날짜는 GitHub API에서 가져온 값입니다.
+                </li>
+                <li>
+                  자동 접속을 막는 일부 페이지는 다른 경로로 확인했습니다. Udemy 강좌 7개는 Udemy 공개 API로, Medium 글과 Udemy 블로그 글은 본문
+                  추출 서비스로, WikiDocs 책은 2026년 5월 9일 자 웹 보관본과 GitHub에 공개된 같은 내용의 저장소로 확인했습니다. 회원 전용
+                  내용(Koding 교재 제9장 이후, 유료 모의고사 등)은 확인하지 못했습니다.
+                </li>
+                <li>각 사이트가 스스로 밝힌 숫자(학습자 수, 합격률 등)는 '사이트 자체 집계'처럼 출처를 밝혀 적었습니다.</li>
+                <li>예상 학습 시간, 추천 순서, 12주 일정은 편집자 추정이며 해당 페이지에 그렇게 표시했습니다.</li>
+              </ol>
+              <p>정보는 {fmtDate(asOf, lang)} 기준입니다. 응시료, 규정, 사이트 가격은 바뀔 수 있습니다.</p>
+            </section>
+
+            <section class="block" aria-labelledby="excluded-h">
+              <h2 id="excluded-h">싣지 않은 자료</h2>
+              <p>
+                실제 시험 문제를 판다고 광고하는 사이트, 실제 시험 자료나 비공개 연습 시험에서 가져왔다고 밝힌 문항을 옮긴 저장소, 그런 사이트를
+                홍보하는 저장소와 영상은 목록에서 뺐습니다. 시험에 등록하면 시험 문항을 어떤 형태로도 공유하거나 복제하거나 논의하지 않겠다는 정책에
+                동의하게 됩니다.
+              </p>
+              <p>
+                파트너 이메일을 발급해 주거나 다른 조직을 통해 응시하게 해 주겠다는 곳은 목록에 남기되 주의 문구를 달았습니다. Anthropic이 이런
+                방식을 인정한다고 확인된 바는 없고, 공식 FAQ는 응시하려면 파트너 조직에서 일해야 한다고 답합니다. 이 사이트는 이런 경로를
+                권하지 않습니다.
+              </p>
+            </section>
+
+            <section class="block" aria-labelledby="fix-h">
+              <h2 id="fix-h">정정 요청</h2>
+              <p>
+                틀린 정보, 바뀐 가격, 빠진 자료가 있으면 <a href={ISSUES_URL} rel="noopener noreferrer">GitHub 이슈</a>로 알려 주세요. 사이트 소스와
+                데이터는 <a href={REPO_URL} rel="noopener noreferrer">GitHub 저장소</a>에 있습니다.
+              </p>
+            </section>
+
+            <section class="block" aria-labelledby="log-h">
+              <h2 id="log-h">업데이트 기록</h2>
+              <ul>
+                <li>{fmtDate(EN_RELEASE, lang)}: 영어판 추가. 영어판은 한국어 원문을 Claude로 번역하고, 별도 검토 단계에서 모든 영어 문구를 한국어와 대조했습니다.</li>
+                <li>{fmtDate(asOf, lang)}: 첫 공개. 시험 정보와 학습 자료 {resourceCount}개 확인.</li>
+              </ul>
+            </section>
+
+            <p><a href={url('', lang)}>← 홈으로</a></p>
+          </div>
+        </>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .block {
+    padding: 8px 0 28px;
+    scroll-margin-top: 84px;
+  }
+  .block h2 {
+    margin-bottom: 12px;
+  }
+  .block > * + * {
+    margin-top: 12px;
+  }
+  ol li + li,
+  ul li + li {
+    margin-top: 8px;
+  }
+</style>

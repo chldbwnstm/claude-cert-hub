@@ -1,0 +1,12 @@
+---
+import CertDetailView from '../../../views/CertDetailView.astro'
+import { certs } from '../../../lib/data'
+
+export function getStaticPaths() {
+  return certs.map((cert) => ({ params: { slug: cert.slug }, props: { cert } }))
+}
+
+const { cert } = Astro.props
+---
+
+<CertDetailView cert={cert} lang="en" />

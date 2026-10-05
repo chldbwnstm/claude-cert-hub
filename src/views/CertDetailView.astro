@@ -1,0 +1,423 @@
+---
+import Base from '../layouts/Base.astro'
+import DomainBars from '../components/DomainBars.astro'
+import ResourceCard from '../components/ResourceCard.astro'
+import SourceList from '../components/SourceList.astro'
+import {
+  asOf,
+  certs,
+  certText,
+  courseSummary,
+  officialStudyMinutes,
+  recommendedCourses,
+  resourcesFor,
+  shortName,
+  type Cert,
+} from '../lib/data'
+import { certEditorial } from '../lib/editorial'
+import { fmtDate, fmtMinutes, fmtUsd, url } from '../lib/format'
+import type { Lang } from '../i18n/ui'
+
+interface Props {
+  cert: Cert
+  lang: Lang
+}
+
+const { cert, lang } = Astro.props
+const en = lang === 'en'
+const ed = certEditorial[lang][cert.code]
+const text = certText(cert, lang)
+const name = shortName(cert)
+const courses = recommendedCourses(cert)
+const related = resourcesFor(cert.code, lang)
+const shown = related.filter((r) => r.status === 'live').slice(0, 6)
+const index = certs.findIndex((c) => c.code === cert.code)
+const prev = certs[index - 1]
+const next = certs[index + 1]
+const prep = cert.officialPrep
+const totalMinutes = fmtMinutes(officialStudyMinutes(cert), lang)
+
+const T = en
+  ? {
+      description: `Exam fee, number of questions, domain weights, official prep courses and study resources for the Claude Certified ${name} (${cert.code}) exam.`,
+      crumb: 'Compare exams',
+      crumbAria: 'Breadcrumb',
+      factsTitle: 'Exam facts',
+      fee: 'Exam fee (list price)',
+      items: 'Questions',
+      time: 'Time limit',
+      passing: 'Passing score',
+      validity: 'Validity',
+      units: { items: '', time: ' min', passing: ' / 1,000', validity: ' months' },
+      domainsTitle: 'Exam domains',
+      domainsSub: `${cert.domains.length} domains, largest first. Question counts estimate each weight × ${cert.items} questions.`,
+      chartLabel: `${cert.code} domain weights`,
+      formatTitle: 'Question format',
+      expTitle: 'Recommended experience and prerequisites',
+      notTier: 'This certification does not count toward Claude Partner Network partner tiers.',
+      prepTitle: 'Official prep material',
+      guideLink: 'Exam guide (PDF)',
+      guideNote: `${cert.examGuideVersion ?? 'Version not listed'} · Lists the domains, task statements and sample questions. Read it before you start studying.`,
+      prepMeta: [prep?.lessons ? `${prep.lessons} lessons` : null, prep?.minutes ? fmtMinutes(prep.minutes, lang) : null]
+        .filter(Boolean)
+        .join(' · '),
+      noPrepTitle: 'No dedicated prep course',
+      noPrepBody: 'Instead of a dedicated course, Anthropic lists the free courses below for this exam.',
+      coursesTitle: `Recommended free courses (${courses.length})`,
+      notListed: 'length not listed',
+      certificate: 'certificate',
+      totalNote: prep
+        ? `The listed hours of the recommended courses and the official prep course add up to ${totalMinutes}.`
+        : `The listed hours of the recommended courses add up to ${totalMinutes}.`,
+      estimateTitle: 'Estimated study time',
+      perWeek: `${ed.studyWeeks} at 7–8 hours a week`,
+      estimateLabel: "Editor's estimate.",
+      nextTitle: 'Next steps',
+      nextRoadmap: 'See the study roadmap',
+      nextExam: 'Eligibility and registration',
+      nextResources: `All ${related.length} resources for this exam`,
+      resTitle: 'Resources for this exam',
+      resAll: `See all ${related.length} →`,
+      resNote: 'Most of these are unofficial resources made by individuals or companies. Figures are as reported by each site.',
+      pagerAria: 'Other certifications',
+      prev: '← Previous',
+      next: 'Next →',
+      asof: `Exam information checked: ${fmtDate(asOf, lang)}`,
+    }
+  : {
+      description: `Claude Certified ${name}(${cert.code}) 시험의 응시료, 문항 수, 시험 영역 비중, 공식 준비 강좌와 학습 자료를 정리했습니다.`,
+      crumb: '인증 비교',
+      crumbAria: '현재 위치',
+      factsTitle: '시험 기본 정보',
+      fee: '응시료(정가)',
+      items: '문항 수',
+      time: '시험 시간',
+      passing: '합격선',
+      validity: '유효기간',
+      units: { items: '개', time: '분', passing: '/ 1,000', validity: '개월' },
+      domainsTitle: '시험 영역',
+      domainsSub: `${cert.domains.length}개 영역, 비중이 큰 순서입니다. 문항 수는 비중에 전체 ${cert.items}문항을 곱해 어림한 값입니다.`,
+      chartLabel: `${cert.code} 시험 영역별 비중`,
+      formatTitle: '문항 형식',
+      expTitle: '권장 경력과 선수 조건',
+      notTier: '이 인증은 Claude Partner Network의 파트너 티어 산정에 반영되지 않습니다.',
+      prepTitle: '공식 준비 자료',
+      guideLink: '시험 가이드(Exam Guide) PDF',
+      guideNote: `${cert.examGuideVersion ?? '버전 정보 없음'} · 출제 영역, 세부 항목, 샘플 문제가 들어 있습니다. 공부를 시작하기 전에 먼저 읽으세요.`,
+      prepMeta: [prep?.lessons ? `레슨 ${prep.lessons}개` : null, prep?.minutes ? fmtMinutes(prep.minutes, lang) : null]
+        .filter(Boolean)
+        .join(' · '),
+      noPrepTitle: '전용 준비 과정 없음',
+      noPrepBody: '이 시험은 별도 준비 과정 대신 Anthropic이 아래 무료 강좌 목록을 안내합니다.',
+      coursesTitle: `권장 무료 강좌 ${courses.length}개`,
+      notListed: '시간 미표시',
+      certificate: '수료증',
+      totalNote: `${prep ? '권장 강좌와 공식 준비 과정에' : '권장 강좌에'} 표시된 시간을 더하면 ${totalMinutes}입니다.`,
+      estimateTitle: '예상 학습 시간',
+      perWeek: `주 7~8시간 공부하면 ${ed.studyWeeks}`,
+      estimateLabel: '편집자 추정입니다.',
+      nextTitle: '다음 단계',
+      nextRoadmap: '준비 로드맵 보기',
+      nextExam: '응시 자격과 등록 절차',
+      nextResources: `이 인증 학습 자료 ${related.length}개`,
+      resTitle: '이 인증을 다루는 자료',
+      resAll: `전체 ${related.length}개 보기 →`,
+      resNote: '대부분 개인이나 업체가 만든 비공식 자료입니다. 숫자는 각 사이트가 밝힌 값입니다.',
+      pagerAria: '다른 인증',
+      prev: '← 이전',
+      next: '다음 →',
+      asof: `시험 정보 확인: ${fmtDate(asOf, lang)}`,
+    }
+---
+
+<Base lang={lang} title={`${name} (${cert.code})`} description={T.description} current="certs">
+  <div class="wrap">
+    <header class="page-head">
+      <nav class="breadcrumb" aria-label={T.crumbAria}>
+        <a href={url('certs/', lang)}>{T.crumb}</a> › {cert.code}
+      </nav>
+      <div class="title-row">
+        <span class="code-chip">{cert.code}</span>
+        {!en && <span class="muted small">{cert.nameKo}</span>}
+      </div>
+      <h1>{name}</h1>
+      <p class="lead">{text.audience}</p>
+    </header>
+
+    <section aria-labelledby="facts-title">
+      <h2 id="facts-title" class="sr-only">{T.factsTitle}</h2>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">{T.fee}</div>
+          <div class="stat-value">{fmtUsd(cert.feeUsd)}</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">{T.items}</div>
+          <div class="stat-value">{cert.items}<small>{T.units.items}</small></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">{T.time}</div>
+          <div class="stat-value">{cert.durationMin}<small>{T.units.time}</small></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">{T.passing}</div>
+          <div class="stat-value">{cert.passingScore}<small>{T.units.passing}</small></div>
+        </div>
+        {
+          cert.validityMonths && (
+            <div class="stat">
+              <div class="stat-label">{T.validity}</div>
+              <div class="stat-value">{cert.validityMonths}<small>{T.units.validity}</small></div>
+            </div>
+          )
+        }
+      </div>
+    </section>
+
+    <div class="cols">
+      <div class="main-col">
+        <section class="section" aria-labelledby="domains-title">
+          <h2 id="domains-title">{T.domainsTitle}</h2>
+          <p class="muted small sub">{T.domainsSub}</p>
+          <DomainBars domains={cert.domains} items={cert.items} label={T.chartLabel} lang={lang} showEnglish />
+        </section>
+
+        <section class="section prose" aria-labelledby="format-title">
+          <h2 id="format-title">{T.formatTitle}</h2>
+          <p>{text.questionFormat}</p>
+          {text.scenarioNote && <p>{text.scenarioNote}</p>}
+        </section>
+
+        <section class="section prose" aria-labelledby="exp-title">
+          <h2 id="exp-title">{T.expTitle}</h2>
+          <p>{text.recommendedExperience}</p>
+          <p>{text.prerequisites}</p>
+          {cert.countsTowardPartnerTier === false && <p class="muted">{T.notTier}</p>}
+        </section>
+
+        <section class="section" aria-labelledby="prep-title">
+          <h2 id="prep-title">{T.prepTitle}</h2>
+          <div class="prep-list">
+            {
+              cert.examGuideUrl && (
+                <div class="card prep-item">
+                  <h3>
+                    <a href={cert.examGuideUrl} rel="noopener noreferrer">
+                      {T.guideLink}
+                    </a>
+                  </h3>
+                  <p class="small muted">{T.guideNote}</p>
+                </div>
+              )
+            }
+            {
+              prep ? (
+                <div class="card prep-item">
+                  <h3>
+                    <a href={prep.url} rel="noopener noreferrer">
+                      {prep.title}
+                    </a>
+                  </h3>
+                  {T.prepMeta && <p class="small muted">{T.prepMeta}</p>}
+                  {text.prepNote && <p class="small">{text.prepNote}</p>}
+                </div>
+              ) : (
+                <div class="card prep-item">
+                  <h3>{T.noPrepTitle}</h3>
+                  <p class="small">{T.noPrepBody}</p>
+                </div>
+              )
+            }
+          </div>
+
+          {
+            courses.length > 0 && (
+              <>
+                <h3 class="courses-title">{T.coursesTitle}</h3>
+                <ol class="courses" role="list">
+                  {courses.map((c) => (
+                    <li>
+                      <div class="course-top">
+                        <a href={c.url} rel="noopener noreferrer">
+                          {c.title}
+                        </a>
+                        <span class="small muted">
+                          {c.minutes ? fmtMinutes(c.minutes, lang) : T.notListed}
+                          {c.certificate && ` · ${T.certificate}`}
+                        </span>
+                      </div>
+                      <p class="small">{courseSummary(c, lang)}</p>
+                    </li>
+                  ))}
+                </ol>
+                <p class="small muted">{T.totalNote}</p>
+              </>
+            )
+          }
+        </section>
+      </div>
+
+      <aside class="side-col" aria-labelledby="estimate-title">
+        <div class="card estimate">
+          <h2 id="estimate-title">{T.estimateTitle}</h2>
+          <p class="est-value">{ed.studyHours}</p>
+          <p class="small muted">{T.perWeek}</p>
+          <p class="small">{ed.estimateNote}</p>
+          <p class="small muted">{T.estimateLabel}</p>
+        </div>
+        <div class="card estimate">
+          <h2 class="h-small">{T.nextTitle}</h2>
+          <ul class="side-links">
+            <li><a href={url('roadmap/', lang)}>{T.nextRoadmap}</a></li>
+            <li><a href={url('exam/', lang)}>{T.nextExam}</a></li>
+            <li><a href={url(`resources/?cert=${cert.code}`, lang)}>{T.nextResources}</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <section class="section" aria-labelledby="res-title">
+      <div class="section-head">
+        <h2 id="res-title">{T.resTitle}</h2>
+        <a href={url(`resources/?cert=${cert.code}`, lang)}>{T.resAll}</a>
+      </div>
+      <div class="grid grid-3">
+        {shown.map((r) => <ResourceCard resource={r} lang={lang} />)}
+      </div>
+      <p class="small muted note">{T.resNote}</p>
+    </section>
+
+    <nav class="pager" aria-label={T.pagerAria}>
+      {
+        prev ? (
+          <a href={url(`certs/${prev.slug}/`, lang)} class="card card-link">
+            <span class="small muted">{T.prev}</span>
+            <span>{shortName(prev)}</span>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        next && (
+          <a href={url(`certs/${next.slug}/`, lang)} class="card card-link to-right">
+            <span class="small muted">{T.next}</span>
+            <span>{shortName(next)}</span>
+          </a>
+        )
+      }
+    </nav>
+
+    <p class="small muted asof">{T.asof}</p>
+    <SourceList sources={cert.sources} lang={lang} />
+  </div>
+</Base>
+
+<style>
+  .title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0 8px;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 32px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .cols {
+      grid-template-columns: 1fr;
+    }
+  }
+  .side-col {
+    position: sticky;
+    top: 84px;
+    display: grid;
+    gap: 14px;
+    margin-top: 36px;
+  }
+  .sub {
+    margin: 6px 0 18px;
+  }
+  .estimate {
+    display: grid;
+    gap: 6px;
+  }
+  .estimate h2,
+  .h-small {
+    font-size: 1rem;
+  }
+  .est-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .side-links {
+    list-style: none;
+    display: grid;
+    gap: 6px;
+  }
+  .prep-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .prep-item {
+    display: grid;
+    gap: 4px;
+  }
+  .courses-title {
+    margin: 28px 0 12px;
+  }
+  .courses {
+    list-style: none;
+    display: grid;
+    gap: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    margin-bottom: 10px;
+  }
+  .courses li {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .courses li:last-child {
+    border-bottom: 0;
+  }
+  .course-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 12px;
+  }
+  .course-top a {
+    font-weight: 650;
+  }
+  .courses p {
+    color: var(--ink-2);
+    margin-top: 2px;
+  }
+  .note {
+    margin-top: 12px;
+  }
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .pager a {
+    gap: 2px;
+    font-weight: 650;
+  }
+  .to-right {
+    text-align: right;
+    grid-column: 2;
+  }
+  .asof {
+    margin: 32px 0 8px;
+  }
+</style>

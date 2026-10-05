@@ -1,0 +1,398 @@
+---
+import Base from '../layouts/Base.astro'
+import CertCard from '../components/CertCard.astro'
+import { asOf, certs, isKorean, policyText, resourceCount, resourcesIn, resourceText, type Resource } from '../lib/data'
+import { personas } from '../lib/editorial'
+import { fmtDate, fmtNumber, url } from '../lib/format'
+import { CATEGORY_LABEL, CERT_SHORT, type Lang } from '../i18n/ui'
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const en = lang === 'en'
+const live = resourcesIn(lang).filter((r) => r.status === 'live')
+const passing = [...new Set(certs.map((c) => c.passingScore))]
+const durations = [...new Set(certs.map((c) => c.durationMin))]
+const validity = [...new Set(certs.map((c) => c.validityMonths))]
+
+const freePractice = live
+  .filter((r) => r.category === 'question-bank' && r.certs.length === 4 && r.pricing === 'free' && !r.caution)
+  .sort((a, b) => (b.questionCount ?? 0) - (a.questionCount ?? 0))
+  .slice(0, 4)
+const official = live.filter((r) => r.category === 'article' && /Anthropic|Pearson/.test(r.operator ?? '')).slice(0, 4)
+const github = live
+  .filter((r) => r.category === 'github')
+  .sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0))
+  .slice(0, 4)
+
+const picks: { title: string; note: string; items: Resource[]; more: string }[] = en
+  ? [
+      {
+        title: 'Free practice for all four exams',
+        note: 'Sites where you can practice for every exam at no cost',
+        items: freePractice,
+        more: 'resources/?price=free&type=question-bank',
+      },
+      {
+        title: 'Official sources',
+        note: 'Published by Anthropic and Pearson VUE',
+        items: official,
+        more: 'resources/?type=article',
+      },
+      {
+        title: 'Free video courses',
+        note: 'Full courses you can watch at no cost',
+        items: live.filter((r) => r.category === 'course' && r.pricing === 'free').slice(0, 4),
+        more: 'resources/?type=course&price=free',
+      },
+      {
+        title: 'Popular GitHub repositories',
+        note: 'Study material with the most GitHub stars',
+        items: github,
+        more: 'resources/?type=github',
+      },
+    ]
+  : [
+      {
+        title: '한국어 자료',
+        note: '한국어로 개념을 잡을 수 있는 교재와 후기',
+        items: live.filter(isKorean).slice(0, 4),
+        more: 'resources/?lang=ko',
+      },
+      {
+        title: '4개 인증 무료 연습',
+        note: '네 시험 모두 무료로 문제를 풀 수 있는 사이트',
+        items: freePractice,
+        more: 'resources/?price=free&type=question-bank',
+      },
+      {
+        title: '공식 발표와 안내',
+        note: 'Anthropic과 Pearson VUE가 직접 낸 자료',
+        items: official,
+        more: 'resources/?type=article',
+      },
+      {
+        title: 'GitHub 인기 저장소',
+        note: 'GitHub에서 별을 많이 받은 학습 자료',
+        items: github,
+        more: 'resources/?type=github',
+      },
+    ]
+
+const recent = policyText(lang)
+  .timeline.filter((t) => t.date <= asOf)
+  .slice(-4)
+  .reverse()
+
+const T = en
+  ? {
+      eyebrow: `Unofficial guide · Checked ${fmtDate(asOf, lang)}`,
+      lead: `Eligibility, exam scope and official courses for Anthropic's four Claude certification exams, plus ${fmtNumber(resourceCount)} prep resources. Exam facts come from the official exam guides and Anthropic's own pages; resource details were checked on each site. Collection and review were done with an AI tool (Claude).`,
+      ctaCompare: 'Compare the exams',
+      ctaResources: 'Find study resources',
+      calloutAria: 'Eligibility notice',
+      calloutTitle: 'Check eligibility first',
+      calloutBody:
+        'Claude certification exams are open only to people at companies in the Claude Partner Network. You register with a company-domain email; personal email addresses are not accepted.',
+      calloutLink: 'Eligibility and registration',
+      factsTitle: 'Shared exam conditions',
+      stats: {
+        exams: 'Exams',
+        passing: 'Passing score (out of 1,000)',
+        time: 'Time limit',
+        validity: 'Credential validity',
+        resources: 'Resources checked',
+      },
+      units: { exams: '', passing: '', time: ' min', validity: ' months', resources: '' },
+      certsTitle: 'The four certifications at a glance',
+      certsLink: 'Compare in a table →',
+      startTitle: 'Where to start',
+      startNote: 'There are no prerequisites, so you can start with any exam (the eligibility rule above still applies). The order below is the editor’s suggestion.',
+      pathAria: 'Suggested order',
+      next: ['The schedule and study order are in the ', 'roadmap', '.'],
+      picksTitle: 'Selected resources',
+      picksAll: `See all ${resourceCount} →`,
+      more: 'More',
+      recentTitle: 'Recent changes',
+      recentLink: 'Full change log →',
+    }
+  : {
+      eyebrow: `비공식 가이드 · ${fmtDate(asOf, lang)} 확인`,
+      lead: `Anthropic의 Claude 인증 시험 네 개의 응시 조건, 시험 범위, 공식 강좌를 정리하고 준비 자료 ${fmtNumber(resourceCount)}개를 모았습니다. 시험 정보는 공식 시험 가이드와 Anthropic 안내 페이지에서, 자료 정보는 각 사이트에서 확인했습니다. 수집과 검토에는 AI 도구(Claude)를 썼습니다.`,
+      ctaCompare: '인증 비교하기',
+      ctaResources: '학습 자료 찾기',
+      calloutAria: '응시 자격 안내',
+      calloutTitle: '응시 전에 확인하세요',
+      calloutBody:
+        'Claude 인증 시험은 Claude Partner Network에 가입한 회사의 구성원만 볼 수 있습니다. 회사 도메인 이메일로 등록해야 하고, 개인 이메일로는 등록할 수 없습니다.',
+      calloutLink: '응시 자격과 절차 보기',
+      factsTitle: '공통 시험 조건',
+      stats: {
+        exams: '인증 시험',
+        passing: '합격선(1,000점 만점)',
+        time: '시험 시간',
+        validity: '자격 유효기간',
+        resources: '확인한 준비 자료',
+      },
+      units: { exams: '개', passing: '점', time: '분', validity: '개월', resources: '개' },
+      certsTitle: '인증 4종 한눈에',
+      certsLink: '표로 비교하기 →',
+      startTitle: '어디서부터 시작할까',
+      startNote: '선수 조건이 없어서 어느 시험부터 봐도 됩니다(응시 자격은 위 안내 참고). 아래 순서는 편집자 추천입니다.',
+      pathAria: '추천 순서',
+      next: ['일정과 공부 순서는 ', '준비 로드맵', '에 정리했습니다.'],
+      picksTitle: '자주 찾는 자료',
+      picksAll: `전체 ${resourceCount}개 보기 →`,
+      more: '더 보기',
+      recentTitle: '최근 바뀐 점',
+      recentLink: '변경 이력 전체 보기 →',
+    }
+---
+
+<Base lang={lang} current="home">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">{T.eyebrow}</p>
+      {
+        en ? (
+          <h1>
+            The four Claude certifications,
+            <br />
+            in one place
+          </h1>
+        ) : (
+          <h1>
+            Claude 인증 4종,
+            <br />
+            준비 정보를 한곳에
+          </h1>
+        )
+      }
+      <p class="lead">{T.lead}</p>
+      <div class="cta">
+        <a class="btn btn-primary" href={url('certs/', lang)}>{T.ctaCompare}</a>
+        <a class="btn btn-secondary" href={url('resources/', lang)}>{T.ctaResources}</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="callout" aria-label={T.calloutAria}>
+      <strong>{T.calloutTitle}</strong>
+      <p>
+        {T.calloutBody} <a href={url('exam/', lang)}>{T.calloutLink}</a>
+      </p>
+    </aside>
+
+    <section class="section" aria-labelledby="facts-title">
+      <h2 id="facts-title" class="sr-only">{T.factsTitle}</h2>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">{T.stats.exams}</div>
+          <div class="stat-value">{certs.length}<small>{T.units.exams}</small></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">{T.stats.passing}</div>
+          <div class="stat-value">{passing.join(', ')}<small>{T.units.passing}</small></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">{T.stats.time}</div>
+          <div class="stat-value">{durations.join(', ')}<small>{T.units.time}</small></div>
+        </div>
+        {
+          validity.length === 1 && validity[0] !== null && (
+            <div class="stat">
+              <div class="stat-label">{T.stats.validity}</div>
+              <div class="stat-value">{validity[0]}<small>{T.units.validity}</small></div>
+            </div>
+          )
+        }
+        <div class="stat">
+          <div class="stat-label">{T.stats.resources}</div>
+          <div class="stat-value">{resourceCount}<small>{T.units.resources}</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="certs-title">
+      <div class="section-head">
+        <h2 id="certs-title">{T.certsTitle}</h2>
+        <a href={url('certs/', lang)}>{T.certsLink}</a>
+      </div>
+      <div class="grid grid-4">
+        {certs.map((cert) => <CertCard cert={cert} lang={lang} />)}
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="start-title">
+      <div class="section-head">
+        <h2 id="start-title">{T.startTitle}</h2>
+        <p class="small">{T.startNote}</p>
+      </div>
+      <div class="grid grid-3">
+        {
+          personas[lang].map((p) => (
+            <div class="card persona">
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+              <ol class="path" role="list" aria-label={T.pathAria}>
+                {p.path.map((code) => {
+                  const cert = certs.find((c) => c.code === code)!
+                  return (
+                    <li>
+                      <a href={url(`certs/${cert.slug}/`, lang)}>{CERT_SHORT[code]}</a>
+                      <span class="code-chip">{code}</span>
+                    </li>
+                  )
+                })}
+              </ol>
+            </div>
+          ))
+        }
+      </div>
+      <p class="small muted next">
+        {T.next[0]}<a href={url('roadmap/', lang)}>{T.next[1]}</a>{T.next[2]}
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="picks-title">
+      <div class="section-head">
+        <h2 id="picks-title">{T.picksTitle}</h2>
+        <a href={url('resources/', lang)}>{T.picksAll}</a>
+      </div>
+      <div class="grid grid-2">
+        {
+          picks
+            .filter((group) => group.items.length > 0)
+            .map((group) => (
+              <div class="card pick">
+                <div class="pick-head">
+                  <h3>{group.title}</h3>
+                  <p class="small muted">{group.note}</p>
+                </div>
+                <ul>
+                  {group.items.map((r) => {
+                    const text = resourceText(r, lang)
+                    return (
+                      <li>
+                        <a href={url(`resources/#${r.id}`, lang)}>{text.name}</a>
+                        <span class="small muted">
+                          {CATEGORY_LABEL[lang][r.category]} · {text.priceNote}
+                        </span>
+                      </li>
+                    )
+                  })}
+                </ul>
+                <a class="more" href={url(group.more, lang)}>
+                  {T.more} →<span class="sr-only"> ({group.title})</span>
+                </a>
+              </div>
+            ))
+        }
+      </div>
+    </section>
+
+    {
+      recent.length > 0 && (
+        <section class="section" aria-labelledby="recent-title">
+          <div class="section-head">
+            <h2 id="recent-title">{T.recentTitle}</h2>
+            <a href={url('exam/#timeline', lang)}>{T.recentLink}</a>
+          </div>
+          <ol class="timeline" role="list">
+            {recent.map((t) => (
+              <li>
+                <time datetime={t.date}>{fmtDate(t.date, lang)}</time>
+                <p>{t.event}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .hero {
+    padding: 64px 0 36px;
+  }
+  .hero h1 {
+    margin-top: 12px;
+  }
+  .hero .lead {
+    margin-top: 18px;
+    max-width: 44rem;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 26px;
+  }
+  .callout {
+    margin-top: 8px;
+  }
+  .persona {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .persona p {
+    color: var(--ink-2);
+    font-size: 0.95rem;
+    flex: 1;
+  }
+  .path {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 4px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .path li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 650;
+  }
+  .path li + li::before {
+    content: '→';
+    color: var(--muted);
+    font-weight: 400;
+    margin-right: 2px;
+  }
+  .next {
+    margin-top: 14px;
+  }
+  .pick {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pick-head {
+    display: grid;
+    gap: 2px;
+  }
+  .pick ul {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+  .pick li {
+    display: grid;
+    gap: 1px;
+  }
+  .pick li a {
+    font-weight: 600;
+  }
+  .timeline p {
+    color: var(--ink-2);
+    font-size: 0.95rem;
+    max-width: 50rem;
+  }
+</style>

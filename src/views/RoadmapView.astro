@@ -1,0 +1,452 @@
+---
+import Base from '../layouts/Base.astro'
+import { certs, courseById, officialStudyMinutes, policyText, resourcesIn, shortName } from '../lib/data'
+import { certEditorial, personas, roadmap } from '../lib/editorial'
+import { fmtMinutes, fmtUsd, url } from '../lib/format'
+import { CERT_SHORT, type Lang } from '../i18n/ui'
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const en = lang === 'en'
+const certByCode = new Map(certs.map((c) => [c.code, c]))
+const officiallyRecommended = new Set(certs.flatMap((c) => c.recommendedCourseIds))
+const liveIds = new Set(resourcesIn(lang).filter((r) => r.status === 'live').map((r) => r.id))
+const has = (id: string) => liveIds.has(id)
+const res = (id: string) => url(`resources/#${id}`, lang)
+
+const threeTotal = certs.filter((c) => c.code !== 'CCAO-F').reduce((s, c) => s + c.feeUsd, 0)
+const firstRetake = policyText(lang).retake[0]
+const ed = certEditorial[lang]
+
+const velog = 'velog-railgunofpku-claude-cert-all-clear'
+const yu = 'yu-wenhao-ccar-f-exam-experience'
+const aderegil = 'gh-aderegil-claude-certified-architect'
+const dennis = 'gh-dennismyself-ccar-foundations-labs'
+
+const T = en
+  ? {
+      title: 'Study roadmap',
+      description:
+        'A suggested order for the Claude certifications, a 12-week schedule, estimated study time and cost per exam, and preparation tips.',
+      eyebrow: "Editor's suggestion · times and durations are estimates",
+      h1: 'Study order and schedule',
+      lead: 'There are no prerequisites, so you can take the exams in any order. The schedule below is an example for someone with development experience who prepares for Developer, Architect Foundations and Architect Professional over 12 weeks.',
+      whoTitle: 'Which order fits you',
+      qaTitle: 'I’m a developer. Can I skip Associate?',
+      qaBody:
+        'Yes. Associate is not a prerequisite for any other exam, and it does not count toward Claude Partner Network partner tiers. It can help you get used to the 120-minute format, but free mock exams do that just as well.',
+      planTitle: '12-week schedule example',
+      planMeta: `Based on 7–8 hours a week · Exam fees total ${fmtUsd(threeTotal)} (list price, before partner-tier discounts)`,
+      examFlag: (name: string) => `Take ${name}`,
+      coursesAria: 'Courses for this period',
+      optional: 'optional',
+      partnerOnly: 'partners only',
+      planNote:
+        '“Optional” marks courses that no exam’s official recommended list includes but that cover related topics. The official prep courses are open only to people at Claude Partner Network organizations, through Anthropic Partner Academy.',
+      timeTitle: 'Estimated study time by exam',
+      timeAria: 'Table of estimated study time by exam',
+      cols: ['Exam', 'Official course hours', 'Estimated study time', 'Duration (7–8 h/week)', 'Notes'],
+      timeNote:
+        'Official course hours add up the course durations Anthropic lists. Estimated study time skips what you already know and adds mock exams and hands-on practice; it is the editor’s estimate.',
+      tipsTitle: 'Tips: pass reports and editor’s advice',
+      readReview: 'Read the report',
+    }
+  : {
+      title: '준비 로드맵',
+      description: 'Claude 인증을 어떤 순서로 준비하면 좋은지, 12주 일정 예시와 인증별 예상 학습 시간, 비용, 준비 팁을 정리했습니다.',
+      eyebrow: '편집자 추천 · 시간과 기간은 추정치',
+      h1: '준비 순서와 일정',
+      lead: '선수 조건이 없어서 어떤 순서로 봐도 됩니다. 아래 일정은 개발 경험이 있는 사람이 Developer, Architect Foundations, Architect Professional을 12주 동안 차례로 준비하는 예시입니다.',
+      whoTitle: '누구에게 어떤 순서가 맞나',
+      qaTitle: '개발자인데 Associate는 건너뛰어도 되나요?',
+      qaBody:
+        '네. Associate는 다른 시험의 선수 조건이 아니고, Claude Partner Network의 파트너 티어 산정에도 들어가지 않습니다. 120분짜리 시험 형식에 미리 익숙해지는 용도로는 쓸 수 있지만, 그 목적이라면 무료 모의고사로도 충분합니다.',
+      planTitle: '12주 일정 예시',
+      planMeta: `주 7~8시간 기준 · 응시료 합계 ${fmtUsd(threeTotal)}(정가, 파트너 티어 할인 전)`,
+      examFlag: (name: string) => `${name} 응시`,
+      coursesAria: '이 기간에 들을 강좌',
+      optional: '선택',
+      partnerOnly: '파트너 전용',
+      planNote:
+        "'선택'은 어느 시험의 공식 권장 강좌 목록에도 없지만 관련 주제를 다루는 강좌입니다. 공식 준비 과정은 Anthropic Partner Academy에서 파트너 조직 구성원에게만 열립니다.",
+      timeTitle: '인증별 예상 학습 시간',
+      timeAria: '인증별 예상 학습 시간 표',
+      cols: ['인증', '공식 강좌 합계', '예상 학습 시간', '기간(주 7~8시간)', '메모'],
+      timeNote:
+        '공식 강좌 합계는 Anthropic이 표시한 강좌 시간을 더한 값입니다. 예상 학습 시간은 이미 아는 내용을 건너뛰고 모의고사와 실습을 더한 편집자 추정입니다.',
+      tipsTitle: '준비 팁: 합격 후기와 편집자 조언',
+      readReview: '후기 보기',
+    }
+---
+
+<Base lang={lang} title={T.title} description={T.description} current="roadmap">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">{T.eyebrow}</p>
+      <h1>{T.h1}</h1>
+      <p class="lead">{T.lead}</p>
+    </header>
+
+    <section class="section" aria-labelledby="who-title">
+      <h2 id="who-title">{T.whoTitle}</h2>
+      <div class="grid grid-3 personas">
+        {
+          personas[lang].map((p) => (
+            <div class="card">
+              <h3>{p.title}</h3>
+              <p class="small">{p.body}</p>
+              <p class="path">
+                {p.path.map((code, i) => (
+                  <>
+                    {i > 0 && <span aria-hidden="true"> → </span>}
+                    <a href={url(`certs/${certByCode.get(code)!.slug}/`, lang)}>{CERT_SHORT[code]}</a>
+                  </>
+                ))}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="callout callout-info qa">
+        <strong>{T.qaTitle}</strong>
+        <p>{T.qaBody}</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="plan-title">
+      <div class="section-head">
+        <h2 id="plan-title">{T.planTitle}</h2>
+        <p class="small">{T.planMeta}</p>
+      </div>
+      <ol class="plan" role="list">
+        {
+          roadmap.map((step) => {
+            const prep = step.prepFor ? certByCode.get(step.prepFor)?.officialPrep : null
+            return (
+              <li class="card step">
+                <div class="step-when">
+                  <span class="weeks">{step.weeks[lang]}</span>
+                  {step.exam && <span class="exam-flag">{T.examFlag(CERT_SHORT[step.exam])}</span>}
+                </div>
+                <div class="step-body">
+                  <h3>{step.title[lang]}</h3>
+                  <ul class="tasks">
+                    {step.tasks[lang].map((t) => (
+                      <li>{t}</li>
+                    ))}
+                  </ul>
+                  {(step.courseIds.length > 0 || prep) && (
+                    <ul class="step-courses" aria-label={T.coursesAria}>
+                      {step.courseIds.map((id) => {
+                        const c = courseById.get(id)
+                        if (!c) return null
+                        return (
+                          <li>
+                            <a href={c.url} rel="noopener noreferrer">
+                              {c.title}
+                            </a>
+                            <span class="small muted">
+                              {c.minutes ? fmtMinutes(c.minutes, lang) : ''}
+                              {!officiallyRecommended.has(id) && ` · ${T.optional}`}
+                            </span>
+                          </li>
+                        )
+                      })}
+                      {prep && (
+                        <li>
+                          <a href={prep.url} rel="noopener noreferrer">
+                            {prep.title}
+                          </a>
+                          <span class="small muted">
+                            {prep.minutes ? fmtMinutes(prep.minutes, lang) : ''} · {T.partnerOnly}
+                          </span>
+                        </li>
+                      )}
+                    </ul>
+                  )}
+                </div>
+              </li>
+            )
+          })
+        }
+      </ol>
+      <p class="small muted note">{T.planNote}</p>
+    </section>
+
+    <section class="section" aria-labelledby="time-title">
+      <h2 id="time-title">{T.timeTitle}</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label={T.timeAria}>
+        <table class="table">
+          <thead>
+            <tr>
+              {T.cols.map((col) => <th scope="col">{col}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              certs.map((c) => (
+                <tr>
+                  <th scope="row">
+                    <a href={url(`certs/${c.slug}/`, lang)}>{shortName(c)}</a>
+                  </th>
+                  <td class="num">{fmtMinutes(officialStudyMinutes(c), lang)}</td>
+                  <td>{ed[c.code].studyHours}</td>
+                  <td>{ed[c.code].studyWeeks}</td>
+                  <td class="small">{ed[c.code].estimateNote}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted note">{T.timeNote}</p>
+    </section>
+
+    <section class="section" aria-labelledby="tips-title">
+      <h2 id="tips-title">{T.tipsTitle}</h2>
+      {
+        en ? (
+          <ul class="grid grid-2 tips">
+            <li class="card">
+              <h3>Read the exam guide closely first</h3>
+              <p class="small">
+                The domains, task statements and sample questions are all in the exam guide.
+                {has(velog) && (
+                  <>
+                    {' '}
+                    One person who passed all four exams advises studying the guide almost by heart, sentence by sentence.{' '}
+                    <a href={res(velog)}>{T.readReview}</a>
+                  </>
+                )}
+              </p>
+            </li>
+            <li class="card">
+              <h3>Write down why you got questions wrong</h3>
+              <p class="small">
+                Don’t stop at the score on a mock exam; use it to record why you missed each question.
+                {has(yu) && (
+                  <>
+                    {' '}
+                    One candidate wrote their own questions from the exam guide, logged the cause of each mistake and passed with 882.{' '}
+                    <a href={res(yu)}>{T.readReview}</a>
+                  </>
+                )}
+              </p>
+            </li>
+            <li class="card">
+              <h3>Build things instead of memorizing</h3>
+              <p class="small">
+                The exam asks for design judgment more than definitions. Scenario questions get easier once you have built an agent loop, an MCP server and a Claude Code configuration yourself.
+                {has(aderegil) && (
+                  <>
+                    {' '}
+                    Hands-on labs to follow are in the <a href={res(aderegil)}>aderegil repository</a>
+                    {has(dennis) && (
+                      <>
+                        {' '}
+                        and the <a href={res(dennis)}>dennismyself repository</a>
+                      </>
+                    )}
+                    .
+                  </>
+                )}
+              </p>
+            </li>
+            <li class="card">
+              <h3>Practice in English from the start</h3>
+              <p class="small">
+                The exam and the official prep courses are in English only, and translation tools are not allowed during the exam. Even if you learn the concepts in another language, practice questions in the original English.
+              </p>
+            </li>
+            <li class="card">
+              <h3>Don’t underestimate Architect Foundations</h3>
+              <p class="small">
+                Despite the name, one candidate rated it the hardest of the four. Prepare all six scenarios and practice your time management with 120-minute mock exams.
+                {has(velog) && (
+                  <>
+                    {' '}
+                    <a href={res(velog)}>{T.readReview}</a>
+                  </>
+                )}
+              </p>
+            </li>
+            <li class="card">
+              <h3>Leave room for a retake</h3>
+              <p class="small">
+                {firstRetake} If your schedule is tight, leave about two weeks between exams.
+              </p>
+            </li>
+          </ul>
+        ) : (
+          <ul class="grid grid-2 tips">
+            <li class="card">
+              <h3>시험 가이드부터 꼼꼼히 읽기</h3>
+              <p class="small">
+                출제 영역과 세부 항목, 샘플 문제가 모두 시험 가이드에 있습니다.
+                {has(velog) && (
+                  <>
+                    4개 시험에 모두 합격한 한 응시자는 시험 가이드를 한 문장도 빼놓지 않고 외우듯 공부하라고 권합니다.{' '}
+                    <a href={res(velog)}>{T.readReview}</a>
+                  </>
+                )}
+              </p>
+            </li>
+            <li class="card">
+              <h3>틀린 이유를 기록하기</h3>
+              <p class="small">
+                모의고사는 점수를 확인하는 데서 끝내지 말고 틀린 이유를 남기는 데 쓰세요.
+                {has(yu) && (
+                  <>
+                    한 합격자는 시험 가이드로 직접 문제를 만들고 오답 원인을 기록해 882점으로 합격했습니다.{' '}
+                    <a href={res(yu)}>{T.readReview}</a>
+                  </>
+                )}
+              </p>
+            </li>
+            <li class="card">
+              <h3>외우기보다 직접 만들어 보기</h3>
+              <p class="small">
+                시험은 용어 정의보다 설계 판단을 묻습니다. 에이전트 루프, MCP 서버, Claude Code 설정을 직접 구성해 보면 시나리오 문제가 쉬워집니다.
+                {has(aderegil) && (
+                  <>
+                    {' '}
+                    직접 따라 할 실습은 <a href={res(aderegil)}>aderegil 저장소</a>
+                    {has(dennis) && (
+                      <>
+                        와 <a href={res(dennis)}>dennismyself 저장소</a>
+                      </>
+                    )}
+                    에 있습니다.
+                  </>
+                )}
+              </p>
+            </li>
+            <li class="card">
+              <h3>처음부터 영어로 연습하기</h3>
+              <p class="small">
+                시험과 공식 준비 과정은 영어로만 제공되고, 시험 중에는 번역 도구를 쓸 수 없습니다. 한국어 자료로 개념을 잡더라도 문제 풀이는 영어 원문으로
+                하세요. <a href={url('resources/?lang=ko', lang)}>한국어 자료 보기</a>
+              </p>
+            </li>
+            <li class="card">
+              <h3>Architect Foundations를 만만하게 보지 않기</h3>
+              <p class="small">
+                이름은 Foundations지만 4개 중 가장 어려웠다는 후기가 있습니다. 시나리오 6개를 모두 준비하고 120분 모의고사로 시간 배분을 연습하세요.
+                {has(velog) && (
+                  <>
+                    {' '}
+                    <a href={res(velog)}>{T.readReview}</a>
+                  </>
+                )}
+              </p>
+            </li>
+            <li class="card">
+              <h3>재응시 여유 두기</h3>
+              <p class="small">{firstRetake} 일정을 빠듯하게 잡았다면 시험 사이에 2주 정도 여유를 두는 편이 안전합니다.</p>
+            </li>
+          </ul>
+        )
+      }
+    </section>
+  </div>
+</Base>
+
+<style>
+  .section > h2 {
+    margin-bottom: 16px;
+  }
+  .personas .card {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  .personas p.small {
+    color: var(--ink-2);
+  }
+  .path {
+    font-weight: 650;
+  }
+  .qa {
+    margin-top: 18px;
+  }
+  .plan {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 18px;
+  }
+  @media (max-width: 640px) {
+    .step {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+  .step-when {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .weeks {
+    font-weight: 750;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+  }
+  .exam-flag {
+    font-size: 0.78rem;
+    font-weight: 650;
+    line-height: 1.4;
+    color: #fff;
+    background: var(--accent-bg);
+    border-radius: 6px;
+    padding: 4px 8px;
+  }
+  .step-body {
+    display: grid;
+    gap: 8px;
+  }
+  .tasks {
+    padding-left: 1.2em;
+    display: grid;
+    gap: 4px;
+    color: var(--ink-2);
+    font-size: 0.95rem;
+  }
+  .step-courses {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+  .step-courses li {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 6px;
+    background: var(--surface-2);
+    border-radius: var(--radius-sm);
+    padding: 4px 10px;
+    font-size: 0.9rem;
+  }
+  .note {
+    margin-top: 12px;
+  }
+  .tips {
+    list-style: none;
+  }
+  .tips .card {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+  }
+  .tips p {
+    color: var(--ink-2);
+  }
+</style>
