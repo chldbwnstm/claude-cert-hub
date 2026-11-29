@@ -6,12 +6,16 @@
       "nameEn": null,
       "url": "https://claudecertificationguide.com/",
       "category": "platform",
-      "certs": ["CCAR-F"],
+      "certs": [
+        "CCAR-F"
+      ],
       "pricing": "free",
       "priceNote": "무료",
       "priceNoteEn": "Free",
       "questionCount": null,
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "operator": null,
       "operatorEn": null,
       "signupRequired": false,
@@ -50,12 +54,16 @@
       "nameEn": null,
       "url": "https://www.claudecertifiedarchitects.com/",
       "category": "question-bank",
-      "certs": ["CCAR-F"],
+      "certs": [
+        "CCAR-F"
+      ],
       "pricing": "paid",
       "priceNote": "전체 $49(1회 결제, 평생 이용, 10일 환불 보장)",
       "priceNoteEn": "$49 one-time for full, lifetime access (10-day money-back guarantee)",
       "questionCount": 400,
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "operator": "CCA Practice Platforms",
       "operatorEn": null,
       "signupRequired": true,
@@ -93,12 +101,17 @@
       "nameEn": "Certified Architect (certified-architect.com, formerly claudecertified.io)",
       "url": "https://certified-architect.com/",
       "category": "platform",
-      "certs": ["CCAR-F"],
+      "certs": [
+        "CCAR-F"
+      ],
       "pricing": "free",
       "priceNote": "무료(광고 게재)",
       "priceNoteEn": "Free (ad-supported)",
       "questionCount": 1374,
-      "languages": ["en", "zh"],
+      "languages": [
+        "en",
+        "zh"
+      ],
       "operator": null,
       "operatorEn": null,
       "signupRequired": true,
@@ -142,12 +155,16 @@
       "nameEn": null,
       "url": "https://www.ccafpreparation.com/",
       "category": "platform",
-      "certs": ["CCAR-F"],
+      "certs": [
+        "CCAR-F"
+      ],
       "pricing": "free",
       "priceNote": "무료",
       "priceNoteEn": "Free",
       "questionCount": 408,
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "operator": null,
       "operatorEn": null,
       "signupRequired": false,
@@ -186,12 +203,18 @@
       "nameEn": null,
       "url": "https://claudearchitectguide.com/",
       "category": "question-bank",
-      "certs": ["CCAR-F", "CCAR-P", "CCDV-F"],
+      "certs": [
+        "CCAR-F",
+        "CCAR-P",
+        "CCDV-F"
+      ],
       "pricing": "free",
       "priceNote": "무료",
       "priceNoteEn": "Free",
       "questionCount": 600,
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "operator": "Muhammad Junaid",
       "operatorEn": null,
       "signupRequired": false,
@@ -232,12 +255,16 @@
       "nameEn": null,
       "url": "https://ccafoundations.com/",
       "category": "guide",
-      "certs": ["CCAR-F"],
+      "certs": [
+        "CCAR-F"
+      ],
       "pricing": "paid",
       "priceNote": "£49(출시가, 정가 £79, 1회 결제, VAT 별도)",
       "priceNoteEn": "£49 launch price (list price £79), one-time payment, excl. VAT",
       "questionCount": 550,
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "operator": "InfoSecAI Limited",
       "operatorEn": null,
       "signupRequired": true,
@@ -273,12 +300,16 @@
       "nameEn": null,
       "url": "https://claudecertifiedarchitect.dev/",
       "category": "question-bank",
-      "certs": ["CCAR-F"],
+      "certs": [
+        "CCAR-F"
+      ],
       "pricing": "paid",
       "priceNote": "$24.99(1회 결제, 평생 이용, 환불 불가)",
       "priceNoteEn": "$24.99 one-time (lifetime access, non-refundable)",
       "questionCount": 1042,
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "operator": null,
       "operatorEn": null,
       "signupRequired": true,
@@ -309,6 +340,55 @@
         "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf"
       ],
       "notes": "'$24.99 for lifetime access', 'one-time payment · all sales final'; terms: 'All sales are final and purchases are non-refundable.' 'you can take 15 free questions (3 from each of the 5 domains) before purchasing. No credit card required to sign up.' /free-practice lists 'Results after upgrading' among what the free set includes (not tested). Adaptive difficulty: 'After 5+ questions, if you're above 80% it increases difficulty; below 50% it decreases.' Caution evidence: feature heading 'Official Exam Simulation' and 'Our simulator replicates the real weighting — so the number you see here is the number you'll see on exam day.' The official CCAR-F Exam Guide v1.0 only says 'Scaled scoring models help equate scores across multiple exam forms' and publishes no conversion. Team volume pricing on request. Links to a separate site, claudemockexams.com, for the other three exams (not covered here). States it is not affiliated with Anthropic."
+    },
+    {
+      "id": "aicertexams",
+      "name": "AICertExams",
+      "nameEn": "AICertExams",
+      "url": "https://aicertexams.com/",
+      "category": "platform",
+      "certs": [
+        "CCAR-F",
+        "CCAR-P",
+        "CCDV-F",
+        "CCAO-F"
+      ],
+      "pricing": "freemium",
+      "priceNote": "무료 진단 모의고사 / 유료 트랙 팩 .90",
+      "priceNoteEn": "Free diagnostic mocks / .90 track packs",
+      "questionCount": 730,
+      "languages": [
+        "en"
+      ],
+      "operator": "AICertExams",
+      "operatorEn": "AICertExams",
+      "signupRequired": false,
+      "summary": "회원가입 없이 20문항 진단 모의고사를 즉시 응시할 수 있는 독립 Claude 자격증 모의고사 플랫폼입니다.",
+      "summaryEn": "Independent Claude certification practice exam platform providing timed 20-question diagnostic mock tests with no sign-up required, scored on a 100-1000 scale.",
+      "highlights": [
+        "CCAR-F, CCAR-P v1.1, CCDV-F, CCAO-F 전 트랙 커버",
+        "회원가입 없는 20문항 무료 진단 테스트",
+        "100-1000 점수 체계 및 도메인별 분석",
+        "독립 서드파티 모의고사 (Anthropic 공식 제휴 아님)"
+      ],
+      "highlightsEn": [
+        "Covers CCAR-F, CCAR-P v1.1, CCDV-F, and CCAO-F tracks",
+        "Free 20-question timed diagnostic mock test with no sign-up required",
+        "100-1000 scaled score feedback by exam domain",
+        "Independent third-party practice exams (not affiliated with Anthropic)"
+      ],
+      "caution": null,
+      "cautionEn": null,
+      "stars": null,
+      "updated": "2026-11-29",
+      "status": "live",
+      "verifiedAt": "2026-11-29",
+      "sources": [
+        "https://aicertexams.com/",
+        "https://aicertexams.com/claude-certification",
+        "https://aicertexams.com/pricing"
+      ],
+      "notes": "Offers free timed 20-question diagnostic mocks without account creation. Scored on 100-1000 scale. Optional $9.90 track packs. Clearly states independent platform not affiliated with Anthropic."
     }
   ]
 }
